@@ -12,13 +12,12 @@ export default function MagneticCard({ children, className = '', style = {}, fea
 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    
-    // Magnetic 3D tilt calculation
-    const rotateX = ((y - centerY) / centerY) * -7;
-    const rotateY = ((x - centerX) / centerX) * 7;
+
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
 
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-    cardRef.current.style.transition = 'transform 0.1s ease-out';
+    cardRef.current.style.transition = 'transform 0.12s cubic-bezier(0.16, 1, 0.3, 1)';
 
     setGlowPos({
       x,
@@ -30,7 +29,7 @@ export default function MagneticCard({ children, className = '', style = {}, fea
   const handleMouseLeave = () => {
     if (!cardRef.current) return;
     cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    cardRef.current.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+    cardRef.current.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
     setGlowPos((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -46,19 +45,18 @@ export default function MagneticCard({ children, className = '', style = {}, fea
         ...style,
       }}
     >
-      {/* Dynamic Magnetic Cursor Radial Glow */}
       <div
-        className={`pointer-events-none absolute rounded-full transition-opacity duration-300 -z-0 ${
-          featured ? 'magnetic-glow-featured' : 'magnetic-glow'
-        }`}
+        className="pointer-events-none absolute rounded-full transition-opacity duration-300 -z-0"
         style={{
-          width: '320px',
-          height: '320px',
+          width: '300px',
+          height: '300px',
           left: `${glowPos.x}px`,
           top: `${glowPos.y}px`,
           transform: 'translate(-50%, -50%)',
           opacity: glowPos.opacity,
-          filter: 'blur(20px)',
+          background: featured
+            ? 'radial-gradient(circle, rgb(var(--c-accent) / 0.24) 0%, transparent 72%)'
+            : 'radial-gradient(circle, rgb(var(--c-accent) / 0.14) 0%, transparent 72%)',
         }}
       />
 

@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import PillNav from './reactbits/PillNav';
+import SpecularButton from './reactbits/SpecularButton';
+import { getLenis } from '../lib/lenis';
 
 export default function Navbar({ theme, setTheme, onOpenSayHello }) {
   const [activeHref, setActiveHref] = useState('#home');
@@ -10,11 +13,18 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       document.documentElement.setAttribute('data-theme', newTheme);
+      try {
+        localStorage.setItem('theme', newTheme);
+      } catch {
+        // ignore storage errors
+      }
       setTheme(newTheme);
       return;
     }
 
-    // Cinematic Cascade Transition Animation
+    getLenis()?.stop();
+
+    // Cinematic Cascade Transition Animation (20 vertical bars)
     let overlay = document.getElementById('theme-transition-overlay');
     if (!overlay) {
       overlay = document.createElement('div');
@@ -51,6 +61,11 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
 
     setTimeout(() => {
       document.documentElement.setAttribute('data-theme', newTheme);
+      try {
+        localStorage.setItem('theme', newTheme);
+      } catch {
+        // ignore storage errors
+      }
       setTheme(newTheme);
 
       bars.forEach((bar) => {
@@ -62,23 +77,21 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
 
       setTimeout(() => {
         overlay.classList.remove('active');
+        getLenis()?.start();
       }, 800);
     }, 900);
   };
 
   const bottomNavItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'Work', href: '#mark-made' },
-    { name: 'Craft', href: '#craft' },
-    { name: 'Cases', href: '#cases' },
-    { name: 'Story', href: '#story' },
+    { label: 'Home', href: '#home' },
+    { label: 'Work', href: '#mark-made' },
+    { label: 'Craft', href: '#craft' },
+    { label: 'Cases', href: '#cases' },
+    { label: 'Story', href: '#story' },
   ];
 
-  // Track active section smoothly while scrolling #landing-view
+  // Track active section smoothly while scrolling window
   useEffect(() => {
-    const scroller = document.getElementById('landing-view');
-    if (!scroller) return;
-
     const sectionIds = ['home', 'mark-made', 'craft', 'cases', 'story'];
 
     const updateActive = () => {
@@ -97,23 +110,24 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
     };
 
     updateActive();
-    scroller.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('scroll', updateActive, { passive: true });
     window.addEventListener('resize', updateActive, { passive: true });
     return () => {
-      scroller.removeEventListener('scroll', updateActive);
+      window.removeEventListener('scroll', updateActive);
       window.removeEventListener('resize', updateActive);
     };
   }, []);
 
+  const isLight = theme === 'light';
+
   return (
     <>
-      {/* Top Header Bar: Brand on Left, Segmented Theme Toggle Centered, Say Hello Button on Right */}
-      <header className="site-header font-geist fixed top-0 left-0 right-0 z-40 w-full px-5 md:px-10 py-3 bg-[#0A0A0C]/75 backdrop-blur-xl border-b border-white/10 transition-colors duration-300">
+      {/* Top Header Bar: Logo Mark on Left, Theme Toggle Centered, Say Hello SpecularButton on Right */}
+      <header className="site-header font-nav fixed top-0 left-0 right-0 z-40 w-full px-5 md:px-10 py-3 bg-main/80 backdrop-blur-xl border-b border-fg/[0.12] transition-colors duration-300">
         <div className="max-w-7xl mx-auto relative flex items-center justify-between gap-4">
-          {/* Top Left: Scribble Mark only (no brand text) */}
           <a
             href="#home"
-            className="font-geist flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F3D] rounded-lg py-1 pr-2"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg py-1 pr-2"
             aria-label="MARK TWELVE Home"
           >
             <img
@@ -126,7 +140,7 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
           {/* Top Center: Segmented Light / Dark Mode Switch */}
           <div className="hidden sm:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10">
             <div
-              className="segmented-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F3D]"
+              className="segmented-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               onClick={toggleTheme}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -150,41 +164,64 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle Light or Dark Theme"
-              className="sm:hidden font-geist px-3 py-1.5 rounded-full border border-white/15 theme-border text-[11px] font-medium text-neutral-200 theme-text-primary"
+              className="sm:hidden font-nav px-3 py-1.5 rounded-full border border-fg/15 text-[11px] font-medium text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              {theme === 'dark' ? 'Light' : 'Dark'}
+              {isLight ? 'Dark' : 'Light'}
             </button>
 
-            <button
-              type="button"
+            <SpecularButton
+              size="sm"
+              radius={14}
+              tint={isLight ? 'rgb(241, 240, 237)' : 'rgb(23, 23, 23)'}
+              tintOpacity={0.75}
+              textColor={isLight ? '#000000' : '#ffffff'}
+              lineColor="rgb(var(--c-accent))"
+              baseColor={isLight ? '#a3a3a3' : '#525252'}
+              intensity={1}
+              idleIntensity={0.35}
+              shineSize={10}
+              shineFade={34}
+              thickness={1.2}
+              glow={1}
+              followMouse
+              proximity={250}
               onClick={onOpenSayHello}
-              className="font-geist px-4 sm:px-5 py-2 rounded-xl bg-[#D94F3D] hover:bg-[#E5604F] text-white text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-200 shadow-lg shadow-[#D94F3D]/25 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94F3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0C]"
+              className="font-nav text-xs sm:text-[13px] font-semibold tracking-wide"
             >
               Say Hello
-            </button>
+            </SpecularButton>
           </div>
         </div>
       </header>
 
-      {/* Bottom Anchored Glassmorphic Navigation Pill (Navigation Links Only) */}
-      <nav
-        aria-label="Primary Bottom Navigation"
-        className="bottom-nav-container no-scrollbar"
-      >
-        {bottomNavItems.map((item) => {
-          const isActive = activeHref === item.href;
-          return (
-            <a
-              key={item.name}
-              href={item.href}
-              aria-current={isActive ? 'page' : undefined}
-              className={`bottom-nav-item ${isActive ? 'active' : ''}`}
-            >
-              {item.name}
-            </a>
-          );
-        })}
-      </nav>
+      {/* Preserved Bottom-Center Pill Navigation */}
+      <div className="bottom-nav-bar">
+        <PillNav
+          logo={<img src="/mark-twelve-scribble.png" alt="MARK TWELVE" />}
+          logoAlt="MARK TWELVE"
+          logoHref="#home"
+          items={bottomNavItems}
+          activeHref={activeHref}
+          theme={theme}
+          itemStyle="pill"
+          hoverEffect="fill"
+          indicator="dot"
+          layout="split"
+          surface="glass"
+          size="md"
+          bounce={0.3}
+          stretch={0.5}
+          collapse="auto"
+          intro
+          menuDirection="up"
+          barColor={isLight ? 'rgba(241, 240, 237, 0.85)' : 'rgba(23, 23, 23, 0.78)'}
+          textColor={isLight ? '#000000' : '#ffffff'}
+          highlightColor="rgb(var(--c-accent))"
+          highlightTextColor="#000000"
+          ariaLabel="Primary Bottom Navigation"
+          className="font-nav"
+        />
+      </div>
     </>
   );
 }

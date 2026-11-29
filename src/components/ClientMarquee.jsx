@@ -7,15 +7,15 @@ export default function ClientMarquee() {
   return (
     <section
       aria-label="Featured Clients and Capabilities"
-      className="py-7 border-y border-white/10 theme-border bg-black/30 theme-surface-alt overflow-hidden"
+      className="py-7 border-y border-fg/[0.12] bg-surface-muted overflow-hidden"
     >
       <div className="flex w-max animate-marquee items-center gap-10">
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="flex items-center gap-10 shrink-0">
-            <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-neutral-300 theme-text-secondary whitespace-nowrap">
+            <span className="font-display text-xs sm:text-sm text-fg/80 whitespace-nowrap">
               {label}
             </span>
-            <span className="w-2 h-2 rounded-full bg-[#D94F3D]" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
           </div>
         ))}
       </div>

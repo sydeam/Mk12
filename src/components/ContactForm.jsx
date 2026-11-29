@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { motion } from 'motion/react';
+import { DUR, EASE } from '../lib/motion';
 
 export default function ContactForm() {
   const [form, setForm] = useState({
@@ -21,30 +23,36 @@ export default function ContactForm() {
 
   return (
     <section id="contact" className="py-24 px-6 max-w-5xl mx-auto">
-      <div className="rounded-3xl border border-white/10 theme-border bg-[#0C0C10] theme-surface p-8 sm:p-12 md:p-16 shadow-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: DUR.reveal, ease: EASE.out }}
+        className="rounded-3xl border border-fg/[0.12] bg-surface p-8 sm:p-12 md:p-16 shadow-2xl"
+      >
         <div className="mb-8">
-          <h2 className="animate-on-scroll font-display text-2xl sm:text-4xl font-extrabold text-white theme-text-primary">
+          <h2 className="font-display text-2xl sm:text-4xl text-fg">
             We&apos;d love to hear from you.
           </h2>
-          <p className="animate-on-scroll delay-100 text-xs sm:text-sm text-neutral-400 theme-text-muted mt-1.5 font-grotesk">
+          <p className="text-xs sm:text-sm text-muted mt-1.5 font-mono-meta">
             (it&apos;ll only take a sec)
           </p>
         </div>
 
         {submitted ? (
-          <div className="rounded-2xl border border-[#D94F3D]/40 bg-[#D94F3D]/10 p-8 text-center animate-fade-slide-in">
-            <Icon icon="solar:check-circle-bold" className="w-11 h-11 text-[#D94F3D] mx-auto mb-3" />
-            <h3 className="font-display text-2xl font-bold text-white theme-text-primary">
+          <div className="rounded-2xl border border-accent/40 bg-accent/10 p-8 text-center">
+            <Icon icon="solar:check-circle-bold" className="w-11 h-11 text-accent mx-auto mb-3" />
+            <h3 className="font-display text-2xl text-fg">
               Hai received. Let&apos;s close your circle.
             </h3>
-            <p className="text-sm text-neutral-300 theme-text-secondary mt-2">
+            <p className="text-sm text-muted mt-2">
               Our team will reach out to you within 24 hours.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-8">
-            <p className="text-base sm:text-xl leading-[2] text-neutral-200 theme-text-secondary font-light">
-              <span className="font-semibold text-[#D94F3D]">Hello / Hai.</span>{' '}
+            <p className="text-base sm:text-xl leading-[2] text-fg/85 font-light">
+              <span className="font-semibold text-accent-text">Hello / Hai.</span>{' '}
               Your name is{' '}
               <input
                 type="text"
@@ -89,15 +97,15 @@ export default function ContactForm() {
             <div>
               <button
                 type="submit"
-                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-white/25 theme-border hover:border-[#D94F3D] hover:bg-[#D94F3D] text-white theme-text-primary hover:text-white text-xs font-bold uppercase tracking-[0.22em] transition-all duration-200"
+                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-fg/20 hover:border-accent hover:bg-accent text-fg hover:text-on-accent text-xs font-bold uppercase tracking-[0.22em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Icon icon="solar:hand-shake-linear" className="w-5 h-5 text-[#D94F3D] group-hover:text-white transition-colors" />
+                <Icon icon="solar:hand-shake-linear" className="w-5 h-5 text-accent group-hover:text-on-accent transition-colors" />
                 <span>Send It</span>
               </button>
             </div>
           </form>
         )}
-      </div>
+      </motion.div>
     </section>
   );
 }

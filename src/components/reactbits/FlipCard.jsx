@@ -233,8 +233,8 @@ export default function FlipCard({
       onClick={onClick}
       onDragStart={e => e.preventDefault()}
       style={{
-        '--fc-w': `${width}px`,
-        '--fc-h': `${height}px`,
+        '--fc-w': typeof width === 'number' ? `${width}px` : width,
+        '--fc-h': typeof height === 'number' ? `${height}px` : height,
         '--fc-radius': `${radius}px`,
         '--fc-bg': background,
         '--fc-ink': color,

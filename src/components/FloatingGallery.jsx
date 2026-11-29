@@ -1,19 +1,9 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { gsap } from 'gsap';
-
-/**
- * FloatingGallery ("ani code") — Physics-based modular media gallery.
- *
- * Features:
- *  - Continuous downward drift with per-item speed multiplier & seamless wrap
- *  - Supports images, looping videos, and modular branded placeholders
- *  - Click any card to freeze, travel smoothly to center, and zoom up to 160% (capped at 90% container fit)
- *  - Click again or click background to release back into its drifting slot
- */
+import { gsap } from '../lib/gsap';
 
 const DEFAULT_CARD_W = 220;
 const DEFAULT_CARD_H = 280;
-const SPEED_REF = 40; // px/sec at speed=50
+const SPEED_REF = 40;
 const ZOOM = 1.6;
 const ZOOM_FIT = 0.9;
 
@@ -33,15 +23,6 @@ function hash01(i) {
 
 function buildPlaceholderDataUri(index, title = '', tag = '', w = 660, h = 840) {
   const num = String(index + 1).padStart(2, '0');
-  const palettes = [
-    ['141418', '241513', 'D94F3D'],
-    ['181214', '2A1714', 'D94F3D'],
-    ['111115', '1D1D24', 'D94F3D'],
-    ['1B1413', '0E0E12', 'E5604F'],
-    ['121216', '221615', 'D94F3D'],
-    ['161315', '0C0C0F', 'D94F3D'],
-  ];
-  const [c1, c2, accent] = palettes[index % palettes.length];
   const safeTitle = (title || `MEDIA SLOT ${num}`).replace(/[<>&'"]/g, '');
   const safeTag = (tag || 'IMAGE / VIDEO READY').replace(/[<>&'"]/g, '');
 
@@ -49,17 +30,13 @@ function buildPlaceholderDataUri(index, title = '', tag = '', w = 660, h = 840) 
     `data:image/svg+xml,` +
     encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
-        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
-        `<stop offset="0%" stop-color="#${c1}"/>` +
-        `<stop offset="100%" stop-color="#${c2}"/>` +
-        `</linearGradient></defs>` +
-        `<rect width="${w}" height="${h}" fill="url(#g)"/>` +
-        `<rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="10 10"/>` +
-        `<circle cx="${w / 2}" cy="${h * 0.43}" r="42" fill="rgba(217,79,61,0.16)" stroke="#${accent}" stroke-width="2"/>` +
-        `<polygon points="${w / 2 - 11},${h * 0.43 - 15} ${w / 2 + 17},${h * 0.43} ${w / 2 - 11},${h * 0.43 + 15}" fill="#${accent}"/>` +
-        `<text x="${w / 2}" y="${h * 0.59}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="rgba(255,255,255,0.18)" letter-spacing="4">${num}</text>` +
+        `<rect width="${w}" height="${h}" fill="#171717"/>` +
+        `<rect x="20" y="20" width="${w - 40}" height="${h - 40}" rx="20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="10 10"/>` +
+        `<circle cx="${w / 2}" cy="${h * 0.43}" r="42" fill="rgba(216,80,63,0.16)" stroke="#D8503F" stroke-width="2"/>` +
+        `<polygon points="${w / 2 - 11},${h * 0.43 - 15} ${w / 2 + 17},${h * 0.43} ${w / 2 - 11},${h * 0.43 + 15}" fill="#D8503F"/>` +
+        `<text x="${w / 2}" y="${h * 0.59}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="rgba(255,255,255,0.2)" letter-spacing="4">${num}</text>` +
         `<text x="${w / 2}" y="${h * 0.67}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">${safeTitle}</text>` +
-        `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#${accent}" letter-spacing="2">${safeTag.toUpperCase()}</text>` +
+        `<text x="${w / 2}" y="${h * 0.72}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#D8503F" letter-spacing="2">${safeTag.toUpperCase()}</text>` +
       `</svg>`
     )
   );
@@ -176,7 +153,7 @@ export default function FloatingGallery({
           zoomAnims.current[i] = gsap.to(a, {
             z: targetZ,
             duration: cfg.transitionDuration,
-            ease: 'power2.out',
+            ease: 'mtOut',
             onComplete: () => {
               zoomAnims.current[i] = null;
             },
@@ -267,6 +244,8 @@ export default function FloatingGallery({
             tabIndex={0}
             aria-pressed={isZoom}
             aria-label={im.title || `Portfolio slot ${i + 1}`}
+            data-cursor-label={isZoom ? 'CLOSE' : 'FOCUS'}
+            className="cursor-target bg-surface"
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -282,7 +261,6 @@ export default function FloatingGallery({
               clipPath: roundedClip(slot.w * slotSX, slot.h * slotSY, rounded),
               cursor: 'pointer',
               userSelect: 'none',
-              background: '#121216',
               filter: isZoom
                 ? 'drop-shadow(0 30px 45px rgba(0,0,0,0.65))'
                 : 'drop-shadow(0 12px 20px rgba(0,0,0,0.4))',
@@ -309,6 +287,9 @@ export default function FloatingGallery({
               <img
                 src={imgSrc}
                 alt={im.title || ''}
+                width={slot.w * 3}
+                height={slot.h * 3}
+                loading="lazy"
                 draggable={false}
                 style={{
                   width: '100%',
@@ -322,17 +303,17 @@ export default function FloatingGallery({
 
             {/* Hover / Zoom Caption Overlay */}
             <div
-              className={`absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/90 via-black/45 to-transparent transition-opacity duration-200 pointer-events-none ${
+              className={`absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-main/90 via-main/45 to-transparent transition-opacity duration-200 pointer-events-none ${
                 isZoom ? 'opacity-100' : 'opacity-0 hover:opacity-100'
               }`}
             >
               {im.tag && (
-                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D94F3D]">
+                <div className="font-mono-meta text-[10px] font-bold uppercase tracking-[0.16em] text-accent">
                   {im.tag}
                 </div>
               )}
               {im.title && (
-                <div className="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">
+                <div className="text-xs sm:text-sm font-bold text-fg mt-0.5 truncate">
                   {im.title}
                 </div>
               )}

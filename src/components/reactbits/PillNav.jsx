@@ -116,6 +116,8 @@ const LINE_BOTTOM =
   'absolute left-0 top-[7px] h-[1.5px] w-full rounded-[2px] bg-current transition-[top,rotate] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open]/nav:top-[4.25px] group-data-[open]/nav:-rotate-45 motion-reduce:transition-none';
 const PANEL =
   'absolute inset-x-0 top-0 z-[1] box-border rounded-[24px] px-[6px] pb-[6px] pt-[calc(var(--pn-h)_+_10px)] group-data-[layout=joined]/nav:pt-[calc(var(--pn-h)_+_4px)]';
+const PANEL_UP =
+  'absolute inset-x-0 bottom-0 z-[1] box-border rounded-[24px] px-[6px] pt-[6px] pb-[calc(var(--pn-h)_+_10px)] group-data-[layout=joined]/nav:pb-[calc(var(--pn-h)_+_4px)] max-h-[calc(100vh-8rem)] overflow-y-auto';
 const MENU = 'm-0 flex list-none flex-col gap-[2px] p-0';
 const ROW =
   'box-border flex h-[calc(var(--pn-h)_+_2px)] w-full cursor-pointer items-center gap-[10px] rounded-[18px] border-0 px-[16px] text-left [background:none] [font-family:inherit] text-[length:calc(var(--pn-font)_+_1px)] leading-none font-medium text-[var(--pn-strong)] no-underline outline-none transition-[background-color] duration-200 ease-[ease] [&_svg]:h-[1.15em] [&_svg]:w-[1.15em] [&_svg]:flex-none hover:[background:var(--pn-row-hover)] aria-[current=page]:[background:var(--pn-pill)] aria-[current=page]:[box-shadow:var(--pn-pill-shadow)] aria-[current=page]:text-[var(--pn-pill-ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pn-ring)] motion-reduce:transition-none';
@@ -178,6 +180,7 @@ const PillNav = ({
   stretch = 0.5,
   intro = true,
   collapse = 'auto',
+  menuDirection = 'down',
   onMenuToggle,
   ariaLabel = 'Main',
   className = '',
@@ -633,9 +636,14 @@ const PillNav = ({
     const width = panel.offsetWidth;
     const height = panel.offsetHeight;
     const header = joined ? root.offsetHeight : (toggleRef.current?.offsetHeight ?? 44);
-    const start = joined
-      ? `inset(0px 0px ${Math.max(0, height - header)}px 0px round ${header / 2}px)`
-      : `inset(0px 0px ${Math.max(0, height - header)}px ${Math.max(0, width - header)}px round ${header / 2}px)`;
+    const isUp = menuDirection === 'up';
+    const start = isUp
+      ? joined
+        ? `inset(${Math.max(0, height - header)}px 0px 0px 0px round ${header / 2}px)`
+        : `inset(${Math.max(0, height - header)}px 0px 0px ${Math.max(0, width - header)}px round ${header / 2}px)`
+      : joined
+        ? `inset(0px 0px ${Math.max(0, height - header)}px 0px round ${header / 2}px)`
+        : `inset(0px 0px ${Math.max(0, height - header)}px ${Math.max(0, width - header)}px round ${header / 2}px)`;
     const end = 'inset(0px 0px 0px 0px round 24px)';
     const rows = panel.querySelectorAll('li');
     const running = [];
@@ -646,7 +654,7 @@ const PillNav = ({
         running.push(
           row.animate(
             [
-              { opacity: 0, transform: 'translateY(-8px)' },
+              { opacity: 0, transform: isUp ? 'translateY(8px)' : 'translateY(-8px)' },
               { opacity: 1, transform: 'translateY(0)' }
             ],
             { duration: 420, delay: 90 + index * 40, easing: EASE_OUT, fill: 'backwards' }
@@ -837,7 +845,7 @@ const PillNav = ({
       )}
 
       {collapsed && panelShown && (
-        <div ref={panelRef} id={panelId} className={[PANEL, SURFACE].join(' ')}>
+        <div ref={panelRef} id={panelId} className={[menuDirection === 'up' ? PANEL_UP : PANEL, SURFACE].join(' ')}>
           <ul className={MENU}>
             {items.map((item, index) => (
               <li key={`${item.label}-${index}`}>
