@@ -1,37 +1,32 @@
 /**
- * scribbleShader.js — Custom GLSL shaders & tuning constants for the
- * hand-drawn #d8503f crayon scribble backdrop in ThreeBackdrop.
+ * scribbleShader.js — Shaders & constants for the toned-down layered planes
+ * and the interactive particle disintegration logo in ThreeBackdrop.
+ * All accent colors are read from --c-accent at runtime.
  */
 
 export const SCRIBBLE_CONSTANTS = {
-  markColorHex: '#d8503f',
-  markBrightHex: '#f06a58',
   texturePath: '/mark-twelve-scribble.png',
-  layerCount: 5,
   drawDurationSec: 2.2,
   drawStaggerSec: 0.15,
-  jitterAmplitudePx: 1.5,
+  jitterAmplitudePx: 1.2,
   jitterFps: 10.0,
-  pointerRadius: 0.28,
-  pointerBrightenStrength: 0.42,
-  pointerTiltX: 0.12,
-  pointerTiltY: 0.16,
-  pointerDepthPush: 0.22,
   scrollStart: 'top top',
   scrollEnd: 'bottom top',
-  scrollScrub: 0.45,
   scrollTargetOpacity: 0.08,
   scrollStretchX: 1.48,
   scrollDriftLeft: -0.32,
-  grainOpacity: 0.04,
-  maxPixelRatio: 2,
-  maxFps: 60,
-  idleTimeoutMs: 18000,
+  maxPixelRatioDesktop: 2,
+  maxPixelRatioMobile: 1.5,
+  maxParticlesDesktop: 12000,
+  maxParticlesMobile: 4000,
+  particleScatterRadius: 1.35,
+  particleScatterMaxRatio: 0.6, // max displacement ≈ 0.6 of logo height
+  hoverInDurationSec: 0.4,
+  hoverOutDurationSec: 0.9,
 };
 
 export const SCRIBBLE_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
-  varying vec2 vScreenUv;
 
   uniform float uScrollHandoff;
   uniform float uScrollStretchX;
@@ -39,16 +34,8 @@ export const SCRIBBLE_VERTEX_SHADER = /* glsl */ `
   void main() {
     vUv = uv;
     vec3 pos = position;
-
-    // Subtle organic horizontal stretch during ScrollTrigger handoff
-    float stretch = mix(1.0, uScrollStretchX, uScrollHandoff);
-    pos.x *= stretch;
-
-    vec4 clipPos = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-    gl_Position = clipPos;
-
-    // Normalized device coords -> [0, 1] screen UV for pointer radial brighten
-    vScreenUv = (clipPos.xy / max(clipPos.w, 0.0001)) * 0.5 + 0.5;
+    pos.x *= mix(1.0, uScrollStretchX, uScrollHandoff);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
 `;
 
@@ -56,21 +43,15 @@ export const SCRIBBLE_FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
 
   varying vec2 vUv;
-  varying vec2 vScreenUv;
 
   uniform sampler2D uTexture;
-  uniform vec3 uColor;
-  uniform vec3 uBrightColor;
+  uniform vec3 uAccent;
   uniform float uProgress;
   uniform float uTime;
   uniform float uJitterMix;
   uniform float uJitterPx;
   uniform float uJitterFps;
   uniform vec2 uResolution;
-  uniform vec2 uPointer;
-  uniform float uPointerActive;
-  uniform float uPointerRadius;
-  uniform float uPointerBrighten;
   uniform float uScrollHandoff;
   uniform float uScrollOpacity;
   uniform float uBaseOpacity;
@@ -86,93 +67,94 @@ export const SCRIBBLE_FRAGMENT_SHADER = /* glsl */ `
     vec2 i = floor(p);
     vec2 f = fract(p);
     vec2 u = f * f * (3.0 - 2.0 * f);
-    float a = hash21(i);
-    float b = hash21(i + vec2(1.0, 0.0));
-    float c = hash21(i + vec2(0.0, 1.0));
-    float d = hash21(i + vec2(1.0, 1.0));
-    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-  }
-
-  float fbm(vec2 p) {
-    float v = 0.0;
-    float amp = 0.5;
-    for (int i = 0; i < 3; i++) {
-      v += amp * valueNoise(p);
-      p = p * 2.04 + vec2(13.1, 7.7);
-      amp *= 0.5;
-    }
-    return v;
+    return mix(
+      mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+      mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+      u.y
+    );
   }
 
   void main() {
-    // Stepped 8-12fps hand-jitter wobble (1-2px) after draw-on
     float steppedTime = floor(uTime * uJitterFps) / uJitterFps;
     vec2 pxToUv = vec2(uJitterPx) / max(uResolution, vec2(1.0));
 
-    float jx = (valueNoise(vUv * 5.5 + vec2(steppedTime * 1.3, uLayerSeed * 3.1)) - 0.5) * 2.0;
-    float jy = (valueNoise(vUv * 5.5 + vec2(uLayerSeed * 4.7, steppedTime * 1.7)) - 0.5) * 2.0;
+    float jx = (valueNoise(vUv * 5.0 + vec2(steppedTime * 1.3, uLayerSeed * 3.1)) - 0.5) * 2.0;
+    float jy = (valueNoise(vUv * 5.0 + vec2(uLayerSeed * 4.7, steppedTime * 1.7)) - 0.5) * 2.0;
     vec2 jitteredUv = clamp(vUv + vec2(jx, jy) * pxToUv * uJitterMix, 0.0, 1.0);
 
     vec4 tex = texture2D(uTexture, jitteredUv);
     if (tex.a < 0.015) discard;
 
-    // Toothy wax-crayon edge noise for left-to-right draw-on
-    float bandNoise = fbm(vec2(vUv.y * 14.0 + uLayerSeed * 2.3, vUv.x * 4.0 + uLayerSeed));
-    float toothNoise = valueNoise(vUv * vec2(145.0, 110.0) + uLayerSeed * 11.0);
-    float crayonFront = mix(-0.18, 1.18, clamp(uProgress, 0.0, 1.0));
-    float raggedCoord = vUv.x + (bandNoise - 0.5) * 0.16 + (toothNoise - 0.5) * 0.08;
+    float tooth = valueNoise(vUv * vec2(130.0, 100.0) + uLayerSeed * 11.0);
+    float front = mix(-0.15, 1.15, clamp(uProgress, 0.0, 1.0));
+    float ragged = vUv.x + (tooth - 0.5) * 0.1;
+    float drawMask = 1.0 - smoothstep(front - 0.05, front + 0.02, ragged);
 
-    float drawMask = 1.0 - smoothstep(crayonFront - 0.055, crayonFront + 0.015, raggedCoord);
-    // Paper-tooth dry-brush grain along the crayon strokes
-    float waxTexture = mix(0.76, 1.0, smoothstep(0.22, 0.82, toothNoise + 0.25));
-    // Extra dry-crayon breakup near the active leading edge
-    float edgeZone = smoothstep(crayonFront - 0.12, crayonFront, raggedCoord);
-    float edgeBreakup = mix(1.0, smoothstep(0.32, 0.78, toothNoise), edgeZone * (1.0 - step(0.995, uProgress)));
-
-    // Pointer red-only radial brighten strictly on the strokes (no bloom/glow)
-    float aspect = uResolution.x / max(uResolution.y, 1.0);
-    vec2 delta = (vScreenUv - uPointer) * vec2(aspect, 1.0);
-    float radial = smoothstep(uPointerRadius, 0.0, length(delta)) * uPointerActive;
-
-    vec3 strokeColor = mix(uColor, uBrightColor, radial * uPointerBrighten);
     float targetAlpha = mix(uBaseOpacity, uScrollOpacity, uScrollHandoff);
-    float alpha = tex.a * drawMask * waxTexture * edgeBreakup * targetAlpha * (1.0 + radial * 0.28);
+    float alpha = tex.a * drawMask * targetAlpha;
+    if (alpha < 0.003) discard;
 
-    if (alpha < 0.004) discard;
-    gl_FragColor = vec4(strokeColor, clamp(alpha, 0.0, 1.0));
+    gl_FragColor = vec4(uAccent, clamp(alpha, 0.0, 0.15));
   }
 `;
 
-export const GRAIN_VERTEX_SHADER = /* glsl */ `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = vec4(position.xy, 0.0, 1.0);
-  }
-`;
+export const PARTICLE_VERTEX_SHADER = /* glsl */ `
+  attribute vec3 aSeed;
 
-export const GRAIN_FRAGMENT_SHADER = /* glsl */ `
-  precision mediump float;
-  varying vec2 vUv;
+  varying float vAlpha;
 
   uniform float uTime;
-  uniform float uGrainOpacity;
-  uniform vec2 uResolution;
-  uniform float uLightTheme;
-
-  float hash(vec2 p) {
-    p = fract(p * vec2(234.34, 435.345));
-    p += dot(p, p + 34.23);
-    return fract(p.x * p.y);
-  }
+  uniform vec3 uPointer;
+  uniform float uHover;
+  uniform float uPixelRatio;
+  uniform float uLogoHeight;
+  uniform float uScatterRadius;
+  uniform float uMaxDispRatio;
+  uniform float uScrollFade;
 
   void main() {
-    float stepped = floor(uTime * 10.0) * 0.1;
-    vec2 pixelCoord = floor(vUv * uResolution * 0.85);
-    float n = hash(pixelCoord + vec2(stepped * 17.3, stepped * 29.7));
-    // Subtle 3-5% paper/film grain
-    vec3 grainTone = uLightTheme > 0.5 ? vec3(0.08, 0.06, 0.05) : vec3(0.96, 0.93, 0.91);
-    float alpha = n * uGrainOpacity;
-    gl_FragColor = vec4(grainTone, alpha);
+    vec3 pos = position;
+
+    // Tiny idle organic drift
+    float idleX = sin(uTime * 0.9 + aSeed.x * 6.2831) * 0.008;
+    float idleY = cos(uTime * 0.75 + aSeed.y * 6.2831) * 0.008;
+    pos.x += idleX * (1.0 - uHover * 0.5);
+    pos.y += idleY * (1.0 - uHover * 0.5);
+
+    // Pointer radial scatter + curl noise in vertex shader (returns to exact rest when uHover == 0)
+    vec2 toParticle = pos.xy - uPointer.xy;
+    float dist = length(toParticle);
+    float falloff = smoothstep(uScatterRadius, 0.0, dist);
+
+    vec2 radialDir = dist > 0.0001 ? normalize(toParticle) : normalize(aSeed.xy * 2.0 - 1.0);
+    // Curl-like perpendicular swirl
+    vec2 curlDir = vec2(-radialDir.y, radialDir.x) * (aSeed.z * 2.0 - 1.0);
+    vec2 disperseDir = normalize(radialDir + curlDir * 0.65);
+
+    float maxDisp = uLogoHeight * uMaxDispRatio;
+    float dispAmt = uHover * falloff * maxDisp * (0.45 + 0.55 * aSeed.x);
+    pos.xy += disperseDir * dispAmt;
+    pos.z += uHover * falloff * (aSeed.y - 0.5) * maxDisp * 0.4;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    gl_PointSize = clamp((2.6 * uPixelRatio) * (4.8 / max(-mvPosition.z, 1.0)), 1.5, 6.0);
+
+    vAlpha = (0.72 + 0.28 * aSeed.z) * (1.0 - uHover * falloff * 0.35) * uScrollFade;
+  }
+`;
+
+export const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
+  precision mediump float;
+
+  varying float vAlpha;
+  uniform vec3 uAccent;
+
+  void main() {
+    vec2 c = gl_PointCoord - vec2(0.5);
+    float d = length(c);
+    if (d > 0.5) discard;
+    float soft = 1.0 - smoothstep(0.25, 0.5, d);
+    gl_FragColor = vec4(uAccent, soft * vAlpha);
   }
 `;
