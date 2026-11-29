@@ -76,7 +76,8 @@ export default function ScrollMarkRail() {
         );
       }
 
-      // 2. Deterministic fade-out of rail as PreFooter handoff begins (opacity only; no transform on rail)
+      // 2. Fade-out the entire rail inner just BEFORE PreFooter handoff starts.
+      //    Timing aligns with handoffStart so both transitions sync.
       gsap.fromTo(
         inner,
         { opacity: 1 },
@@ -85,8 +86,8 @@ export default function ScrollMarkRail() {
           ease: 'none',
           scrollTrigger: {
             trigger: preFooterEl,
-            start: 'top 84%',
-            end: 'top 74%',
+            start: 'top 86%',   // slightly before handoffStart:'top 82%'
+            end:   'top 76%',   // fully gone before chars start flying
             scrub: true,
             invalidateOnRefresh: true,
           },
