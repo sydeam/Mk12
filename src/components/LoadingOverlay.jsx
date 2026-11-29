@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import BlobReveal from './BlobReveal';
 
 export default function LoadingOverlay() {
   const [progress, setProgress] = useState(0);
@@ -19,11 +18,23 @@ export default function LoadingOverlay() {
     // Fade loading text and bar
     setContentHidden(true);
 
-    // Trigger WebGL shader reveal animation
+    // Trigger post-load reveal animation (handled by src/lib/intro.js)
     window.dispatchEvent(new CustomEvent('trigger-blob-reveal'));
+
+    setTimeout(() => {
+      setOverlayHidden(true);
+    }, 450);
   }, []);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setProgress(100);
+      setIsReady(true);
+      triggerBlobReveal();
+      return undefined;
+    }
+
     // Smooth progress loading bar animation over 1.4s
     const startTime = performance.now();
     const duration = 1400;
@@ -53,46 +64,39 @@ export default function LoadingOverlay() {
     };
   }, [triggerBlobReveal]);
 
-  // Click anywhere handler
   const handleOverlayClick = () => {
     triggerBlobReveal();
-  };
-
-  const handleRevealComplete = () => {
-    setOverlayHidden(true);
   };
 
   if (overlayHidden) return null;
 
   return (
-    <div 
+    <div
       id="loading-overlay"
       onClick={handleOverlayClick}
       style={{
-        opacity: contentHidden && overlayHidden ? 0 : 1,
-        transition: 'opacity 0.5s ease',
+        opacity: contentHidden ? 0 : 1,
+        transition: 'opacity 0.45s ease',
         cursor: isReady && !contentHidden ? 'pointer' : 'default',
-        pointerEvents: contentHidden ? 'none' : 'auto'
+        pointerEvents: contentHidden ? 'none' : 'auto',
       }}
     >
-      {/* BlobReveal WebGL Canvas Container */}
-      <div id="ripple-root" className="ready">
-        <BlobReveal onComplete={handleRevealComplete} />
-      </div>
-
       {/* Loading Content Overlay */}
-      <div 
-        id="loading-content" 
+      <div
+        id="loading-content"
         className={contentHidden ? 'hidden' : ''}
         style={{
           opacity: contentHidden ? 0 : 1,
-          transition: 'opacity 0.4s ease'
+          transition: 'opacity 0.4s ease',
         }}
       >
         <div id="loading-brand">MARK TWELVE</div>
-        
+
         <div id="loading-bar-container" className={contentHidden ? 'hidden' : ''}>
-          <div id="loading-bar" style={{ width: `${progress}%`, transition: 'width 0.1s linear' }}></div>
+          <div
+            id="loading-bar"
+            style={{ width: `${progress}%`, transition: 'width 0.1s linear' }}
+          />
         </div>
 
         <div id="loading-text" className={contentHidden ? 'hidden' : ''}>
