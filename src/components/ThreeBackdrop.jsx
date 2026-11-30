@@ -328,7 +328,7 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', onPointerLeave, { passive: true });
 
-    // Scroll handoff (fade to ~8% behind MARK MADE)
+    // Scroll exit: move background logo left past viewport edge and fade to 0
     const scrollState = { handoff: 0 };
     const heroEl = document.getElementById('home');
     let gsapCtx = null;
@@ -349,7 +349,24 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
             },
           }
         );
-      });
+
+        gsap.fromTo(
+          container,
+          { xPercent: 0, opacity: 1 },
+          {
+            xPercent: -105,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroEl,
+              start: SCRIBBLE_CONSTANTS.scrollStart,
+              end: SCRIBBLE_CONSTANTS.scrollEnd,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }, container);
     }
 
     let drawStarted = false;
@@ -460,7 +477,7 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
         particleMaterial.uniforms.uTime.value = elapsed;
         particleMaterial.uniforms.uPointer.value.copy(pointerWorld);
         particleMaterial.uniforms.uHover.value = hoverState.value;
-        particleMaterial.uniforms.uScrollFade.value = Math.max(0.08, 1 - handoff * 0.92);
+        particleMaterial.uniforms.uScrollFade.value = Math.max(0, 1 - handoff);
       }
     };
 

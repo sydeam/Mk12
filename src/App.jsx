@@ -4,7 +4,6 @@ import LoadingOverlay from './components/LoadingOverlay';
 import ThreeBackdrop from './components/ThreeBackdrop';
 import Navbar from './components/Navbar';
 import SayHelloDrawer from './components/SayHelloDrawer';
-import ScrollMarkRail from './components/ScrollMarkRail';
 import Hero from './components/Hero';
 import MarkMadeSection from './components/MarkMadeSection';
 import ClientMarquee from './components/ClientMarquee';
@@ -106,9 +105,7 @@ export default function App() {
           onOpenSayHello={openSayHello}
         />
 
-        <ScrollMarkRail />
-
-        <main className="relative z-10 rail-content-gutter">
+        <main className="relative z-10">
           <Hero onOpenSayHello={openSayHello} />
           <MarkMadeSection />
           <ClientMarquee />

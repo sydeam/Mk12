@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 export default function LoadingOverlay() {
   const [progress, setProgress] = useState(0);
-  const [isReady, setIsReady] = useState(false);
   const [contentHidden, setContentHidden] = useState(false);
   const [overlayHidden, setOverlayHidden] = useState(false);
 
@@ -30,7 +29,6 @@ export default function LoadingOverlay() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setProgress(100);
-      setIsReady(true);
       triggerBlobReveal();
       return undefined;
     }
@@ -48,11 +46,9 @@ export default function LoadingOverlay() {
       if (pct < 100) {
         frameId = requestAnimationFrame(updateProgress);
       } else {
-        setIsReady(true);
-        // Fallback: auto-trigger reveal after 2.5 seconds if user doesn't click
         autoTimerRef.current = setTimeout(() => {
           triggerBlobReveal();
-        }, 2500);
+        }, 180);
       }
     };
 
@@ -77,7 +73,6 @@ export default function LoadingOverlay() {
       style={{
         opacity: contentHidden ? 0 : 1,
         transition: 'opacity 0.45s ease',
-        cursor: isReady && !contentHidden ? 'pointer' : 'default',
         pointerEvents: contentHidden ? 'none' : 'auto',
       }}
     >
@@ -100,7 +95,7 @@ export default function LoadingOverlay() {
         </div>
 
         <div id="loading-text" className={contentHidden ? 'hidden' : ''}>
-          {isReady ? 'CLICK ANYWHERE TO ENTER' : `LOADING ${progress}%`}
+          {`LOADING ${progress}%`}
         </div>
       </div>
     </div>

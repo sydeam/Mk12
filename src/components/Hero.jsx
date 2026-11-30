@@ -60,7 +60,7 @@ export default function Hero({ onOpenSayHello }) {
         {/* Body Copy */}
         <p
           data-hero-subcopy
-          className="text-base md:text-lg text-muted max-w-xl mx-auto font-light leading-relaxed mb-9"
+          className="text-base md:text-lg text-fg max-w-xl mx-auto font-semibold leading-relaxed mb-9"
         >
           From building your brand to creating content and getting people through your doors,
           we help you make your business harder to miss.

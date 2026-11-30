@@ -166,7 +166,7 @@ export default function ProcessSection({ onOpenSayHello }) {
                     <div className="flex items-center justify-between">
                       <span className="font-display text-3xl text-accent">{step.num}</span>
                       <span className="font-mono-meta text-[10px] uppercase tracking-[0.2em] text-muted">
-                        Flip for detail
+                        click for flip
                       </span>
                     </div>
                     <div>

@@ -2,65 +2,64 @@ import React, { useEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import { motion } from 'motion/react';
 import { gsap, ScrollTrigger } from '../lib/gsap';
-import { MARK_CHARS, MARK_TRANSITION_CONSTANTS } from '../lib/markTransition';
 import { DUR, EASE } from '../lib/motion';
 
+const TWELVE_CHARS = ['T', 'W', 'E', 'L', 'V', 'E'];
+
 /**
- * PreFooterSection — Vertical-to-Horizontal Letter Transition.
- *
- * Fix strategy:
- * - Replace lazy-getter fromTo (measures rects once at setup) with a
- *   pure onUpdate(self) callback that re-measures every scrub tick.
- * - At u >= 1 we clear position/transform so the in-flow static char
- *   is visible and no absolutely-positioned ghost lingers.
- * - At u <= 0 we hide the target char (rail char is fully visible).
- * - section overflow: visible so mid-flight chars can escape bounds.
+ * PreFooterSection — Founder Story + Animated "MARK TWELVE" Typography.
+ * "MARK" renders in #FF4D00; "TWELVE" types character-by-character on ScrollTrigger enter.
  */
 export default function PreFooterSection({ onOpenSayHello }) {
-  const sectionRef    = useRef(null);
-  const markBlockRef  = useRef(null);
-  const headingRef    = useRef(null);
-  const charsRef      = useRef([]);
+  const sectionRef = useRef(null);
+  const markBlockRef = useRef(null);
+  const headingRef = useRef(null);
+  const twelveCharsRef = useRef([]);
+  const cursorRef = useRef(null);
   const underlinePathRef = useRef(null);
 
   /* ── Responsive font fit ── */
   useEffect(() => {
     const markBlock = markBlockRef.current;
-    const heading   = headingRef.current;
+    const heading = headingRef.current;
     if (!markBlock || !heading) return;
 
     const fitHeading = () => {
       const available = markBlock.clientWidth;
       if (!available) return;
-      heading.style.fontSize = '';                    // reset first
+      heading.style.fontSize = '';
       const natural = parseFloat(getComputedStyle(heading).fontSize) || 64;
-      heading.style.fontSize = `${Math.min(82, Math.max(18, Math.floor((available * 0.94) / 9.4)))}px`;
+      heading.style.fontSize = `${Math.min(82, Math.max(20, Math.floor((available * 0.94) / 8.8)))}px`;
       const sw = heading.scrollWidth;
       if (sw > available && sw > 0) {
-        heading.style.fontSize = `${Math.max(14, Math.floor(natural * (available / sw) * 0.97))}px`;
+        heading.style.fontSize = `${Math.max(16, Math.floor(natural * (available / sw) * 0.96))}px`;
       }
     };
 
     fitHeading();
-    const ro = new ResizeObserver(() => { fitHeading(); ScrollTrigger.refresh(); });
+    const ro = new ResizeObserver(() => {
+      fitHeading();
+      ScrollTrigger.refresh();
+    });
     ro.observe(markBlock);
-    document.fonts?.ready?.then(() => { fitHeading(); ScrollTrigger.refresh(); });
+    document.fonts?.ready?.then(() => {
+      fitHeading();
+      ScrollTrigger.refresh();
+    });
     return () => ro.disconnect();
   }, []);
 
-  /* ── onUpdate scrub-driven transition ── */
+  /* ── Letter-by-letter TWELVE typing reveal on ScrollTrigger ── */
   useEffect(() => {
-    const section      = sectionRef.current;
-    const markBlock    = markBlockRef.current;
-    const heading      = headingRef.current;
+    const section = sectionRef.current;
+    const markBlock = markBlockRef.current;
     const underlinePath = underlinePathRef.current;
-    if (!section || !markBlock || !heading) return;
+    const cursorEl = cursorRef.current;
+    if (!section || !markBlock) return;
 
-    const targetEls = charsRef.current.filter(Boolean);
-    const count     = targetEls.length;              // 10 non-space chars
-    const reduced   = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const charEls = twelveCharsRef.current.filter(Boolean);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Underline setup
     let underlineLen = 420;
     if (underlinePath) {
       underlineLen = underlinePath.getTotalLength() || 420;
@@ -69,196 +68,130 @@ export default function PreFooterSection({ onOpenSayHello }) {
     }
 
     if (reduced) {
-      gsap.set(targetEls, { clearProps: 'all' });
+      gsap.set(charEls, { opacity: 1 });
+      if (cursorEl) gsap.set(cursorEl, { opacity: 0, display: 'none' });
       if (underlinePath) underlinePath.style.strokeDashoffset = '0';
       return;
     }
 
-    // Stagger math: each char's local progress window
-    const staggerFraction = MARK_TRANSITION_CONSTANTS.morphStaggerSec /
-      MARK_TRANSITION_CONSTANTS.morphCharDurationSec;
-    const totalWindow = 1 - staggerFraction * (count - 1); // fraction of global progress each char spans
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true });
 
-    /**
-     * applyMorphFrame — called on every ScrollTrigger scrub tick.
-     * Re-measures getBoundingClientRect fresh each call → no drift.
-     */
-    const applyMorphFrame = (progress) => {
-      const railChars = Array.from(document.querySelectorAll('[data-mark-rail-char]'));
-      const sectionRect = section.getBoundingClientRect();
-
-      targetEls.forEach((targetEl, idx) => {
-        const railEl = railChars[idx];
-
-        // local progress for this char (0..1)
-        const start = idx * staggerFraction;
-        const u = totalWindow > 0
-          ? Math.max(0, Math.min(1, (progress - start) / totalWindow))
-          : (progress >= start ? 1 : 0);
-
-        if (u >= 1) {
-          // ✅ Arrived — restore to static in-flow; hide rail char
-          targetEl.style.position  = '';
-          targetEl.style.left      = '';
-          targetEl.style.top       = '';
-          targetEl.style.transform = '';
-          targetEl.style.opacity   = '1';
-          targetEl.style.willChange = '';
-          if (railEl) railEl.style.opacity = '0';
-        } else if (u <= 0) {
-          // ✅ Not started — hide target; show rail char
-          targetEl.style.position  = '';
-          targetEl.style.left      = '';
-          targetEl.style.top       = '';
-          targetEl.style.transform = '';
-          targetEl.style.opacity   = '0';
-          targetEl.style.willChange = '';
-          if (railEl) railEl.style.opacity = '1';
-        } else {
-          // ✅ Mid-flight — absolutely position, interpolate fresh rects
-          const railRect    = railEl ? railEl.getBoundingClientRect() : null;
-          const targetRect  = targetEl.getBoundingClientRect();
-
-          // Destination: target char's current in-flow position (section-relative)
-          const endX = targetRect.left + targetRect.width  * 0.5 - sectionRect.left;
-          const endY = targetRect.top  + targetRect.height * 0.5 - sectionRect.top;
-
-          // Origin: rail char centre (section-relative)
-          let startX = endX;
-          let startY = endY;
-          if (railRect) {
-            startX = railRect.left + railRect.width  * 0.5 - sectionRect.left;
-            startY = railRect.top  + railRect.height * 0.5 - sectionRect.top;
-          }
-
-          // Scale: rail fontSize → heading fontSize
-          const headingSize = parseFloat(getComputedStyle(heading).fontSize) || 64;
-          const railSize    = railEl ? (parseFloat(getComputedStyle(railEl).fontSize) || 14) : 14;
-          const startScale  = railSize / Math.max(headingSize, 1);
-          const curScale    = startScale + (1 - startScale) * u;
-
-          const curX = startX + (endX - startX) * u;
-          const curY = startY + (endY - startY) * u;
-
-          targetEl.style.position   = 'absolute';
-          targetEl.style.left       = '0';
-          targetEl.style.top        = '0';
-          targetEl.style.willChange = 'transform, opacity';
-          targetEl.style.transform  =
-            `translate(${curX}px, ${curY}px) translate(-50%, -50%) scale(${curScale})`;
-          targetEl.style.opacity    = `${u}`;
-
-          if (railEl) railEl.style.opacity = `${1 - u}`;
-        }
+      // Crisp character-step typing reveal: T -> W -> E -> L -> V -> E
+      charEls.forEach((charEl, idx) => {
+        tl.to(
+          charEl,
+          {
+            opacity: 1,
+            duration: 0.08,
+            ease: 'steps(1)',
+          },
+          idx * 0.11
+        );
       });
 
-      // Underline scrub
       if (underlinePath) {
-        const pct = Math.max(0, Math.min(1, (progress - 0.82) / 0.18));
-        underlinePath.style.strokeDashoffset = `${underlineLen * (1 - pct)}`;
+        tl.to(
+          underlinePath,
+          {
+            strokeDashoffset: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+          },
+          0.15
+        );
       }
-    };
 
-    let ctx = null;
-    let cancelled = false;
+      if (cursorEl) {
+        tl.to(
+          cursorEl,
+          {
+            opacity: 0,
+            duration: 0.35,
+            repeat: 3,
+            yoyo: true,
+            ease: 'steps(1)',
+          },
+          charEls.length * 0.11
+        ).set(cursorEl, { opacity: 0 });
+      }
 
-    const setup = async () => {
-      try { if (document.fonts?.ready) await document.fonts.ready; } catch {}
-      if (cancelled) return;
+      const resetTyping = () => {
+        tl.pause(0);
+        gsap.set(charEls, { opacity: 0 });
+        if (cursorEl) gsap.set(cursorEl, { opacity: 1 });
+        if (underlinePath) underlinePath.style.strokeDashoffset = `${underlineLen}`;
+      };
 
-      // Reset target chars to hidden before ST kicks in
-      gsap.set(targetEls, { opacity: 0, clearProps: 'position,left,top,transform,willChange' });
+      const playTyping = () => {
+        resetTyping();
+        tl.restart();
+      };
 
-      ctx = gsap.context(() => {
-        ScrollTrigger.create({
-          trigger: markBlock,
-          start: MARK_TRANSITION_CONSTANTS.handoffStart,
-          end:   MARK_TRANSITION_CONSTANTS.handoffEnd,
-          scrub: true,
-          invalidateOnRefresh: true,
-          onUpdate:  (self) => applyMorphFrame(self.progress),
-          onRefresh: (self) => applyMorphFrame(self.progress),
-          onLeaveBack: () => applyMorphFrame(0),
-        });
-      }, sectionRef);
+      resetTyping();
 
-      ScrollTrigger.refresh();
-    };
-
-    setup();
-
-    return () => {
-      cancelled = true;
-      // On unmount, restore target els to avoid stale absolute positioning
-      targetEls.forEach((el) => {
-        if (!el) return;
-        el.style.position  = '';
-        el.style.left      = '';
-        el.style.top       = '';
-        el.style.transform = '';
-        el.style.opacity   = '';
-        el.style.willChange = '';
+      ScrollTrigger.create({
+        trigger: markBlock,
+        start: 'top 85%',
+        end: 'bottom 15%',
+        invalidateOnRefresh: true,
+        onEnter: playTyping,
+        onEnterBack: playTyping,
+        onLeaveBack: resetTyping,
       });
-      ctx?.revert();
-    };
-  }, []);
+    }, sectionRef);
 
-  let spanIndex = 0;
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="story"
       ref={sectionRef}
-      /* overflow: visible — mid-flight chars escape section bounds */
       className="relative py-8 sm:py-10 px-6 max-w-6xl mx-auto
-                 min-h-[calc(100vh-5.5rem)] flex flex-col justify-center"
-      style={{ overflow: 'visible' }}
+                 min-h-[calc(100vh-5.5rem)] flex flex-col justify-center bg-transparent"
     >
-      {/* Pre-Footer Vertical-to-Horizontal Expansion */}
+      {/* Animated MARK TWELVE Typography */}
       <div
         id="pre-footer-mark"
         ref={markBlockRef}
-        className="border-t border-b border-fg/[0.12] py-3.5 sm:py-5 mb-5 sm:mb-7 relative z-10"
-        /* position:relative so absolute mid-flight chars are relative to this block */
-        style={{ position: 'relative' }}
+        className="border-t border-b border-fg/[0.12] py-4 sm:py-6 mb-6 sm:mb-8 relative z-10"
       >
-        <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-accent-text font-mono-meta mb-2">
+        <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-accent-text font-mono-meta mb-3">
           <span>The Geometry of Completeness</span>
           <span>12 · Unbroken Loop</span>
         </div>
 
         <h2
           ref={headingRef}
-          className="font-display text-fg whitespace-nowrap select-none
-                     flex items-center justify-between w-full"
+          className="font-display whitespace-nowrap select-none flex items-center justify-center gap-[0.26em] w-full"
         >
           <span className="sr-only">MARK TWELVE</span>
-          {MARK_CHARS.map((char, idx) => {
-            if (char === ' ') {
-              return (
-                <span
-                  key={`gap-${idx}`}
-                  aria-hidden="true"
-                  className="inline-block w-2 sm:w-4 md:w-5 shrink-0"
-                />
-              );
-            }
-            const refIdx = spanIndex++;
-            return (
+          <span aria-hidden="true" style={{ color: '#FF4D00' }}>
+            MARK
+          </span>
+          <span aria-hidden="true" className="inline-flex items-baseline text-fg">
+            {TWELVE_CHARS.map((char, idx) => (
               <span
-                key={`expand-${idx}`}
-                ref={(el) => { charsRef.current[refIdx] = el; }}
-                data-mark-target-char={refIdx}
-                aria-hidden="true"
+                key={`twelve-${idx}`}
+                ref={(el) => {
+                  twelveCharsRef.current[idx] = el;
+                }}
                 className="inline-block"
               >
                 {char}
               </span>
-            );
-          })}
+            ))}
+            <span
+              ref={cursorRef}
+              aria-hidden="true"
+              className="inline-block w-[0.09em] h-[0.78em] ml-[0.08em] align-baseline"
+              style={{ backgroundColor: '#FF4D00' }}
+            />
+          </span>
         </h2>
 
-        {/* Scrubbed accent scribble underline */}
+        {/* Accent scribble underline */}
         <div aria-hidden="true" className="flex justify-center mt-2">
           <svg
             viewBox="0 0 380 18"

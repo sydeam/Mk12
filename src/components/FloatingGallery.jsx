@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { gsap } from '../lib/gsap';
+import { animate } from 'motion/react';
 
 const DEFAULT_CARD_W = 220;
 const DEFAULT_CARD_H = 280;
@@ -8,12 +8,12 @@ const ZOOM = 1.6;
 const ZOOM_FIT = 0.9;
 
 const LAYOUT = [
-  { w: 220, h: 280, x: 12, y: 10 },
-  { w: 260, h: 200, x: 42, y: 35 },
-  { w: 200, h: 260, x: 74, y: 8 },
-  { w: 240, h: 240, x: 24, y: 62 },
-  { w: 220, h: 300, x: 60, y: 72 },
-  { w: 190, h: 220, x: 86, y: 48 },
+  { w: 200, h: 245, x: 12, y: 16 },
+  { w: 235, h: 185, x: 42, y: 34 },
+  { w: 185, h: 230, x: 74, y: 14 },
+  { w: 215, h: 215, x: 24, y: 66 },
+  { w: 200, h: 250, x: 58, y: 74 },
+  { w: 180, h: 205, x: 86, y: 52 },
 ];
 
 function hash01(i) {
@@ -82,15 +82,18 @@ export default function FloatingGallery({
   const seed = useCallback(() => {
     const { w: W, h: H } = sizeRef.current;
     if (!W || !H) return;
-    const responsiveScale = W < 640 ? 0.62 : W < 1024 ? 0.82 : 1;
+    const wScale = W < 480 ? 0.54 : W < 640 ? 0.64 : W < 1024 ? 0.82 : 0.94;
+    const hScale = Math.max(0.58, Math.min(1, H / 580));
+    const responsiveScale = Math.min(wScale, hScale);
 
     partsRef.current = resolvedItems.map((_im, i) => {
       const slot = LAYOUT[i % LAYOUT.length];
       const w = slot.w * slotSX * responsiveScale;
       const h = slot.h * slotSY * responsiveScale;
       const prev = partsRef.current[i];
+      const maxX = Math.max(12, W - w - 12);
       return {
-        x: Math.max(12, Math.min(W - w - 12, (slot.x / 100) * W - w / 2)),
+        x: Math.max(12, Math.min(maxX, (slot.x / 100) * W - w / 2)),
         y: prev ? prev.y : (slot.y / 100) * H - h / 2,
         z: prev ? prev.z : 0,
         targetZ: prev ? prev.targetZ : 0,
@@ -149,11 +152,13 @@ export default function FloatingGallery({
         const targetZ = frozen ? 1 : 0;
         if (a.targetZ !== targetZ) {
           a.targetZ = targetZ;
-          if (zoomAnims.current[i]) zoomAnims.current[i].kill();
-          zoomAnims.current[i] = gsap.to(a, {
-            z: targetZ,
+          if (zoomAnims.current[i]) zoomAnims.current[i].stop();
+          zoomAnims.current[i] = animate(a.z, targetZ, {
             duration: cfg.transitionDuration,
-            ease: 'mtOut',
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (v) => {
+              a.z = v;
+            },
             onComplete: () => {
               zoomAnims.current[i] = null;
             },
@@ -190,7 +195,7 @@ export default function FloatingGallery({
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      zoomAnims.current.forEach((tween) => tween && tween.kill());
+      zoomAnims.current.forEach((ctrl) => ctrl && ctrl.stop());
     };
   }, [rounded]);
 
@@ -201,6 +206,7 @@ export default function FloatingGallery({
         if (zoomed !== null) setZoomed(null);
       }}
       style={{
+        minWidth: '100%',
         width: '100%',
         height: '100%',
         position: 'relative',
@@ -214,7 +220,6 @@ export default function FloatingGallery({
       {resolvedItems.map((im, i) => {
         const slot = LAYOUT[i % LAYOUT.length];
         const isZoom = zoomed === i;
-        const link = im.link || '';
         const hasVideo = Boolean(im.videoSrc);
         const imgSrc =
           im.src ||
@@ -222,10 +227,6 @@ export default function FloatingGallery({
 
         const activate = (e) => {
           e?.stopPropagation();
-          if (isZoom && link) {
-            window.open(link, '_blank', 'noopener,noreferrer');
-            return;
-          }
           if (zoomed !== null) {
             setZoomed(null);
             return;
@@ -244,7 +245,7 @@ export default function FloatingGallery({
             tabIndex={0}
             aria-pressed={isZoom}
             aria-label={im.title || `Portfolio slot ${i + 1}`}
-            data-cursor-label={isZoom ? 'CLOSE' : 'FOCUS'}
+            data-cursor-label={isZoom ? 'Close' : 'View'}
             className="cursor-target bg-surface"
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
