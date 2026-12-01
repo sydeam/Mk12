@@ -1,11 +1,10 @@
 /**
- * scribbleShader.js — Shaders & constants for the toned-down layered planes
- * and the interactive particle disintegration logo in ThreeBackdrop.
+ * scribbleShader.js — Shaders & constants for the toned-down layered planes in ThreeBackdrop.
  * All accent colors are read from --c-accent at runtime.
  */
 
 export const SCRIBBLE_CONSTANTS = {
-  texturePath: '/mark-twelve-scribble.png',
+  texturePath: `${import.meta.env.BASE_URL}mark-twelve-scribble.png`,
   drawDurationSec: 2.2,
   drawStaggerSec: 0.15,
   jitterAmplitudePx: 1.2,
@@ -17,12 +16,6 @@ export const SCRIBBLE_CONSTANTS = {
   scrollDriftLeft: -0.65,
   maxPixelRatioDesktop: 2,
   maxPixelRatioMobile: 1.5,
-  maxParticlesDesktop: 12000,
-  maxParticlesMobile: 4000,
-  particleScatterRadius: 1.35,
-  particleScatterMaxRatio: 0.6, // max displacement ≈ 0.6 of logo height
-  hoverInDurationSec: 0.4,
-  hoverOutDurationSec: 0.9,
 };
 
 export const SCRIBBLE_VERTEX_SHADER = /* glsl */ `
@@ -95,66 +88,5 @@ export const SCRIBBLE_FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.003) discard;
 
     gl_FragColor = vec4(uAccent, clamp(alpha, 0.0, 0.15));
-  }
-`;
-
-export const PARTICLE_VERTEX_SHADER = /* glsl */ `
-  attribute vec3 aSeed;
-
-  varying float vAlpha;
-
-  uniform float uTime;
-  uniform vec3 uPointer;
-  uniform float uHover;
-  uniform float uPixelRatio;
-  uniform float uLogoHeight;
-  uniform float uScatterRadius;
-  uniform float uMaxDispRatio;
-  uniform float uScrollFade;
-
-  void main() {
-    vec3 pos = position;
-
-    // Tiny idle organic drift
-    float idleX = sin(uTime * 0.9 + aSeed.x * 6.2831) * 0.008;
-    float idleY = cos(uTime * 0.75 + aSeed.y * 6.2831) * 0.008;
-    pos.x += idleX * (1.0 - uHover * 0.5);
-    pos.y += idleY * (1.0 - uHover * 0.5);
-
-    // Pointer radial scatter + curl noise in vertex shader (returns to exact rest when uHover == 0)
-    vec2 toParticle = pos.xy - uPointer.xy;
-    float dist = length(toParticle);
-    float falloff = smoothstep(uScatterRadius, 0.0, dist);
-
-    vec2 radialDir = dist > 0.0001 ? normalize(toParticle) : normalize(aSeed.xy * 2.0 - 1.0);
-    // Curl-like perpendicular swirl
-    vec2 curlDir = vec2(-radialDir.y, radialDir.x) * (aSeed.z * 2.0 - 1.0);
-    vec2 disperseDir = normalize(radialDir + curlDir * 0.65);
-
-    float maxDisp = uLogoHeight * uMaxDispRatio;
-    float dispAmt = uHover * falloff * maxDisp * (0.45 + 0.55 * aSeed.x);
-    pos.xy += disperseDir * dispAmt;
-    pos.z += uHover * falloff * (aSeed.y - 0.5) * maxDisp * 0.4;
-
-    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-    gl_Position = projectionMatrix * mvPosition;
-    gl_PointSize = clamp((2.6 * uPixelRatio) * (4.8 / max(-mvPosition.z, 1.0)), 1.5, 6.0);
-
-    vAlpha = (0.72 + 0.28 * aSeed.z) * (1.0 - uHover * falloff * 0.35) * uScrollFade;
-  }
-`;
-
-export const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
-  precision mediump float;
-
-  varying float vAlpha;
-  uniform vec3 uAccent;
-
-  void main() {
-    vec2 c = gl_PointCoord - vec2(0.5);
-    float d = length(c);
-    if (d > 0.5) discard;
-    float soft = 1.0 - smoothstep(0.25, 0.5, d);
-    gl_FragColor = vec4(uAccent, soft * vAlpha);
   }
 `;

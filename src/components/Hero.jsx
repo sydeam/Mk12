@@ -35,17 +35,6 @@ export default function Hero({ onOpenSayHello }) {
         data-hero-content
         className="hero-pending relative z-10 flex flex-col items-center w-full"
       >
-        {/* Kicker Tag */}
-        <div
-          data-hero-accent
-          className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-fg/15 bg-surface/80 backdrop-blur-md mb-6"
-        >
-          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-          <span className="font-mono-meta text-[11px] font-bold tracking-[0.2em] uppercase text-fg/85">
-            MARK TWELVE — Creative Marketing Agency
-          </span>
-        </div>
-
         {/* Bold Headline */}
         <div data-hero-headline-wrap className="w-full">
           <h1
@@ -101,18 +90,6 @@ export default function Hero({ onOpenSayHello }) {
             <span>Literally, Skip to Work</span>
             <Icon icon="solar:arrow-down-linear" aria-hidden="true" className="w-4 h-4 text-accent" />
           </a>
-        </div>
-
-        {/* Scroll Cue */}
-        <div
-          data-hero-accent
-          aria-hidden="true"
-          className="hidden md:flex flex-col items-center gap-2 mt-16 opacity-60"
-        >
-          <span className="font-mono-meta text-[10px] uppercase tracking-[0.24em] text-muted">
-            Scroll
-          </span>
-          <span className="w-px h-8 bg-gradient-to-b from-accent to-transparent" />
         </div>
       </div>
     </section>

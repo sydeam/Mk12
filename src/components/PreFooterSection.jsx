@@ -157,11 +157,6 @@ export default function PreFooterSection({ onOpenSayHello }) {
         ref={markBlockRef}
         className="border-t border-b border-fg/[0.12] py-4 sm:py-6 mb-6 sm:mb-8 relative z-10"
       >
-        <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-accent-text font-mono-meta mb-3">
-          <span>The Geometry of Completeness</span>
-          <span>12 · Unbroken Loop</span>
-        </div>
-
         <h2
           ref={headingRef}
           className="font-display whitespace-nowrap select-none flex items-center justify-center gap-[0.26em] w-full"
@@ -209,54 +204,16 @@ export default function PreFooterSection({ onOpenSayHello }) {
         </div>
       </div>
 
-      {/* Two-Column Split: Founder + Quote */}
+      {/* Story & Philosophy */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: DUR.reveal, ease: EASE.out }}
-        className="grid md:grid-cols-12 gap-6 lg:gap-9 items-center relative z-10"
+        className="max-w-3xl mx-auto relative z-10"
       >
-        {/* Left Column: Founder Image Slot */}
-        <div className="md:col-span-4 max-w-[290px] sm:max-w-[320px] md:max-w-none mx-auto w-full">
-          <div className="relative rounded-2xl border border-fg/[0.12] bg-surface overflow-hidden shadow-xl group">
-            <div aria-hidden="true" className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-accent z-20 pointer-events-none" />
-            <div aria-hidden="true" className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-accent z-20 pointer-events-none" />
-
-            <div className="h-[220px] sm:h-[245px] md:h-[260px] w-full relative flex flex-col
-                            items-center justify-center bg-surface-muted grayscale px-4">
-              <div className="w-16 h-16 rounded-full border border-fg/20 bg-fg/[0.04]
-                              flex items-center justify-center mb-3">
-                <Icon icon="solar:user-rounded-linear" className="w-8 h-8 text-muted" />
-              </div>
-              <span className="font-display text-base tracking-wider uppercase text-fg">
-                Satya Gayathri
-              </span>
-              <span className="text-[11px] uppercase tracking-[0.18em] text-accent-text mt-1 font-mono-meta">
-                Founder Portrait Slot (B&amp;W)
-              </span>
-              <p className="text-[11px] text-muted mt-2 text-center leading-snug">
-                Drop founder B&amp;W portrait here
-              </p>
-            </div>
-
-            <div className="px-4 py-2.5 border-t border-fg/[0.12] bg-surface flex items-center justify-between">
-              <div>
-                <p className="font-display text-xs text-fg">Satya Gayathri</p>
-                <p className="text-[11px] text-muted">Founder, MARK TWELVE</p>
-              </div>
-              <img
-                src="/mark-twelve-scribble.png"
-                alt=""
-                aria-hidden="true"
-                className="h-4 w-auto opacity-85"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Quote & Story */}
-        <div className="md:col-span-8 space-y-3">
+        {/* Quote & Story */}
+        <div className="space-y-4">
           <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-accent-text font-mono-meta">
             Our Story &amp; Philosophy
           </span>

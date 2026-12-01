@@ -71,7 +71,7 @@ export default function Footer({ onOpenSayHello }) {
         >
           <div className="flex items-center justify-center gap-3">
             <img
-              src="/mark-twelve-scribble.png"
+              src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`}
               alt="MARK TWELVE"
               className="h-8 w-auto object-contain"
             />

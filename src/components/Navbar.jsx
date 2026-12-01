@@ -127,14 +127,17 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
         <div className="max-w-7xl mx-auto relative flex items-center justify-between gap-4">
           <a
             href="#home"
-            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg py-1 pr-2"
+            className="group flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg py-1 pr-2"
             aria-label="MARK TWELVE Home"
           >
             <img
-              src="/mark-twelve-scribble.png"
+              src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`}
               alt="MARK TWELVE"
-              className="h-7 w-auto object-contain"
+              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
+            <span className="font-display text-fg text-sm sm:text-base tracking-[-0.04em] uppercase transition-colors duration-300 group-hover:text-accent">
+              MARK TWELVE
+            </span>
           </a>
 
           {/* Top Center: Segmented Light / Dark Mode Switch */}
@@ -197,7 +200,7 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
       {/* Preserved Bottom-Center Pill Navigation */}
       <div className="bottom-nav-bar">
         <PillNav
-          logo={<img src="/mark-twelve-scribble.png" alt="MARK TWELVE" />}
+          logo={<img src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`} alt="MARK TWELVE" />}
           logoAlt="MARK TWELVE"
           logoHref="#home"
           items={bottomNavItems}

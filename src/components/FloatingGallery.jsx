@@ -1,19 +1,19 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { animate } from 'motion/react';
 
-const DEFAULT_CARD_W = 220;
-const DEFAULT_CARD_H = 280;
+const DEFAULT_CARD_W = 265;
+const DEFAULT_CARD_H = 335;
 const SPEED_REF = 40;
 const ZOOM = 1.6;
 const ZOOM_FIT = 0.9;
 
 const LAYOUT = [
-  { w: 200, h: 245, x: 12, y: 16 },
-  { w: 235, h: 185, x: 42, y: 34 },
-  { w: 185, h: 230, x: 74, y: 14 },
-  { w: 215, h: 215, x: 24, y: 66 },
-  { w: 200, h: 250, x: 58, y: 74 },
-  { w: 180, h: 205, x: 86, y: 52 },
+  { w: 265, h: 335, x: 12, y: 16 },
+  { w: 285, h: 220, x: 42, y: 34 },
+  { w: 240, h: 285, x: 74, y: 14 },
+  { w: 265, h: 265, x: 24, y: 66 },
+  { w: 250, h: 310, x: 58, y: 74 },
+  { w: 225, h: 250, x: 86, y: 52 },
 ];
 
 function hash01(i) {
@@ -53,8 +53,8 @@ function roundedClip(w, h, pct) {
 export default function FloatingGallery({
   items = [],
   background = 'transparent',
-  cardWidth = 220,
-  cardHeight = 280,
+  cardWidth = 265,
+  cardHeight = 335,
   rounded = 16,
   speed = 46,
   fade = 14,

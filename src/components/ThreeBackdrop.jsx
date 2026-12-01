@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { gsap } from '../lib/gsap';
 import {
-  PARTICLE_FRAGMENT_SHADER,
-  PARTICLE_VERTEX_SHADER,
   SCRIBBLE_CONSTANTS,
   SCRIBBLE_FRAGMENT_SHADER,
   SCRIBBLE_VERTEX_SHADER,
@@ -36,9 +34,8 @@ function readAccentRgb() {
 }
 
 /**
- * ThreeBackdrop — Single WebGL canvas combining:
- * 1. Toned-down layered scribble planes (max 0.15 opacity, normal blending, scroll fade to ~8%).
- * 2. Interactive particle disintegration logo sampled from /mark-twelve-scribble.png.
+ * ThreeBackdrop — Single WebGL canvas rendering:
+ * Toned-down layered scribble planes (max 0.15 opacity, normal blending, scroll fade to ~0%).
  * Reads --c-accent from CSS at runtime and updates uniforms on data-theme changes.
  */
 export default function ThreeBackdrop({ theme = 'dark' }) {
@@ -113,13 +110,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
     const layerGeometries = [];
     let scribbleTexture = null;
 
-    let particleGeometry = null;
-    let particleMaterial = null;
-    let particlePoints = null;
-    const logoPlaneZ = 1.25;
-    let logoWorldW = 2.6;
-    let logoWorldH = 1.5;
-
     const getBasePlaneSize = (aspectRatio = 631 / 363) => {
       const dist = camera.position.z;
       const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * dist;
@@ -127,85 +117,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
       const planeW = Math.min(visibleWidth * 0.7, 6.4);
       const planeH = planeW / aspectRatio;
       return { planeW, planeH };
-    };
-
-    const buildParticlesFromImage = (img) => {
-      const cap =
-        width < 768
-          ? SCRIBBLE_CONSTANTS.maxParticlesMobile
-          : SCRIBBLE_CONSTANTS.maxParticlesDesktop;
-
-      const sampleW = 240;
-      const imgAspect = img.width && img.height ? img.width / img.height : 631 / 363;
-      const sampleH = Math.max(1, Math.round(sampleW / imgAspect));
-
-      const offscreen = document.createElement('canvas');
-      offscreen.width = sampleW;
-      offscreen.height = sampleH;
-      const ctx2d = offscreen.getContext('2d', { willReadFrequently: true });
-      if (!ctx2d) return;
-
-      ctx2d.drawImage(img, 0, 0, sampleW, sampleH);
-      const { data } = ctx2d.getImageData(0, 0, sampleW, sampleH);
-
-      const candidates = [];
-      for (let y = 0; y < sampleH; y++) {
-        for (let x = 0; x < sampleW; x++) {
-          const alpha = data[(y * sampleW + x) * 4 + 3];
-          if (alpha > 40) {
-            candidates.push([x / sampleW - 0.5, 0.5 - y / sampleH]);
-          }
-        }
-      }
-
-      if (!candidates.length) return;
-
-      const count = Math.min(cap, candidates.length);
-      const positions = new Float32Array(count * 3);
-      const seeds = new Float32Array(count * 3);
-
-      logoWorldW = width < 768 ? 2.15 : 2.9;
-      logoWorldH = logoWorldW / imgAspect;
-
-      const stride = candidates.length / count;
-      for (let i = 0; i < count; i++) {
-        const idx = Math.min(candidates.length - 1, Math.floor(i * stride));
-        const [nx, ny] = candidates[idx];
-        positions[i * 3] = nx * logoWorldW;
-        positions[i * 3 + 1] = ny * logoWorldH;
-        positions[i * 3 + 2] = logoPlaneZ;
-
-        seeds[i * 3] = Math.random();
-        seeds[i * 3 + 1] = Math.random();
-        seeds[i * 3 + 2] = Math.random();
-      }
-
-      particleGeometry = new THREE.BufferGeometry();
-      particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      particleGeometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 3));
-
-      particleMaterial = new THREE.ShaderMaterial({
-        vertexShader: PARTICLE_VERTEX_SHADER,
-        fragmentShader: PARTICLE_FRAGMENT_SHADER,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.NormalBlending,
-        uniforms: {
-          uTime: { value: 0 },
-          uPointer: { value: new THREE.Vector3(0, 0, logoPlaneZ) },
-          uHover: { value: 0 },
-          uAccent: { value: accentVec },
-          uPixelRatio: { value: dpr },
-          uLogoHeight: { value: logoWorldH },
-          uScatterRadius: { value: SCRIBBLE_CONSTANTS.particleScatterRadius },
-          uMaxDispRatio: { value: SCRIBBLE_CONSTANTS.particleScatterMaxRatio },
-          uScrollFade: { value: 1 },
-        },
-      });
-
-      particlePoints = new THREE.Points(particleGeometry, particleMaterial);
-      particlePoints.renderOrder = 20;
-      scene.add(particlePoints);
     };
 
     const textureLoader = new THREE.TextureLoader();
@@ -267,7 +178,7 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
         });
 
         if (tex.image) {
-          buildParticlesFromImage(tex.image);
+          // particle system removed
         }
 
         maybeStartDrawOn();
@@ -288,45 +199,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
       attributes: true,
       attributeFilter: ['data-theme'],
     });
-
-    // Pointer unprojection onto logoPlaneZ
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2(99, 99);
-    const targetPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -logoPlaneZ);
-    const pointerWorld = new THREE.Vector3(0, 0, logoPlaneZ);
-    const hoverState = { value: 0 };
-    let isPointerOverLogo = false;
-    let hoverTween = null;
-
-    const setHoverTarget = (over) => {
-      if (over === isPointerOverLogo) return;
-      isPointerOverLogo = over;
-      if (hoverTween) hoverTween.kill();
-      hoverTween = gsap.to(hoverState, {
-        value: over ? 1 : 0,
-        duration: over
-          ? SCRIBBLE_CONSTANTS.hoverInDurationSec
-          : SCRIBBLE_CONSTANTS.hoverOutDurationSec,
-        ease: over ? 'mtOut' : 'mtInOut',
-      });
-    };
-
-    const onPointerMove = (e) => {
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
-      pointerNdc.set((e.clientX / w) * 2 - 1, -(e.clientY / h) * 2 + 1);
-      raycaster.setFromCamera(pointerNdc, camera);
-      if (raycaster.ray.intersectPlane(targetPlane, pointerWorld)) {
-        const insideX = Math.abs(pointerWorld.x) <= logoWorldW * 0.62;
-        const insideY = Math.abs(pointerWorld.y) <= logoWorldH * 0.72;
-        setHoverTarget(insideX && insideY);
-      }
-    };
-
-    const onPointerLeave = () => setHoverTarget(false);
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.documentElement.addEventListener('mouseleave', onPointerLeave, { passive: true });
 
     // Scroll exit: move background logo left past viewport edge and fade to 0
     const scrollState = { handoff: 0 };
@@ -405,9 +277,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
       renderer.setPixelRatio(nextDpr);
       renderer.setSize(w, h);
       resolutionVec.set(w, h);
-      if (particleMaterial) {
-        particleMaterial.uniforms.uPixelRatio.value = nextDpr;
-      }
       renderOnce();
     };
 
@@ -472,13 +341,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
         mat.uniforms.uJitterMix.value = jitterMix;
         mat.uniforms.uScrollHandoff.value = handoff;
       });
-
-      if (particleMaterial) {
-        particleMaterial.uniforms.uTime.value = elapsed;
-        particleMaterial.uniforms.uPointer.value.copy(pointerWorld);
-        particleMaterial.uniforms.uHover.value = hoverState.value;
-        particleMaterial.uniforms.uScrollFade.value = Math.max(0, 1 - handoff);
-      }
     };
 
     function renderOnce() {
@@ -507,11 +369,8 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
       disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       window.clearTimeout(safetyTimer);
-      if (hoverTween) hoverTween.kill();
       motionQuery.removeEventListener('change', onMotionChange);
       window.removeEventListener('trigger-blob-reveal', startDrawOn);
-      window.removeEventListener('pointermove', onPointerMove);
-      document.documentElement.removeEventListener('mouseleave', onPointerLeave);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
@@ -521,8 +380,6 @@ export default function ThreeBackdrop({ theme = 'dark' }) {
 
       layerGeometries.forEach((geo) => geo.dispose());
       layerMaterials.forEach((mat) => mat.dispose());
-      particleGeometry?.dispose();
-      particleMaterial?.dispose();
       scribbleTexture?.dispose();
       renderer.dispose();
 
