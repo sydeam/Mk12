@@ -5,14 +5,16 @@ import ThreeBackdrop from './components/ThreeBackdrop';
 import Navbar from './components/Navbar';
 import SayHelloDrawer from './components/SayHelloDrawer';
 import Hero from './components/Hero';
+import WhatsMarkSection from './components/WhatsMarkSection';
 import ClientMarquee from './components/ClientMarquee';
 import MarkMadeSection from './components/MarkMadeSection';
 // import ServicesSection from './components/ServicesSection';
 // import ProcessSection from './components/ProcessSection';
-import CasesSection from './components/CasesSection';
+// import CasesSection from './components/CasesSection';
 import LeadershipSection from './components/LeadershipSection';
+import FinalCtaSection from './components/FinalCtaSection';
 import ContactForm from './components/ContactForm';
-import PreFooterSection from './components/PreFooterSection';
+// import PreFooterSection from './components/PreFooterSection';
 import Footer from './components/Footer';
 import { ScrollTrigger } from './lib/gsap';
 import { destroyLenis, getLenis, initLenis } from './lib/lenis';
@@ -109,13 +111,15 @@ export default function App() {
         <main className="relative z-10">
           <Hero onOpenSayHello={openSayHello} />
           <ClientMarquee />
+          <WhatsMarkSection />
           <MarkMadeSection />
           {/* <ServicesSection onOpenSayHello={openSayHello} /> */}
           {/* <ProcessSection onOpenSayHello={openSayHello} /> */}
-          <CasesSection onOpenSayHello={openSayHello} />
+          {/* <CasesSection onOpenSayHello={openSayHello} /> */}
           <ContactForm />
-          <PreFooterSection onOpenSayHello={openSayHello} />
+          {/* <PreFooterSection onOpenSayHello={openSayHello} /> */}
           <LeadershipSection />
+          <FinalCtaSection onOpenSayHello={openSayHello} />
         </main>
 
         <Footer onOpenSayHello={openSayHello} />

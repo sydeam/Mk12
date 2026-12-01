@@ -29,7 +29,7 @@ export default function Hero({ onOpenSayHello }) {
   return (
     <section
       id="home"
-      className="relative min-h-[86vh] flex flex-col items-center justify-center pt-28 pb-16 px-6 max-w-5xl mx-auto text-center overflow-hidden"
+      className="relative min-h-[74vh] flex flex-col items-center justify-center pt-24 pb-8 px-6 max-w-5xl mx-auto text-center overflow-hidden"
     >
       <div
         data-hero-content

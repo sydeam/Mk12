@@ -113,19 +113,6 @@ export default function MarkMadeSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 md:mb-5">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, ease: EASE.out }}
-              className="inline-flex items-center gap-2.5 mb-3"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              <span className="font-mono-meta text-xs font-bold uppercase tracking-[0.26em] text-accent-text">
-                Portfolio
-              </span>
-            </motion.div>
-
             <motion.h2
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
