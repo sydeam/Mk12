@@ -5,9 +5,8 @@ import ThreeBackdrop from './components/ThreeBackdrop';
 import Navbar from './components/Navbar';
 import SayHelloDrawer from './components/SayHelloDrawer';
 import Hero from './components/Hero';
-import ClientCapabilitiesSection from './components/ClientCapabilitiesSection';
-import MarkMadeSection from './components/MarkMadeSection';
 import ClientMarquee from './components/ClientMarquee';
+import MarkMadeSection from './components/MarkMadeSection';
 // import ServicesSection from './components/ServicesSection';
 // import ProcessSection from './components/ProcessSection';
 import CasesSection from './components/CasesSection';
@@ -109,15 +108,14 @@ export default function App() {
 
         <main className="relative z-10">
           <Hero onOpenSayHello={openSayHello} />
-          <ClientCapabilitiesSection />
-          <MarkMadeSection />
           <ClientMarquee />
+          <MarkMadeSection />
           {/* <ServicesSection onOpenSayHello={openSayHello} /> */}
           {/* <ProcessSection onOpenSayHello={openSayHello} /> */}
           <CasesSection onOpenSayHello={openSayHello} />
-          <LeadershipSection />
           <ContactForm />
           <PreFooterSection onOpenSayHello={openSayHello} />
+          <LeadershipSection />
         </main>
 
         <Footer onOpenSayHello={openSayHello} />
