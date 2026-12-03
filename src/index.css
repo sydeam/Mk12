@@ -113,7 +113,7 @@
   z-index: 1;
 }
 
-[data-theme="dark"] .segmented-indicator {
+[data-theme="light"] .segmented-indicator {
   transform: translateX(100%);
 }
 

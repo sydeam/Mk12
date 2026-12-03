@@ -51,55 +51,66 @@ export default function ContactForm() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-8">
-            <p className="text-base sm:text-xl leading-[2] text-fg/85 font-light">
-              <span className="font-semibold text-accent-text">Hello / Hai.</span>{' '}
-              Your name is{' '}
-              <input
-                type="text"
-                required
-                aria-label="Your name"
-                value={form.name}
-                onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                placeholder="your name"
-                className="blank-input w-48 sm:w-64 inline-block"
-              />
-              . An email we can contact you at is{' '}
-              <input
-                type="email"
-                required
-                aria-label="Your email"
-                value={form.email}
-                onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                placeholder="you@brand.com"
-                className="blank-input w-56 sm:w-72 inline-block"
-              />
-              . The company you associate with is called{' '}
-              <input
-                type="text"
-                aria-label="Your company"
-                value={form.company}
-                onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
-                placeholder="company name"
-                className="blank-input w-48 sm:w-64 inline-block"
-              />
-              . If you know what your mark should look like, it would be{' '}
-              <input
-                type="text"
-                aria-label="Your mark vision"
-                value={form.markVision}
-                onChange={(e) => setForm((p) => ({ ...p, markVision: e.target.value }))}
-                placeholder="unforgettable, bold, iconic"
-                className="blank-input w-64 sm:w-96 inline-block"
-              />
-              .
-            </p>
+            <div className="text-base sm:text-xl leading-[2] text-fg/85 font-light">
+              <p>
+                <span className="font-semibold text-accent-text">Hello / Hai.</span>{' '}
+                Your name is{' '}
+                <input
+                  type="text"
+                  required
+                  aria-label="Your name"
+                  value={form.name}
+                  onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                  placeholder="your name"
+                  className="blank-input w-48 sm:w-64 inline-block"
+                />
+                .
+              </p>
+              <p>
+                An email we can contact you at is{' '}
+                <input
+                  type="email"
+                  required
+                  aria-label="Your email"
+                  value={form.email}
+                  onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                  placeholder="you@brand.com"
+                  className="blank-input w-56 sm:w-72 inline-block"
+                />
+                .
+              </p>
+              <p>
+                The company you associate with is called{' '}
+                <input
+                  type="text"
+                  aria-label="Your company"
+                  value={form.company}
+                  onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
+                  placeholder="company name"
+                  className="blank-input w-48 sm:w-64 inline-block"
+                />
+                .
+              </p>
+              <p>
+                If you know what your mark should look like, it would be{' '}
+                <input
+                  type="text"
+                  aria-label="Your mark vision"
+                  value={form.markVision}
+                  onChange={(e) => setForm((p) => ({ ...p, markVision: e.target.value }))}
+                  placeholder="unforgettable, bold, iconic"
+                  className="blank-input w-64 sm:w-96 inline-block"
+                />
+                .
+              </p>
+            </div>
 
-            <div>
+            <div className="flex justify-center">
               <button
                 type="submit"
-                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full border border-fg/20 hover:border-accent hover:bg-accent text-fg hover:text-on-accent text-xs font-bold uppercase tracking-[0.22em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-accent hover:bg-accent/90 text-on-accent text-xs font-bold uppercase tracking-[0.22em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Icon icon="solar:hand-shake-linear" className="w-5 h-5 text-accent group-hover:text-on-accent transition-colors" />
+                <Icon icon="solar:hand-shake-linear" className="w-5 h-5" />
                 <span>Send It</span>
               </button>
             </div>

@@ -29,12 +29,16 @@ export default function Hero({ onOpenSayHello }) {
   return (
     <section
       id="home"
-      className="relative min-h-[74vh] flex flex-col items-center justify-center pt-24 pb-8 px-6 max-w-5xl mx-auto text-center overflow-hidden"
+      className="relative flex-1 w-full flex flex-col items-center justify-center pt-28 pb-12 px-6 max-w-5xl mx-auto text-center overflow-hidden"
     >
       <div
         data-hero-content
         className="hero-pending relative z-10 flex flex-col items-center w-full"
       >
+        <p data-hero-accent className="font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-accent-text mb-5">
+          So, you have a business. What&apos;s next?
+        </p>
+
         {/* Bold Headline */}
         <div data-hero-headline-wrap className="w-full">
           <h1

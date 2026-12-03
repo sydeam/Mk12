@@ -7,7 +7,7 @@ export default function ClientMarquee() {
   return (
     <section
       aria-label="Featured Clients and Capabilities"
-      className="py-5 md:py-6 mb-10 md:mb-14 border-y border-fg/[0.12] bg-transparent overflow-hidden"
+      className="shrink-0 py-5 md:py-6 border-y border-fg/[0.12] bg-transparent overflow-hidden"
     >
       <div className="flex w-max animate-marquee items-center gap-10">
         {repeated.map((label, idx) => (

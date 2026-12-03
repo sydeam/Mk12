@@ -45,6 +45,8 @@ const getDelays = (count, order, stagger) => {
 
 const ScrollFloat = ({
   children,
+  as: Tag = 'h2',
+  id,
   scrollContainerRef,
   containerClassName = '',
   textClassName = '',
@@ -237,7 +239,8 @@ const ScrollFloat = ({
   ]);
 
   return (
-    <h2
+    <Tag
+      id={id}
       ref={containerRef}
       className={`scroll-float ${effect === 'float' ? '' : 'scroll-float--open'} ${containerClassName}`}
     >
@@ -250,7 +253,7 @@ const ScrollFloat = ({
       >
         {splitText ?? children}
       </span>
-    </h2>
+    </Tag>
   );
 };
 

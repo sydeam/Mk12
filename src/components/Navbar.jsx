@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import PillNav from './reactbits/PillNav';
-import SpecularButton from './reactbits/SpecularButton';
+import React from 'react';
+// import { useEffect, useState } from 'react';
+// import PillNav from './reactbits/PillNav';
 import { getLenis } from '../lib/lenis';
 
 export default function Navbar({ theme, setTheme, onOpenSayHello }) {
+  /* Restore with the bottom navigation.
   const [activeHref, setActiveHref] = useState('#home');
+  */
 
   const toggleTheme = () => {
     const currentTheme = document.documentElement.getAttribute('data-theme') || theme || 'dark';
@@ -82,6 +84,7 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
     }, 900);
   };
 
+  /* Restore with the bottom navigation.
   const bottomNavItems = [
     { label: 'Home', href: '#home' },
     { label: 'Work', href: '#mark-made' },
@@ -117,6 +120,7 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
       window.removeEventListener('resize', updateActive);
     };
   }, []);
+  */
 
   const isLight = theme === 'light';
 
@@ -131,13 +135,10 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
             aria-label="MARK TWELVE Home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`}
+              src={`${import.meta.env.BASE_URL}${isLight ? 'logo-white.png' : 'logo-dark.png'}`}
               alt="MARK TWELVE"
-              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-display text-fg text-sm sm:text-base tracking-[-0.04em] uppercase transition-colors duration-300 group-hover:text-accent">
-              MARK TWELVE
-            </span>
           </a>
 
           {/* Top Center: Segmented Light / Dark Mode Switch */}
@@ -156,8 +157,8 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
               aria-label="Toggle Light or Dark Theme"
             >
               <div className="segmented-indicator" />
-              <span className="segment-label segment-light">Light</span>
               <span className="segment-label segment-dark">Dark</span>
+              <span className="segment-label segment-light">Light</span>
             </div>
           </div>
 
@@ -172,32 +173,18 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
               {isLight ? 'Dark' : 'Light'}
             </button>
 
-            <SpecularButton
-              size="sm"
-              radius={14}
-              tint={isLight ? 'rgb(241, 240, 237)' : 'rgb(23, 23, 23)'}
-              tintOpacity={0.75}
-              textColor={isLight ? '#000000' : '#ffffff'}
-              lineColor="rgb(var(--c-accent))"
-              baseColor={isLight ? '#a3a3a3' : '#525252'}
-              intensity={1}
-              idleIntensity={0.35}
-              shineSize={10}
-              shineFade={34}
-              thickness={1.2}
-              glow={1}
-              followMouse
-              proximity={250}
+            <button
+              type="button"
               onClick={onOpenSayHello}
-              className="font-nav text-xs sm:text-[13px] font-semibold tracking-wide"
+              className="font-nav rounded-full bg-accent px-5 py-2.5 text-on-accent text-xs sm:text-[13px] font-semibold tracking-wide transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
             >
               Say Hello
-            </SpecularButton>
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Preserved Bottom-Center Pill Navigation */}
+      {/* Bottom navigation retained for a future multi-page site.
       <div className="bottom-nav-bar">
         <PillNav
           logo={<img src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`} alt="MARK TWELVE" />}
@@ -225,6 +212,7 @@ export default function Navbar({ theme, setTheme, onOpenSayHello }) {
           className="font-nav"
         />
       </div>
+      */}
     </>
   );
 }

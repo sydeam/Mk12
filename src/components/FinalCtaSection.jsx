@@ -5,7 +5,7 @@ import { DUR, EASE } from '../lib/motion';
 
 /**
  * FinalCtaSection — Closing editorial call-to-action placed after
- * LeadershipSection (Founder & Co-Founder Lanyards) and immediately before Footer.
+ * LeadershipSection (Founder & Co-Founder Lanyards).
  */
 export default function FinalCtaSection({ onOpenSayHello }) {
   return (
@@ -21,6 +21,9 @@ export default function FinalCtaSection({ onOpenSayHello }) {
         transition={{ duration: DUR.reveal, ease: EASE.out }}
         className="border-t border-fg/[0.12] pt-16 md:pt-20 flex flex-col items-center"
       >
+        <span className="self-start font-mono-meta text-xs font-bold uppercase tracking-[0.2em] text-accent-text mb-6">
+          Creative Marketing Agency
+        </span>
         <h2 className="font-display text-3xl sm:text-5xl md:text-6xl text-fg tracking-tight leading-[1.06] max-w-4xl mb-6">
           Your search for a creative marketing team ends here.
         </h2>
@@ -33,7 +36,7 @@ export default function FinalCtaSection({ onOpenSayHello }) {
         <button
           type="button"
           onClick={onOpenSayHello}
-          className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#FF4D00] hover:bg-[#FF4D00]/90 text-white text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-[#FF4D00]/20 hover:shadow-[#FF4D00]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] focus-visible:ring-offset-2 focus-visible:ring-offset-main"
+          className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-accent hover:bg-accent/90 text-on-accent text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-accent/20 hover:shadow-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
         >
           <span>Let&apos;s Work Together</span>
           <Icon
