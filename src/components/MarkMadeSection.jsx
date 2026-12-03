@@ -1,5 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { MARK_MADE_REELS } from '../data/markTwelveData';
+import ScrollFloat from './reactbits/ScrollFloat';
 import './MarkMadeSection.css';
 
 const mediaBase = import.meta.env.BASE_URL + 'reels/';
@@ -127,8 +128,20 @@ export default function MarkMadeSection() {
   return (
     <section id="mark-made" className="reel-section" aria-labelledby="mark-made-title">
       <header className="reel-heading">
-        <h2 id="mark-made-title" className="font-display text-3xl sm:text-4xl md:text-5xl">Mark Made</h2>
-        <p className="text-sm sm:text-base text-muted font-light">Take a look at what we&apos;ve been creating.</p>
+        <ScrollFloat
+          id="mark-made-title"
+          containerClassName="!my-0 w-full"
+          textClassName="!font-display !text-3xl sm:!text-4xl md:!text-5xl !font-normal !leading-[1.08] !text-left text-fg"
+        >
+          Mark Made
+        </ScrollFloat>
+        <ScrollFloat
+          as="p"
+          containerClassName="!my-0 w-full"
+          textClassName="!font-sans !text-sm sm:!text-base !font-light !leading-relaxed !text-left text-muted"
+        >
+          Take a look at what we&apos;ve been creating.
+        </ScrollFloat>
       </header>
       <div className="reel-viewport" ref={viewportRef} data-lenis-prevent-horizontal>
         <div className="reel-track">

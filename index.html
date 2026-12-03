@@ -4,6 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+    html.lenis:not(.lenis-autoToggle).lenis-stopped {
+      overflow-y: scroll;
+    }
+  </style>
   <link rel="icon" type="image/png" href="/mark-twelve-scribble.png" />
   <script>
     (function () {

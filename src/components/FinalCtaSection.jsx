@@ -21,6 +21,9 @@ export default function FinalCtaSection({ onOpenSayHello }) {
         transition={{ duration: DUR.reveal, ease: EASE.out }}
         className="border-t border-fg/[0.12] pt-16 md:pt-20 flex flex-col items-center"
       >
+        <span className="self-start font-mono-meta text-xs font-bold uppercase tracking-[0.2em] text-accent-text mb-6">
+          Creative Marketing Agency
+        </span>
         <h2 className="font-display text-3xl sm:text-5xl md:text-6xl text-fg tracking-tight leading-[1.06] max-w-4xl mb-6">
           Your search for a creative marketing team ends here.
         </h2>

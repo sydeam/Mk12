@@ -1,5 +1,6 @@
 import React from 'react';
 import Lanyard from './reactbits/Lanyard';
+import ScrollFloat from './reactbits/ScrollFloat';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -37,9 +38,13 @@ export default function LeadershipSection() {
       aria-labelledby="leadership-title"
       className="relative z-10 py-14 md:py-20 px-6 max-w-6xl mx-auto"
     >
-      <h2 id="leadership-title" className="font-display text-3xl sm:text-4xl md:text-5xl text-fg mb-10 md:mb-14">
+      <ScrollFloat
+        id="leadership-title"
+        containerClassName="!mt-0 !mb-10 md:!mb-14 w-full"
+        textClassName="!font-display !text-3xl sm:!text-4xl md:!text-5xl !font-normal !leading-[1.08] !text-left text-fg"
+      >
         Who let us do this?
-      </h2>
+      </ScrollFloat>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
         {LEADERSHIP_PROFILES.map((person) => (
           <div key={person.id} className="flex flex-col">
