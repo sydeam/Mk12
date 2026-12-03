@@ -1,153 +1,146 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Icon } from '@iconify/react';
-import { motion } from 'motion/react';
-import TargetCursor from './reactbits/TargetCursor';
-import FloatingGallery from './FloatingGallery';
-import { PORTFOLIO_MEDIA } from '../data/markTwelveData';
-import { DUR, EASE } from '../lib/motion';
-import { gsap } from '../lib/gsap';
+﻿import React, { useEffect, useRef, useState } from 'react';
+import { MARK_MADE_REELS } from '../data/markTwelveData';
+import './MarkMadeSection.css';
 
-/** ─────────────────────────────────────────────────
- *  MarkMadeSection
- * ───────────────────────────────────────────────── */
+const mediaBase = import.meta.env.BASE_URL + 'reels/';
+const copies = [0, 1, 2, 3];
+
 export default function MarkMadeSection() {
-  const sectionRef = useRef(null);
-  const innerRef = useRef(null);
-  const [cursorMounted, setCursorMounted] = useState(false);
-
-  /* ── theme detection for TargetCursor ── */
-  const [isLight, setIsLight] = useState(
-    () => document.documentElement.getAttribute('data-theme') === 'light'
+  const viewportRef = useRef(null);
+  const positioned = useRef(false);
+  const [paused, setPaused] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
+
   useEffect(() => {
-    const obs = new MutationObserver(() =>
-      setIsLight(document.documentElement.getAttribute('data-theme') === 'light')
-    );
-    obs.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-    return () => obs.disconnect();
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setPaused(preference.matches);
+    preference.addEventListener('change', change);
+    return () => preference.removeEventListener('change', change);
   }, []);
 
-  /* ── cursor mount on pointer enter (fine pointer only) ── */
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const viewport = viewportRef.current;
+    const cards = Array.from(viewport.querySelectorAll('.reel-card'));
+    const videos = cards.map(card => card.querySelector('video'));
+    let onscreen = false;
+    let interacting = false;
+    let frame = 0;
+    let lastTime = 0;
+    let position = viewport.scrollLeft;
+    let stride = 0;
+    let width = 0;
+    let cardWidth = 0;
+    const playing = new Set();
 
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const onEnter = () => {
-      if (finePointer.matches && !reduced.matches) setCursorMounted(true);
-    };
-    const onLeave = () => setCursorMounted(false);
-
-    section.addEventListener('pointerenter', onEnter);
-    section.addEventListener('pointerleave', onLeave);
-    return () => {
-      section.removeEventListener('pointerenter', onEnter);
-      section.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
-  /* ── section exit fade (scrub) ── */
-  useEffect(() => {
-    const section = sectionRef.current;
-    const inner = innerRef.current;
-    if (!section || !inner) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        inner,
-        { opacity: 1, y: 0 },
-        {
-          opacity: 0.6,
-          y: -20,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'bottom 80%',
-            end: 'bottom 15%',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
+    function paint() {
+      const offset = viewport.scrollLeft;
+      cards.forEach((card, index) => {
+        const center = index * stride + cardWidth / 2 - offset;
+        const distance = width <= 720 ? 0 : Math.min(1, Math.max(-1, (2 * center / width) - 1));
+        const drop = distance ** 2 * 72;
+        card.style.transform = `translateY(${drop}px) rotate(${distance * 7}deg)`;
+        card.style.setProperty('--shade', Math.min(0.5, distance ** 2 * 0.32));
+        const visible = center > -cardWidth / 2 && center < width + cardWidth / 2;
+        const video = videos[index];
+        if (visible && onscreen && !paused && !document.hidden) {
+          if (!playing.has(video)) {
+            playing.add(video);
+            video.play().catch(() => {});
+          }
+        } else if (playing.delete(video)) {
+          video.pause();
         }
-      );
-    }, sectionRef);
+      });
+    }
 
-    return () => ctx.revert();
-  }, []);
+    function tick(time) {
+      const elapsed = lastTime ? Math.min(time - lastTime, 64) : 0;
+      lastTime = time;
+      const cycle = stride * MARK_MADE_REELS.length;
+      const focus = document.activeElement;
+      const keyboardFocus = viewport.contains(focus) && focus.matches(':focus-visible');
+      if (cycle && !interacting && !keyboardFocus) {
+        // Keep subpixel progress between frames and adopt native swipe/keyboard scrolling.
+        if (Math.abs(position - viewport.scrollLeft) > 1) position = viewport.scrollLeft;
+        position += elapsed * (width <= 720 ? 0.015 : 0.017);
+        if (position >= 2 * cycle) {
+          position -= cycle;
+          // The incoming copies should continue on the same video frame at the seam.
+          videos.forEach((video, index) => {
+            const incoming = videos[index - MARK_MADE_REELS.length];
+            if (incoming && playing.has(video)) incoming.currentTime = video.currentTime;
+          });
+        }
+        viewport.scrollLeft = position;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function update() {
+      cancelAnimationFrame(frame);
+      lastTime = 0;
+      paint();
+      if (onscreen && !paused && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+
+    function measure() {
+      width = viewport.clientWidth || 1;
+      cardWidth = cards[0].offsetWidth;
+      stride = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (!positioned.current && stride) {
+        position = stride * 0.48;
+        viewport.scrollLeft = position;
+        positioned.current = true;
+      }
+      paint();
+    }
+
+    const startTouch = () => { interacting = true; };
+    const endTouch = () => { interacting = false; };
+    const resize = new ResizeObserver(measure);
+    const visibility = new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      update();
+    });
+    measure();
+    resize.observe(viewport);
+    visibility.observe(viewport);
+    viewport.addEventListener('scroll', paint, { passive: true });
+    viewport.addEventListener('pointerdown', startTouch);
+    window.addEventListener('pointerup', endTouch);
+    window.addEventListener('pointercancel', endTouch);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      visibility.disconnect();
+      viewport.removeEventListener('scroll', paint);
+      viewport.removeEventListener('pointerdown', startTouch);
+      window.removeEventListener('pointerup', endTouch);
+      window.removeEventListener('pointercancel', endTouch);
+      document.removeEventListener('visibilitychange', update);
+      playing.forEach(video => video.pause());
+    };
+  }, [paused]);
 
   return (
-    <section
-      id="mark-made"
-      ref={sectionRef}
-      className="relative min-h-[100svh] flex flex-col justify-center py-6 md:py-8 px-4 sm:px-6 max-w-7xl mx-auto"
-    >
-      {cursorMounted && (
-        <TargetCursor
-          container={sectionRef}
-          spinDuration={2}
-          hoverDuration={0.2}
-          size={36}
-          cornerSize={12}
-          thickness={3}
-          padding={6}
-          dotSize={4}
-          cursorColor={isLight ? '#000000' : '#ffffff'}
-          cursorColorOnTarget={isLight ? '#000000' : '#ffffff'}
-          blendMode="normal"
-          parallaxOn
-          matchRadius
-          showLabel
-          clickEffect
-          hideDefaultCursor
-        />
-      )}
-
-      <div ref={innerRef} className="flex flex-col w-full">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 md:mb-5">
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: DUR.reveal, ease: EASE.out }}
-              className="font-display text-3xl sm:text-4xl md:text-5xl text-fg"
-            >
-              MARK MADE
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: EASE.out }}
-              className="text-sm sm:text-base text-muted mt-2.5 font-light"
-            >
-              Take a look at what we&apos;ve been creating.
-            </motion.p>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: EASE.out }}
-            className="flex items-center gap-3 text-xs text-muted font-mono-meta"
-          >
-            <Icon icon="solar:gallery-wide-linear" className="w-4 h-4 text-accent" />
-            <span>Hover to preview · Click to view</span>
-          </motion.div>
-        </div>
-
-        {/* Borderless FloatingGallery directly on transparent/pure-black background */}
-        <div className="w-full h-[64svh] min-h-[420px] max-h-[680px] bg-transparent">
-          <FloatingGallery items={PORTFOLIO_MEDIA} background="transparent" />
+    <section id="mark-made" className="reel-section" aria-labelledby="mark-made-title">
+      <header className="reel-heading">
+        <h2 id="mark-made-title" className="font-display text-3xl sm:text-4xl md:text-5xl">Mark Made</h2>
+        <p className="text-sm sm:text-base text-muted font-light">Take a look at what we&apos;ve been creating.</p>
+      </header>
+      <div className="reel-viewport" ref={viewportRef} data-lenis-prevent-horizontal>
+        <div className="reel-track">
+          {copies.map(copy => MARK_MADE_REELS.map(reel => (
+            <a key={copy + reel.id} className="reel-card"
+              href={`https://www.instagram.com/reel/${reel.id}/`} target="_blank" rel="noreferrer"
+              aria-label={`Watch ${reel.title} on Instagram`} aria-hidden={copy > 0 || undefined}
+              tabIndex={copy > 0 ? -1 : 0}>
+              <video src={mediaBase + reel.id + '.mp4'} poster={mediaBase + reel.id + '.webp'}
+                muted playsInline loop preload="none" aria-hidden="true" />
+            </a>
+          )))}
         </div>
       </div>
     </section>

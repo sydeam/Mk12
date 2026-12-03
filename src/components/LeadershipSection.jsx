@@ -7,6 +7,7 @@ const LEADERSHIP_PROFILES = [
   {
     id: 'founder',
     designation: 'FOUNDER',
+    title: 'Founder 1',
     name: 'Satya Gayathri',
     frontImage: `${BASE}founder/card-front.png`,
     backImage: `${BASE}founder/card-back.png`,
@@ -16,7 +17,8 @@ const LEADERSHIP_PROFILES = [
   {
     id: 'co-founder',
     designation: 'CO-FOUNDER',
-    name: 'Co-Founder (Asset & Name Pending)',
+    title: 'Founder 2',
+    name: 'Co-Founder',
     frontImage: `${BASE}co-founder/card-front.png`,
     backImage: `${BASE}co-founder/card-back.png`,
     strapImage: `${BASE}co-founder/band.png`,
@@ -32,12 +34,16 @@ export default function LeadershipSection() {
   return (
     <section
       id="leadership"
-      aria-label="Leadership"
+      aria-labelledby="leadership-title"
       className="relative z-10 py-14 md:py-20 px-6 max-w-6xl mx-auto"
     >
+      <h2 id="leadership-title" className="font-display text-3xl sm:text-4xl md:text-5xl text-fg mb-10 md:mb-14">
+        Who let us do this?
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
         {LEADERSHIP_PROFILES.map((person) => (
           <div key={person.id} className="flex flex-col">
+            <h3 className="font-display text-xl sm:text-2xl text-fg">{person.title}</h3>
             <div
               style={{ width: '100%', height: '600px' }}
               className="relative overflow-hidden"
@@ -67,9 +73,9 @@ export default function LeadershipSection() {
             </div>
 
             <div className="mt-4 pt-4 border-t border-fg/[0.12] flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-xl sm:text-2xl text-fg tracking-tight">
+              <p className="font-display text-xl sm:text-2xl text-fg tracking-tight">
                 {person.name}
-              </h3>
+              </p>
               <span className="font-mono-meta text-xs font-bold uppercase tracking-[0.22em] text-[#FF4D00] shrink-0">
                 {person.designation}
               </span>

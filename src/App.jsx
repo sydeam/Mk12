@@ -37,11 +37,6 @@ export default function App() {
 
     initLenis();
 
-    const onTriggerReveal = () => {
-      playIntro();
-    };
-    window.addEventListener('trigger-blob-reveal', onTriggerReveal);
-
     const onDocClick = (e) => {
       const anchor = e.target?.closest?.('a[href^="#"]');
       if (!anchor) return;
@@ -68,7 +63,6 @@ export default function App() {
     document.fonts?.ready?.then(refresh);
 
     return () => {
-      window.removeEventListener('trigger-blob-reveal', onTriggerReveal);
       document.removeEventListener('click', onDocClick);
       window.removeEventListener('load', refresh);
       destroyLenis();
@@ -83,7 +77,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <LoadingOverlay />
+      <LoadingOverlay onReveal={playIntro} />
 
       {/* Dual 50.2vw Portal Panels (below loader at 999999, below theme wipe at 99999) */}
       <div
@@ -109,17 +103,19 @@ export default function App() {
         />
 
         <main className="relative z-10">
-          <Hero onOpenSayHello={openSayHello} />
-          <ClientMarquee />
+          <div className="min-h-[100svh] flex flex-col">
+            <Hero onOpenSayHello={openSayHello} />
+            <ClientMarquee />
+          </div>
           <WhatsMarkSection />
           <MarkMadeSection />
           {/* <ServicesSection onOpenSayHello={openSayHello} /> */}
           {/* <ProcessSection onOpenSayHello={openSayHello} /> */}
           {/* <CasesSection onOpenSayHello={openSayHello} /> */}
-          <ContactForm />
           {/* <PreFooterSection onOpenSayHello={openSayHello} /> */}
           <LeadershipSection />
           <FinalCtaSection onOpenSayHello={openSayHello} />
+          <ContactForm />
         </main>
 
         <Footer onOpenSayHello={openSayHello} />

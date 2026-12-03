@@ -1,0 +1,59 @@
+﻿.reel-section {
+  position: relative;
+  padding: clamp(3rem, 7vw, 7rem) 0 clamp(1.5rem, 4vw, 4rem);
+  scroll-margin-top: 4rem;
+  color: rgb(var(--c-fg));
+  background: rgb(var(--c-main));
+}
+
+.reel-heading {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.reel-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.reel-viewport::-webkit-scrollbar { display: none; }
+
+.reel-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: clamp(.875rem, 1.6vw, 2.5rem);
+  padding-block: clamp(2rem, 4.5vw, 5rem) clamp(5.5rem, 8vw, 8rem);
+}
+
+.reel-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 16.9vw;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: clamp(.75rem, 1vw, 1.25rem);
+  background: #211918;
+  transform-origin: center;
+}
+.reel-card video { width: 100%; height: 100%; object-fit: cover; }
+.reel-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, var(--shade, 0));
+}
+.reel-section :focus-visible { outline: 2px solid rgb(var(--c-fg)); outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .reel-track { padding-bottom: 2rem; }
+  .reel-card { width: clamp(10rem, 60vw, 18rem); }
+  .reel-heading { flex-wrap: wrap; }
+}

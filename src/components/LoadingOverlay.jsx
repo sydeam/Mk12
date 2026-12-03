@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
-export default function LoadingOverlay() {
+export default function LoadingOverlay({ onReveal }) {
   const [progress, setProgress] = useState(0);
   const [contentHidden, setContentHidden] = useState(false);
   const [overlayHidden, setOverlayHidden] = useState(false);
@@ -17,13 +17,14 @@ export default function LoadingOverlay() {
     // Fade loading text and bar
     setContentHidden(true);
 
-    // Trigger post-load reveal animation (handled by src/lib/intro.js)
+    onReveal();
+    // Notify the decorative backdrop independently of the page reveal.
     window.dispatchEvent(new CustomEvent('trigger-blob-reveal'));
 
     setTimeout(() => {
       setOverlayHidden(true);
     }, 450);
-  }, []);
+  }, [onReveal]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

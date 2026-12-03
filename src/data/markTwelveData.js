@@ -1,72 +1,9 @@
-/**
- * MARK TWELVE — Centralized Content & Modular Media Configuration
- *
- * To add real portfolio photos or videos to the "MARK MADE" FloatingGallery:
- *  - Image item: { id: '...', type: 'image', src: '/media/your-image.jpg', title: '...', tag: '...' }
- *  - Video item: { id: '...', type: 'video', videoSrc: '/media/your-reel.mp4', poster: '/media/poster.jpg', title: '...', tag: '...' }
- */
-
-export const PORTFOLIO_MEDIA = [
-  {
-    id: 'reel-01',
-    type: 'placeholder',
-    label: '01',
-    title: 'Mansion House Campaign',
-    tag: 'Performance Reel · Video Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
-  {
-    id: 'reel-02',
-    type: 'placeholder',
-    label: '02',
-    title: 'Naked Fruits — Motion',
-    tag: 'Commercial Film · Video Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
-  {
-    id: 'reel-03',
-    type: 'placeholder',
-    label: '03',
-    title: 'Hyderabad School of Hair & Beauty',
-    tag: 'Brand Documentary · Photo/Video Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
-  {
-    id: 'reel-04',
-    type: 'placeholder',
-    label: '04',
-    title: 'Executive Authority Portraits',
-    tag: 'Photography Mark · Image Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
-  {
-    id: 'reel-05',
-    type: 'placeholder',
-    label: '05',
-    title: 'Editorial Identity & Packaging',
-    tag: 'Branding Mark · Image Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
-  {
-    id: 'reel-06',
-    type: 'placeholder',
-    label: '06',
-    title: 'Social Asset Engine',
-    tag: 'Vertical Reel · Video Slot',
-    src: '',
-    videoSrc: '',
-    link: '',
-  },
+// Public reels from @letsmarktwelve_. Local previews keep the static site independent of expiring CDN URLs.
+export const MARK_MADE_REELS = [
+  { id: 'DfmlvK4Jvx9', title: 'More content is not better marketing' },
+  { id: 'DfR9ranzpkn', title: 'Planning your next shoot' },
+  { id: 'Dfj6iF_p2B0', title: 'Getting your website noticed' },
+  { id: 'Del7ZOUTZ9q', title: 'Digital marketing questions' },
 ];
 
 export const CLIENT_SCROLLER_ITEMS = [
