@@ -14,7 +14,6 @@ export async function playIntro({ onPanelsComplete } = {}) {
   const leftPanel = document.querySelector('[data-portal-panel="left"]');
   const rightPanel = document.querySelector('[data-portal-panel="right"]');
   const heroContent = document.querySelector('[data-hero-content]');
-  const bgWrap = document.querySelector('[data-hero-bg-wrap]');
   const headlineWrap = document.querySelector('[data-hero-headline-wrap]');
   const headlineEl = document.querySelector('[data-hero-headline]');
   const subcopyEl = document.querySelector('[data-hero-subcopy]');
@@ -54,7 +53,7 @@ export async function playIntro({ onPanelsComplete } = {}) {
       onComplete: () => {
         if (leftPanel) leftPanel.style.display = 'none';
         if (rightPanel) rightPanel.style.display = 'none';
-        const clearTargets = [bgWrap, headlineWrap, ...accentEls].filter(Boolean);
+        const clearTargets = [headlineWrap, ...accentEls].filter(Boolean);
         if (clearTargets.length) {
           gsap.set(clearTargets, { clearProps: 'transform,willChange' });
         }
@@ -78,16 +77,6 @@ export async function playIntro({ onPanelsComplete } = {}) {
       );
     } else {
       onPanelsComplete?.();
-    }
-
-    // t = 0.15: Background wrapper settles scale 1.08 -> 1
-    if (bgWrap) {
-      tl.fromTo(
-        bgWrap,
-        { scale: 1.08, willChange: 'transform' },
-        { scale: 1, duration: 1.6, ease: 'mtOut' },
-        0.15
-      );
     }
 
     // t = 0.30: Headline wrapper scale 0.96 -> 1
