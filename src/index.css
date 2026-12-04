@@ -68,6 +68,17 @@
   visibility: hidden;
 }
 
+.hero-stage {
+  --hero-light: 101 15 28;
+  background: radial-gradient(ellipse 75% 100% at 50% -12%,
+    rgb(var(--hero-light) / .83), rgb(var(--hero-light) / .32) 41%,
+    rgb(var(--hero-light) / .08) 68%, transparent 92%), rgb(var(--c-main));
+}
+
+[data-theme="light"] .hero-stage {
+  --hero-light: 248 196 183;
+}
+
 /* Preserved bottom-center navigation bar */
 .bottom-nav-bar {
   position: fixed;
@@ -135,46 +146,31 @@
   color: rgb(var(--c-fg));
 }
 
-/* ==========================================
-   Cinematic "Cascade" Theme Transition
-   ========================================== */
-.theme-transition-overlay {
+.theme-signature {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  place-items: center;
 }
 
-.theme-transition-overlay.active {
-  pointer-events: auto;
+.theme-signature-mark {
+  position: relative;
+  width: min(94vw, 150vh);
+  width: min(94vw, 150svh);
+  aspect-ratio: 631 / 363;
 }
 
-.bars-container {
+.theme-signature-strip {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.theme-signature-ink {
   position: absolute;
   inset: 0;
-  display: flex;
-  width: 100vw;
-  height: 100vh;
-}
-
-.transition-bar {
-  height: 100%;
-  transform: scaleY(0);
-  will-change: transform;
-  opacity: 1;
-  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
-  background: rgb(var(--c-main));
-}
-
-.theme-transition-overlay[data-target-theme="dark"] .transition-bar {
-  background: #000000;
-}
-
-.theme-transition-overlay[data-target-theme="light"] .transition-bar {
-  background: #ffffff;
+  background-image: var(--signature-image);
+  background-repeat: no-repeat;
 }
 
 /* Underline Fill-in Form Inputs */

@@ -18,8 +18,6 @@ export default function LoadingOverlay({ onReveal }) {
     setContentHidden(true);
 
     onReveal();
-    // Notify the decorative backdrop independently of the page reveal.
-    window.dispatchEvent(new CustomEvent('trigger-blob-reveal'));
 
     setTimeout(() => {
       setOverlayHidden(true);

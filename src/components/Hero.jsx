@@ -4,7 +4,7 @@ import SpecularButton from './reactbits/SpecularButton';
 
 /**
  * Hero — MARK TWELVE Editorial Hero
- * Intro timeline is owned by src/lib/intro.js (triggered via trigger-blob-reveal).
+ * The loading overlay starts the intro timeline in src/lib/intro.js.
  */
 export default function Hero({ onOpenSayHello }) {
   const [isLight, setIsLight] = useState(() =>

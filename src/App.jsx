@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import LoadingOverlay from './components/LoadingOverlay';
-import ThreeBackdrop from './components/ThreeBackdrop';
 import Navbar from './components/Navbar';
 import SayHelloDrawer from './components/SayHelloDrawer';
 import Hero from './components/Hero';
@@ -94,8 +93,6 @@ export default function App() {
       />
 
       <div id="landing-view" className="relative min-h-screen">
-        <ThreeBackdrop theme={theme} />
-
         <Navbar
           theme={theme}
           setTheme={setTheme}
@@ -103,7 +100,7 @@ export default function App() {
         />
 
         <main className="relative z-10">
-          <div className="min-h-[100svh] flex flex-col">
+          <div className="hero-stage min-h-[100svh] flex flex-col">
             <Hero onOpenSayHello={openSayHello} />
             <ClientMarquee />
           </div>

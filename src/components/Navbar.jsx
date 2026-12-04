@@ -1,87 +1,37 @@
-import React from 'react';
-// import { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { drawThemeScribble } from '../lib/drawThemeScribble';
+// import { useState } from 'react';
 // import PillNav from './reactbits/PillNav';
-import { getLenis } from '../lib/lenis';
 
 export default function Navbar({ theme, setTheme, onOpenSayHello }) {
   /* Restore with the bottom navigation.
   const [activeHref, setActiveHref] = useState('#home');
   */
 
-  const toggleTheme = () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || theme || 'dark';
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  const wipe = useRef(null);
+  useEffect(() => () => wipe.current?.(), []);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      document.documentElement.setAttribute('data-theme', newTheme);
+  const toggleTheme = () => {
+    if (wipe.current) return;
+
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const applyTheme = () => {
+      root.dataset.theme = next;
+      setTheme(next);
       try {
-        localStorage.setItem('theme', newTheme);
+        localStorage.setItem('theme', next);
       } catch {
-        // ignore storage errors
+        // The selection still applies when storage is unavailable.
       }
-      setTheme(newTheme);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      applyTheme();
       return;
     }
 
-    getLenis()?.stop();
-
-    // Cinematic Cascade Transition Animation (20 vertical bars)
-    let overlay = document.getElementById('theme-transition-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.id = 'theme-transition-overlay';
-      overlay.className = 'theme-transition-overlay';
-
-      const barsContainer = document.createElement('div');
-      barsContainer.className = 'bars-container';
-
-      for (let i = 0; i < 20; i++) {
-        const bar = document.createElement('div');
-        bar.className = 'transition-bar';
-        bar.style.flex = (Math.random() * 3 + 1).toString();
-        barsContainer.appendChild(bar);
-      }
-
-      overlay.appendChild(barsContainer);
-      document.body.appendChild(overlay);
-    }
-
-    void overlay.offsetWidth;
-    overlay.setAttribute('data-target-theme', newTheme);
-    overlay.classList.add('active');
-
-    const bars = overlay.querySelectorAll('.transition-bar');
-    setTimeout(() => {
-      bars.forEach((bar) => {
-        bar.style.transformOrigin = Math.random() > 0.5 ? 'top' : 'bottom';
-        const delay = Math.random() * 0.4;
-        bar.style.transitionDelay = `${delay}s`;
-        bar.style.transform = 'scaleY(1)';
-      });
-    }, 10);
-
-    setTimeout(() => {
-      document.documentElement.setAttribute('data-theme', newTheme);
-      try {
-        localStorage.setItem('theme', newTheme);
-      } catch {
-        // ignore storage errors
-      }
-      setTheme(newTheme);
-
-      bars.forEach((bar) => {
-        bar.style.transformOrigin = bar.style.transformOrigin === 'top' ? 'bottom' : 'top';
-        const delay = Math.random() * 0.3;
-        bar.style.transitionDelay = `${delay}s`;
-        bar.style.transform = 'scaleY(0)';
-      });
-
-      setTimeout(() => {
-        overlay.classList.remove('active');
-        getLenis()?.start();
-      }, 800);
-    }, 900);
+    wipe.current = drawThemeScribble(applyTheme, () => { wipe.current = null; });
   };
 
   /* Restore with the bottom navigation.
