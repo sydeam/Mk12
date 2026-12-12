@@ -19,6 +19,7 @@ import { ScrollTrigger } from './lib/gsap';
 import { destroyLenis, getLenis, initLenis } from './lib/lenis';
 import { playIntro } from './lib/intro';
 import { sitePages } from './data/sitePages';
+import WhoWeAre from './components/WhoWeAre';
 
 export default function App() {
   const path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
@@ -109,7 +110,9 @@ export default function App() {
           onOpenSayHello={openSayHello}
         />
 
-        {currentPage ? (
+        {currentPage?.slug === 'who-we-are' ? (
+          <WhoWeAre onOpenSayHello={openSayHello} />
+        ) : currentPage ? (
           <main className="hero-stage grid min-h-[100svh] place-items-center px-6 pb-20 pt-32 text-center">
             <h1 className="font-display max-w-5xl text-4xl sm:text-6xl lg:text-7xl">{currentPage.title}</h1>
           </main>

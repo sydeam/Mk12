@@ -26,10 +26,10 @@ export default function Footer({ onOpenSayHello }) {
   return (
     <footer className="relative z-10 border-t border-fg/15 bg-main text-fg">
       <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 sm:pb-10 md:pt-20">
-        <h2 className="font-display max-w-4xl text-balance text-4xl leading-[1.04] sm:text-5xl lg:text-6xl">
+        <h2 className="font-display text-[clamp(2.05rem,4vw,3.5rem)] leading-[1.04]">
           Good things start with a <span className="text-accent-text">hello.</span>
         </h2>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+        <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
           Business enquiries. Creative collaborations. Randomly brilliant ideas. We're listening.
         </p>
         <button
