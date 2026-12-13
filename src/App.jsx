@@ -7,19 +7,24 @@ import Hero from './components/Hero';
 import WhatsMarkSection from './components/WhatsMarkSection';
 import ClientMarquee from './components/ClientMarquee';
 import MarkMadeSection from './components/MarkMadeSection';
-// import ServicesSection from './components/ServicesSection';
+import ServicesSection from './components/ServicesSection';
+import TestimonialsSection from './components/TestimonialsSection';
 // import ProcessSection from './components/ProcessSection';
 // import CasesSection from './components/CasesSection';
 import LeadershipSection from './components/LeadershipSection';
 import FinalCtaSection from './components/FinalCtaSection';
-import ContactForm from './components/ContactForm';
 // import PreFooterSection from './components/PreFooterSection';
 import Footer from './components/Footer';
 import { ScrollTrigger } from './lib/gsap';
 import { destroyLenis, getLenis, initLenis } from './lib/lenis';
 import { playIntro } from './lib/intro';
+import { sitePages } from './data/sitePages';
+import WhoWeAre from './components/WhoWeAre';
+import WhatWeDo from './components/WhatWeDo';
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
+  const currentPage = sitePages.find(({ slug }) => path === `${import.meta.env.BASE_URL}${slug}`);
   const [theme, setTheme] = useState(() => {
     if (typeof document !== 'undefined') {
       return document.documentElement.getAttribute('data-theme') || 'dark';
@@ -29,6 +34,10 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
+    if (currentPage) {
+      document.title = `${currentPage.title} | MARK TWELVE`;
+      return;
+    }
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -66,7 +75,7 @@ export default function App() {
       window.removeEventListener('load', refresh);
       destroyLenis();
     };
-  }, []);
+  }, [currentPage]);
 
   useEffect(() => {
     ScrollTrigger.refresh();
@@ -76,44 +85,57 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <LoadingOverlay onReveal={playIntro} />
-
-      {/* Dual 50.2vw Portal Panels (below loader at 999999, below theme wipe at 99999) */}
-      <div
-        data-portal-panel="left"
-        aria-hidden="true"
-        className="fixed top-0 left-0 h-screen bg-main pointer-events-none"
-        style={{ width: '50.2vw', zIndex: 99000 }}
-      />
-      <div
-        data-portal-panel="right"
-        aria-hidden="true"
-        className="fixed top-0 right-0 h-screen bg-main pointer-events-none"
-        style={{ width: '50.2vw', zIndex: 99000 }}
-      />
+      {!currentPage && (
+        <>
+          <LoadingOverlay onReveal={playIntro} />
+          <div
+            data-portal-panel="left"
+            aria-hidden="true"
+            className="fixed top-0 left-0 h-screen bg-main pointer-events-none"
+            style={{ width: '50.2vw', zIndex: 99000 }}
+          />
+          <div
+            data-portal-panel="right"
+            aria-hidden="true"
+            className="fixed top-0 right-0 h-screen bg-main pointer-events-none"
+            style={{ width: '50.2vw', zIndex: 99000 }}
+          />
+        </>
+      )}
 
       <div id="landing-view" className="relative min-h-screen">
         <Navbar
+          currentPage={currentPage}
           theme={theme}
           setTheme={setTheme}
           onOpenSayHello={openSayHello}
         />
 
-        <main className="relative z-10">
-          <div className="hero-stage min-h-[100svh] flex flex-col">
-            <Hero onOpenSayHello={openSayHello} />
-            <ClientMarquee />
-          </div>
-          <WhatsMarkSection />
-          <MarkMadeSection />
-          {/* <ServicesSection onOpenSayHello={openSayHello} /> */}
-          {/* <ProcessSection onOpenSayHello={openSayHello} /> */}
-          {/* <CasesSection onOpenSayHello={openSayHello} /> */}
-          {/* <PreFooterSection onOpenSayHello={openSayHello} /> */}
-          <LeadershipSection />
-          <FinalCtaSection onOpenSayHello={openSayHello} />
-          <ContactForm />
-        </main>
+        {currentPage?.slug === 'who-we-are' ? (
+          <WhoWeAre onOpenSayHello={openSayHello} />
+        ) : currentPage?.slug === 'what-we-do' ? (
+          <WhatWeDo onOpenSayHello={openSayHello} />
+        ) : currentPage ? (
+          <main className="hero-stage grid min-h-[100svh] place-items-center px-6 pb-20 pt-32 text-center">
+            <h1 className="font-display max-w-5xl text-4xl sm:text-6xl lg:text-7xl">{currentPage.title}</h1>
+          </main>
+        ) : (
+          <main className="relative z-10">
+            <div className="hero-stage min-h-[100svh] flex flex-col">
+              <Hero onOpenSayHello={openSayHello} />
+              <ClientMarquee />
+            </div>
+            <WhatsMarkSection />
+            <MarkMadeSection />
+            {/* <ProcessSection onOpenSayHello={openSayHello} /> */}
+            {/* <CasesSection onOpenSayHello={openSayHello} /> */}
+            {/* <PreFooterSection onOpenSayHello={openSayHello} /> */}
+            <LeadershipSection />
+            <ServicesSection />
+            <TestimonialsSection />
+            <FinalCtaSection onOpenSayHello={openSayHello} />
+          </main>
+        )}
 
         <Footer onOpenSayHello={openSayHello} />
       </div>

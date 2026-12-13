@@ -1,132 +1,65 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
-import { motion } from 'motion/react';
-import MagneticCard from './MagneticCard';
-import { SERVICES_LIST } from '../data/markTwelveData';
-import { DUR, EASE } from '../lib/motion';
 import { gsap } from '../lib/gsap';
 
-export default function ServicesSection({ onOpenSayHello }) {
-  const sectionRef = useRef(null);
-  const innerRef = useRef(null);
+const services = [
+  { name: 'Digital Marketing', icon: 'solar:globus-linear' },
+  { name: 'Performance Marketing', icon: 'solar:graph-up-linear' },
+  { name: 'Creative Production', icon: 'solar:clapperboard-play-linear' },
+  { name: 'Content & Strategy', icon: 'solar:pen-new-square-linear' },
+  { name: 'Website Design & Development', icon: 'solar:code-square-linear' },
+];
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const inner = innerRef.current;
-    if (!section || !inner) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+export default function ServicesSection() {
+  const gridRef = useRef(null);
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        inner,
-        { opacity: 1, y: 0 },
-        {
-          opacity: 0.6,
-          y: -24,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'bottom 80%',
-            end: 'bottom 15%',
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(grid.children, {
+        opacity: 0,
+        y: 18,
+        ease: 'power2.out',
+        duration: 1,
+        stagger: 0.24,
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top bottom',
+          end: 'bottom 80%',
+          scrub: true,
+        },
+      });
+    });
+    return () => media.revert();
   }, []);
 
   return (
-    <section id="craft" ref={sectionRef} className="py-24 px-6 max-w-7xl mx-auto">
-      <div ref={innerRef}>
-        <div className="max-w-3xl mb-14">
-          <motion.span
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: EASE.out }}
-            className="inline-block font-mono-meta text-xs font-bold uppercase tracking-[0.25em] text-accent-text"
-          >
-            Craft &amp; Capabilities
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: DUR.reveal, ease: EASE.out }}
-            className="font-display text-2xl sm:text-4xl text-fg mt-2.5"
-          >
-            How We Help You Leave Your Mark.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: EASE.out }}
-            className="text-muted mt-3 text-sm sm:text-base font-light leading-relaxed"
-          >
-            We don&apos;t do pre-packaged boxes. What we build depends entirely on your current goals and where your story needs to go.
-          </motion.p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES_LIST.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: idx * 0.08, ease: EASE.out }}
+    <section id="craft" aria-labelledby="services-title" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <div className="border-t border-fg/15 pt-12 md:pt-16">
+        <h2 id="services-title" className="font-display max-w-4xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
+          We do more than make things look good.
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+          Good-looking content is great. Content that actually does something for your business? Even better.
+        </p>
+        <ul ref={gridRef} className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          {services.map(({ name, icon }) => (
+            <li
+              key={name}
+              className="flex min-h-28 flex-col justify-between gap-4 rounded-2xl border border-fg/15 bg-surface-muted p-4 text-sm font-semibold sm:p-5 lg:text-base"
             >
-              <MagneticCard
-                featured={service.featured}
-                className={`h-full rounded-3xl p-7 border transition-colors duration-300 ${
-                  service.featured
-                    ? 'bg-surface border-accent/55 shadow-lg'
-                    : 'bg-surface border-fg/[0.12] hover:border-accent/45'
-                }`}
-              >
-                <div>
-                  <span className="font-mono-meta text-[11px] font-bold uppercase tracking-[0.2em] text-accent-text">
-                    {service.tag}
-                  </span>
-                  <h3 className="font-display text-xl text-fg mt-2 mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs font-medium text-fg/85 mb-3">
-                    {service.subtitle}
-                  </p>
-                  <p className="text-xs text-muted leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-7 border-t border-fg/[0.12] pt-5">
-                    {service.deliverables.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-xs text-fg/80">
-                        <Icon icon="solar:check-circle-linear" className="w-4 h-4 text-accent shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onOpenSayHello}
-                  className={`w-full py-3 rounded-xl font-semibold text-xs uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    service.featured
-                      ? 'bg-accent text-on-accent hover:bg-accent/90'
-                      : 'bg-surface-muted hover:bg-accent text-fg hover:text-on-accent border border-fg/[0.12]'
-                  }`}
-                >
-                  Build This Mark
-                </button>
-              </MagneticCard>
-            </motion.div>
+              <Icon icon={icon} aria-hidden="true" className="h-6 w-6 text-accent-text" />
+              <span>{name}</span>
+            </li>
           ))}
-        </div>
+        </ul>
+        <a
+          href={`${import.meta.env.BASE_URL}what-we-do/`}
+          className="mx-auto mt-8 flex min-h-12 w-fit max-w-full items-center justify-center gap-3 rounded-full bg-accent px-5 py-3 text-center text-sm font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
+        >
+          Find Out What We Can Do for You <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );

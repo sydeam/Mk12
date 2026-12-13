@@ -1,51 +1,31 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { Icon } from '@iconify/react';
-import { DUR, EASE } from '../lib/motion';
 
-/**
- * FinalCtaSection — Closing editorial call-to-action placed after
- * LeadershipSection (Founder & Co-Founder Lanyards).
- */
 export default function FinalCtaSection({ onOpenSayHello }) {
   return (
-    <section
-      id="final-cta"
-      aria-label="Work Together"
-      className="relative z-10 py-24 md:py-32 px-6 max-w-5xl mx-auto text-center"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: DUR.reveal, ease: EASE.out }}
-        className="border-t border-fg/[0.12] pt-16 md:pt-20 flex flex-col items-center"
-      >
-        <span className="self-start font-mono-meta text-xs font-bold uppercase tracking-[0.2em] text-accent-text mb-6">
-          Creative Marketing Agency
-        </span>
-        <h2 className="font-display text-3xl sm:text-5xl md:text-6xl text-fg tracking-tight leading-[1.06] max-w-4xl mb-6">
-          Your search for a creative marketing team ends here.
+    <section id="final-cta" aria-labelledby="closing-title" className="mx-auto max-w-6xl px-6 pb-20 pt-12 text-center md:pb-28">
+      <div className="flex flex-col items-center border-t border-fg/15 pt-16 md:pt-24">
+        <h2 id="closing-title" className="font-display text-4xl leading-tight sm:text-5xl lg:text-7xl">
+          Still scrolling?
         </h2>
-
-        <p className="text-base sm:text-lg text-muted font-light leading-relaxed max-w-2xl mb-10">
-          No more juggling freelancers, chasing updates, or figuring out what to do next. One team
-          for your strategy, content, branding, ads, and websites.
+        <p className="mt-5 text-lg font-semibold md:text-xl">We like the interest.</p>
+        <p className="mt-2 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+          But imagine what we could&apos;ve discussed about your business by now.
         </p>
 
         <button
           type="button"
           onClick={onOpenSayHello}
-          className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-accent hover:bg-accent/90 text-on-accent text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-accent/20 hover:shadow-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
+          className="group mt-8 inline-flex items-center gap-4 rounded-full bg-accent py-2 pl-6 pr-2 text-sm font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
         >
-          <span>Let&apos;s Work Together</span>
-          <Icon
-            icon="solar:arrow-right-linear"
-            aria-hidden="true"
-            className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-          />
+          Let&apos;s Talk Business
+          <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-black text-lg text-white motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5">
+            ↗
+          </span>
         </button>
-      </motion.div>
+        <p className="mt-6 max-w-md text-pretty rounded-md border border-dashed border-accent/40 px-4 py-3 font-mono-meta text-xs leading-relaxed text-muted">
+          <strong className="text-accent-text">P.S.</strong> We speak Telugu and English. Hindi bhi thoda thoda. Please adjust.
+        </p>
+      </div>
     </section>
   );
 }

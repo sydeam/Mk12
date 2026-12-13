@@ -1,129 +1,110 @@
-import React, { useEffect, useRef } from 'react';
-import { Icon } from '@iconify/react';
-import { gsap } from '../lib/gsap';
+import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { sitePages } from '../data/sitePages';
+
+const services = [
+  'Digital Marketing',
+  'Performance Marketing',
+  'Creative Production',
+  'Content & Strategy',
+  'Website Development',
+];
+
+const socialProfiles = [
+  { label: 'Instagram', href: 'https://www.instagram.com/letsmarktwelve_/' },
+  { label: 'LinkedIn' },
+  { label: 'YouTube' },
+];
+
+const linkStyle = 'inline-block rounded-sm py-1 transition-colors hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const groupHeading = 'mb-3 text-sm font-bold leading-snug text-fg sm:text-base';
 
 export default function Footer({ onOpenSayHello }) {
-  const currentYear = new Date().getFullYear();
-  const footerRef = useRef(null);
-  const logoRef = useRef(null);
-
-  useEffect(() => {
-    const footerEl = footerRef.current;
-    const logoEl = logoRef.current;
-    if (!footerEl || !logoEl) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      gsap.set(logoEl, { x: 0, opacity: 1 });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.set(logoEl, { x: -120, opacity: 0 });
-
-      const playLogoIn = () => {
-        gsap.killTweensOf(logoEl);
-        gsap.fromTo(
-          logoEl,
-          { x: -120, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.85,
-            ease: 'power3.out',
-            overwrite: 'auto',
-          }
-        );
-      };
-
-      const resetLogo = () => {
-        gsap.killTweensOf(logoEl);
-        gsap.set(logoEl, { x: -120, opacity: 0 });
-      };
-
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: footerEl,
-          start: 'top 98%',
-          end: 'bottom top',
-          invalidateOnRefresh: true,
-          onEnter: playLogoIn,
-          onEnterBack: playLogoIn,
-          onLeaveBack: resetLogo,
-        },
-      });
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const reducedMotion = useReducedMotion();
+  const base = import.meta.env.BASE_URL;
 
   return (
-    <footer
-      ref={footerRef}
-      style={{ background: 'transparent' }}
-      className="relative z-10 bg-transparent border-t border-fg/[0.12] pt-12 pb-28 px-6 overflow-hidden transition-colors duration-300"
-    >
-      <div className="max-w-7xl mx-auto flex flex-col items-center gap-8">
-        {/* Centered Brand Logotype + Tagline with Leftward Comeback Animation */}
-        <div
-          ref={logoRef}
-          className="flex flex-col items-center text-center space-y-2.5"
+    <footer className="relative z-10 border-t border-fg/15 bg-main text-fg">
+      <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 sm:pb-10 md:pt-20">
+        <h2 className="font-display text-[clamp(2.05rem,4vw,3.5rem)] leading-[1.04]">
+          Good things start with a <span className="text-accent-text">hello.</span>
+        </h2>
+        <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
+          Business enquiries. Creative collaborations. Randomly brilliant ideas. We're listening.
+        </p>
+        <button
+          type="button"
+          onClick={onOpenSayHello}
+          className="mx-auto mt-6 flex min-h-12 w-fit items-center gap-3 rounded-full bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
         >
-          <div className="flex items-center justify-center gap-3">
-            <img
-              src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`}
-              alt="MARK TWELVE"
-              className="h-8 w-auto object-contain"
-            />
-            <span className="font-display text-fg text-xl sm:text-2xl tracking-[-0.04em] uppercase">
-              MARK TWELVE
-            </span>
-          </div>
-          <p className="text-xs text-muted tracking-wider font-mono-meta">
-            Video Production · Digital Marketing · Branding · Photography
-          </p>
-        </div>
+          Say Hello <span aria-hidden="true">↗</span>
+        </button>
 
-        {/* Navigation Links + Socials + Copyright */}
-        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 pt-4 border-t border-fg/[0.08]">
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-fg/80">
-            <a href="#mark-made" className="hover:text-accent-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Work</a>
-            <a href="#craft" className="hover:text-accent-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Craft</a>
-            <a href="#cases" className="hover:text-accent-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Cases</a>
-            <a href="#story" className="hover:text-accent-text transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">Story</a>
-            <button
-              type="button"
-              onClick={onOpenSayHello}
-              className="text-accent-text font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-            >
-              Say Hello
-            </button>
-          </div>
+        <div className="mt-10 rounded-3xl border border-fg/15 bg-surface-muted px-5 pb-5 pt-7 sm:mt-12 sm:p-8 lg:p-10">
+          <div className="grid gap-x-4 gap-y-8 min-[375px]:grid-cols-2 sm:gap-x-6 lg:grid-cols-4">
+            <nav aria-label="Footer">
+              <h3 className={groupHeading}>The usual stuff</h3>
+              <ul className="text-sm leading-relaxed text-muted">
+                <li><a href={base} className={linkStyle}>Home</a></li>
+                {sitePages.map(({ slug, footerLabel }) => (
+                  <li key={slug}>
+                    <a href={`${base}${slug}/`} className={linkStyle}>{footerLabel}</a>
+                  </li>
+                ))}
+                <li><button type="button" onClick={onOpenSayHello} className={linkStyle}>Contact</button></li>
+              </ul>
+            </nav>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="flex items-center gap-3">
-              <a
-                href="https://wa.me/910000000000?text=Hai%20Mark%20Twelve!"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Mark Twelve"
-                className="p-2 rounded-full border border-fg/[0.12] text-fg/80 hover:text-accent-text hover:border-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Icon icon="ic:baseline-whatsapp" className="w-5 h-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram Mark Twelve"
-                className="p-2 rounded-full border border-fg/[0.12] text-fg/80 hover:text-accent-text hover:border-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Icon icon="mdi:instagram" className="w-5 h-5" />
-              </a>
+            <div>
+              <h3 className={groupHeading}>Find us on your feed</h3>
+              <ul className="text-sm leading-relaxed text-muted">
+                {socialProfiles.map(({ label, href }) => (
+                  <li key={label}>
+                    {href ? (
+                      <a href={href} className={linkStyle} target="_blank" rel="noopener noreferrer">
+                        {label} <span aria-hidden="true" className="text-accent-text">↗</span>
+                      </a>
+                    ) : (
+                      <span className="inline-block py-1">{label} <span aria-hidden="true">↗</span></span>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="text-xs text-muted font-mono-meta text-center">
-              &copy; {currentYear} MARK TWELVE. All rights reserved.
+            <div>
+              <h3 className={groupHeading}>Things we get paid to do</h3>
+              <ul className="space-y-2 text-sm leading-relaxed text-muted">
+                {services.map(service => <li key={service}>{service}</li>)}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className={groupHeading}>Where we exist</h3>
+              <address className="space-y-2 text-sm not-italic leading-relaxed text-muted">
+                <p>Hyderabad, India</p>
+                <p>
+                  <span className="block">Email address</span>
+                  <a href="mailto:hello@marktwelve.in" className={`${linkStyle} break-words max-w-full`}>hello@marktwelve.in</a>
+                </p>
+                <p>Contact number</p>
+              </address>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-fg/15 pt-8 sm:mt-10 sm:pt-10">
+            <motion.p
+              initial={reducedMotion ? false : { y: 12 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+              className="font-display text-center text-[clamp(2.5rem,10vw,7rem)] leading-none"
+            >
+              MARK 12<span className="text-accent-text">.</span>
+            </motion.p>
+            <div className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono-meta text-xs leading-relaxed text-muted sm:mt-10">
+              <p>© 2026 Mark 12. All rights reserved.</p>
+              <p>Made by us. Obviously.</p>
             </div>
           </div>
         </div>

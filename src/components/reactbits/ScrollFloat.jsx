@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { Children, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Children, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -43,6 +43,71 @@ const getDelays = (count, order, stagger) => {
   return ranks.map(rank => (rank - first) * Math.max(0, stagger));
 };
 
+function observeFloatReveal(container, root, targets, { delays, duration, offset, stretch, fromColor }) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const maxDelay = Math.max(0.18, ...delays);
+  let animations = [];
+  let wasInView = false;
+
+  const stop = () => {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    const entering = entry.isIntersecting;
+    if (entering === wasInView || reducedMotion.matches) return;
+    wasInView = entering;
+
+    // Continue from the current frame if the user changes scroll direction mid-fade.
+    const previousFrames = animations.length ? targets.map(target => {
+      const { opacity, transform, color } = getComputedStyle(target);
+      return { opacity, transform, color };
+    }) : [];
+    stop();
+
+    const fullyVisible = { opacity: 1, transform: 'none' };
+    const atEdge = { opacity: 0, transform: `translateY(${offset}%) scaleY(${stretch})` };
+    animations = targets.map((target, index) => {
+      const visible = { ...fullyVisible };
+      const faded = { ...atEdge };
+      if (fromColor) {
+        faded.color = fromColor;
+        visible.color = getComputedStyle(target).color;
+      }
+      const start = previousFrames[index] || (entering ? faded : visible);
+      const end = entering ? visible : faded;
+      const staggerProgress = delays[index] / maxDelay;
+      return target.animate([start, end], {
+        duration: entering ? duration : duration * 0.75,
+        delay: (entering ? staggerProgress : 1 - staggerProgress) * 180,
+        easing: 'cubic-bezier(.2,.65,.25,1)',
+        // Inside the reading area, fall back to fully visible text after the reveal.
+        fill: entering ? 'backwards' : 'both',
+      });
+    });
+  }, {
+    root,
+    // Start the outgoing fade before text reaches the sticky header or bottom edge.
+    rootMargin: root ? '-32px 0px' : '-136px 0px -64px',
+  });
+
+  const onMotionChange = () => {
+    stop();
+    wasInView = false;
+    observer.unobserve(container);
+    observer.observe(container);
+  };
+
+  observer.observe(container);
+  reducedMotion.addEventListener('change', onMotionChange);
+  return () => {
+    stop();
+    observer.disconnect();
+    reducedMotion.removeEventListener('change', onMotionChange);
+  };
+}
+
 const ScrollFloat = ({
   children,
   as: Tag = 'h2',
@@ -58,7 +123,7 @@ const ScrollFloat = ({
   animationDuration = 1,
   ease = 'back.inOut(2)',
   scrollStart = 'center bottom+=50%',
-  scrollEnd = 'bottom bottom-=40%',
+  scrollEnd = 'top 75%',
   stagger = 0.03,
   distance = 120,
   stretch = 2.3,
@@ -98,10 +163,6 @@ const ScrollFloat = ({
     );
   }, [text, shiftStyle]);
 
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
   useIsomorphicLayoutEffect(() => {
     const el = containerRef.current;
     const textEl = textRef.current;
@@ -111,13 +172,25 @@ const ScrollFloat = ({
     const scroller = scrollContainerRef?.current || window;
     const pieces = el.querySelectorAll(splitBy === 'words' ? '.scroll-float-word' : '.scroll-float-char');
     const targets = pieces.length ? Array.from(pieces) : [textEl];
+    const delays = getDelays(targets.length, order, stagger);
+    const sign = direction === 'down' ? -1 : 1;
+    const reach = Math.max(0, Number(distance) || 0) / 120;
+
+    if (effect === 'float') {
+      if (!window.IntersectionObserver || !textEl.animate) return;
+      return observeFloatReveal(el, scrollContainerRef?.current || null, targets, {
+        delays,
+        duration: Math.min(520, Math.max(160, animationDuration * 520)),
+        offset: Math.min(25, 24 * reach) * sign,
+        stretch: 1 + Math.min(0.16, Math.max(0, stretch - 1) * 0.12),
+        fromColor: shiftColor,
+      });
+    }
+
     const indexOf = new Map(targets.map((target, index) => [target, index]));
     const at = fn => (_, target) => fn(indexOf.get(target) ?? 0);
     const middle = (targets.length - 1) / 2;
     const edge = index => (middle > 0 ? (index - middle) / middle : 0);
-    const delays = getDelays(targets.length, order, stagger);
-    const sign = direction === 'down' ? -1 : 1;
-    const reach = Math.max(0, Number(distance) || 0) / 120;
     const squeeze = stretch > 0 ? stretch ** -0.43 : 1;
     const baseEase = gsap.parseEase(ease) || (p => p);
     const timing = p => clamp01(baseEase(p));
@@ -200,17 +273,6 @@ const ScrollFloat = ({
         );
         add({ rotation: 0 }, { ease: sway, rotation: -16 * sign });
         add({ opacity: 0 }, { ease: p => clamp01(timing(p) * 2.5), opacity: 1 });
-      } else {
-        add(
-          {
-            opacity: 0,
-            yPercent: 120 * reach * sign,
-            scaleY: stretch,
-            scaleX: squeeze,
-            transformOrigin: sign > 0 ? '50% 0%' : '50% 100%'
-          },
-          { ease, opacity: 1, yPercent: 0, scaleY: 1, scaleX: 1 }
-        );
       }
 
       if (shiftColor) {
@@ -220,7 +282,6 @@ const ScrollFloat = ({
 
     return () => mm.revert();
   }, [
-    mounted,
     scrollContainerRef,
     text,
     effect,
@@ -242,7 +303,7 @@ const ScrollFloat = ({
     <Tag
       id={id}
       ref={containerRef}
-      className={`scroll-float ${effect === 'float' ? '' : 'scroll-float--open'} ${containerClassName}`}
+      className={`scroll-float ${containerClassName}`}
     >
       {text !== null && <span className="scroll-float-sr">{text}</span>}
       <span
