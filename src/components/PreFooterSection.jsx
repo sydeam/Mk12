@@ -3,6 +3,7 @@ import { Icon } from '@iconify/react';
 import { motion } from 'motion/react';
 import { gsap, ScrollTrigger } from '../lib/gsap';
 import { DUR, EASE } from '../lib/motion';
+import WavingHand from './WavingHand';
 
 const TWELVE_CHARS = ['T', 'W', 'E', 'L', 'V', 'E'];
 
@@ -248,6 +249,7 @@ export default function PreFooterSection({ onOpenSayHello }) {
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>Say Hello!</span>
+              <WavingHand />
               <Icon icon="solar:arrow-right-linear" className="w-4 h-4" />
             </button>
 

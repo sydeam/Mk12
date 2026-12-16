@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
+import WavingHand from './WavingHand';
 import './WhoWeAre.css';
 
 // A photo in src/assets/people/ with a matching ID is included by Vite.
@@ -193,12 +194,12 @@ export default function WhoWeAre({ onOpenSayHello, groupPhoto }) {
           <nav aria-label="Explore Mark 12" className="about-next text-left">
             {nextPages.map(({ label, heading, line, cta, slug }) => (
               <div key={label}>
-                <p className="font-mono-meta text-xs text-accent-text">{label}</p>
+                <p className="font-mono-meta text-xs text-accent-text">{label}{label === 'Say Hello' && <> <WavingHand /></>}</p>
                 <h3 className="font-display mt-4 text-xl leading-tight">{heading}</h3>
                 <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">{line}</p>
                 {slug
                   ? <a className={`${primaryAction} about-next-link`} href={`${import.meta.env.BASE_URL}${slug}/`}>{cta} <span aria-hidden="true">↗</span></a>
-                  : <button className={`${primaryAction} about-next-link`} type="button" onClick={onOpenSayHello}>{cta} <span aria-hidden="true">↗</span></button>}
+                  : <button className={`${primaryAction} about-next-link`} type="button" onClick={onOpenSayHello}>{cta} <WavingHand /> <span aria-hidden="true">↗</span></button>}
               </div>
             ))}
           </nav>

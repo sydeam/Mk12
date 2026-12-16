@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { sitePages } from '../data/sitePages';
 import { getLenis } from '../lib/lenis';
+import WavingHand from './WavingHand';
 // import { useState } from 'react';
 // import PillNav from './reactbits/PillNav';
 
@@ -151,9 +152,9 @@ export default function Navbar({ currentPage, onOpenSayHello }) {
             <button
               type="button"
               onClick={onOpenSayHello}
-              className={`hidden xl:inline-flex ${sayHelloStyle}`}
+              className={`hidden items-center gap-2 xl:inline-flex ${sayHelloStyle}`}
             >
-              Say Hello
+              Say Hello <WavingHand />
             </button>
 
             <button
@@ -209,7 +210,7 @@ export default function Navbar({ currentPage, onOpenSayHello }) {
               onOpenSayHello();
             }}
           >
-            Say Hello <span aria-hidden="true">↗</span>
+            Say Hello <WavingHand /> <span aria-hidden="true">↗</span>
           </button>
         </div>
       </dialog>

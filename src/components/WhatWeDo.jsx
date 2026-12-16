@@ -2,12 +2,13 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
 import { nextSteps, services } from '../data/whatWeDo';
 import ServiceHeroMotion from './ServiceHeroMotion';
+import WavingHand from './WavingHand';
 import './WhatWeDo.css';
 
 const base = import.meta.env.BASE_URL;
 
-function Action({ children, href, onClick, arrow = '↗' }) {
-  const label = <>{children}<span aria-hidden="true">{arrow}</span></>;
+function Action({ children, href, onClick, arrow = '↗', wave = false }) {
+  const label = <>{children}{wave && <WavingHand />}<span aria-hidden="true">{arrow}</span></>;
   return href ? (
     <a href={href} className="services-action">{label}</a>
   ) : (
@@ -107,7 +108,7 @@ export default function WhatWeDo({ onOpenSayHello }) {
             <h2 className="font-display">{step.title}</h2>
             <p>{step.description}</p>
             <div className="services-card-action">
-              <Action href={step.slug ? `${base}${step.slug}/` : undefined} onClick={onOpenSayHello}>{step.action}</Action>
+              <Action href={step.slug ? `${base}${step.slug}/` : undefined} onClick={onOpenSayHello} wave={step.action === 'Say Hello'}>{step.action}</Action>
             </div>
           </div>
         ))}

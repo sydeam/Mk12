@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { DUR, EASE } from '../lib/motion';
+import WavingHand from './WavingHand';
 
 /**
  * SayHelloDrawer — Left slide-over contact drawer from the Mark Twelve spec.
@@ -73,7 +74,7 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
                     id="say-hello-title"
                     className="font-display text-3xl sm:text-4xl text-fg mt-1"
                   >
-                    To say hello
+                    To say <span className="whitespace-nowrap">hello <WavingHand /></span>
                   </h2>
                 </div>
 

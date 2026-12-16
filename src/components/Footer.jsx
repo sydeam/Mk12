@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { sitePages } from '../data/sitePages';
+import WavingHand from './WavingHand';
 
 const services = [
   'Digital Marketing',
@@ -25,9 +26,9 @@ export default function Footer({ onOpenSayHello }) {
 
   return (
     <footer className="relative z-10 border-t border-fg/15 text-fg">
-      <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 sm:pb-10 md:pt-20">
-        <h2 className="font-display text-[clamp(2.05rem,4vw,3.5rem)] leading-[1.04]">
-          Good things start with a <span className="text-accent-text">hello.</span>
+      <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 [container-type:inline-size] sm:pb-10 md:pt-20">
+        <h2 className="font-display whitespace-nowrap text-[min(3.5rem,4.65cqw)] leading-[1.04]">
+          Good things start with a <span className="text-accent-text">hello. <WavingHand /></span>
         </h2>
         <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
           Business enquiries. Creative collaborations. Randomly brilliant ideas. We're listening.
@@ -37,7 +38,7 @@ export default function Footer({ onOpenSayHello }) {
           onClick={onOpenSayHello}
           className="mx-auto mt-6 flex min-h-12 w-fit items-center gap-3 rounded-full bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
         >
-          Say Hello <span aria-hidden="true">↗</span>
+          Say Hello <WavingHand /> <span aria-hidden="true">↗</span>
         </button>
 
         <div className="mt-10 rounded-3xl border border-fg/15 bg-surface-muted px-5 pb-5 pt-7 sm:mt-12 sm:p-8 lg:p-10">
