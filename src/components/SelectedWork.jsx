@@ -12,7 +12,7 @@ function coverUrl({ slug }) {
 export function WorkIndex() {
   return (
     <main className="work-page">
-      <header className="work-index-hero hero-stage">
+      <header className="work-index-hero">
         <div className="work-wrap">
           <p className="work-kicker">Selected work</p>
           <h1 className="work-index-title font-display">MARK <span className="text-accent-text">MADE.</span></h1>
@@ -53,7 +53,7 @@ export function ProjectStudy({ project }) {
   return (
     <main className="work-page project-page">
       <article>
-        <header className="project-hero hero-stage">
+        <header className="project-hero">
           <div className="work-wrap">
             <a className="project-back" href={workUrl}><span aria-hidden="true">←</span> All work</a>
             <p className="work-kicker">{project.client}</p>

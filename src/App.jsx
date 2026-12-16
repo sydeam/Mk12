@@ -30,12 +30,6 @@ export default function App() {
   const currentPage = sitePages.find(({ slug }) =>
     project ? slug === portfolioSlug : path === `${import.meta.env.BASE_URL}${slug}`
   );
-  const [theme, setTheme] = useState(() => {
-    if (typeof document !== 'undefined') {
-      return document.documentElement.getAttribute('data-theme') || 'dark';
-    }
-    return 'dark';
-  });
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -109,12 +103,7 @@ export default function App() {
       )}
 
       <div id="landing-view" className="relative min-h-screen">
-        <Navbar
-          currentPage={currentPage}
-          theme={theme}
-          setTheme={setTheme}
-          onOpenSayHello={openSayHello}
-        />
+        <Navbar currentPage={currentPage} onOpenSayHello={openSayHello} />
 
         {currentPage?.slug === 'who-we-are' ? (
           <WhoWeAre onOpenSayHello={openSayHello} />
@@ -123,12 +112,12 @@ export default function App() {
         ) : currentPage?.slug === portfolioSlug ? (
           project ? <ProjectStudy project={project} /> : <WorkIndex />
         ) : currentPage ? (
-          <main className="hero-stage grid min-h-[100svh] place-items-center px-6 pb-20 pt-32 text-center">
+          <main className="grid min-h-[100svh] place-items-center px-6 pb-20 pt-32 text-center">
             <h1 className="font-display max-w-5xl text-4xl sm:text-6xl lg:text-7xl">{currentPage.title}</h1>
           </main>
         ) : (
           <main className="relative z-10">
-            <div className="hero-stage min-h-[100svh] flex flex-col">
+            <div className="min-h-[100svh] flex flex-col">
               <Hero onOpenSayHello={openSayHello} />
               <ClientMarquee />
             </div>

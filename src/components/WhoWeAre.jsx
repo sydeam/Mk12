@@ -49,7 +49,7 @@ const portraitPlaceholder = `${import.meta.env.BASE_URL}about/portrait-placehold
 function Hero({ groupPhoto }) {
   const teamPhoto = groupPhoto?.src || photos.group;
   return (
-    <section className="hero-stage about-hero" aria-labelledby="about-title">
+    <section className="about-hero" aria-labelledby="about-title">
       <div className="about-wrap">
         <p className="about-kicker">A LITTLE ABOUT US.</p>
         <h1 id="about-title" className="about-headline font-display">WHO LET US <span className="text-accent-text">DO THIS?</span></h1>

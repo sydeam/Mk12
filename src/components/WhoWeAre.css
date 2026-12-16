@@ -88,9 +88,9 @@
   border-block: 1px solid var(--about-rule);
 }
 .about-story h2 { margin-bottom: 1.5rem; }
-.about-team-section { background: rgb(var(--c-surface-muted)); }
+.about-team-section { background: rgb(var(--c-surface-muted) / .48); }
 .about-closing {
-  background: linear-gradient(to bottom, rgb(var(--c-accent) / .08), transparent 65%), rgb(var(--c-surface-muted));
+  background: linear-gradient(to bottom, rgb(var(--c-accent) / .08), transparent 65%), rgb(var(--c-surface-muted) / .48);
 }
 
 .about-people, .about-next {

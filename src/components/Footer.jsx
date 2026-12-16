@@ -24,7 +24,7 @@ export default function Footer({ onOpenSayHello }) {
   const base = import.meta.env.BASE_URL;
 
   return (
-    <footer className="relative z-10 border-t border-fg/15 bg-main text-fg">
+    <footer className="relative z-10 border-t border-fg/15 text-fg">
       <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 sm:pb-10 md:pt-20">
         <h2 className="font-display text-[clamp(2.05rem,4vw,3.5rem)] leading-[1.04]">
           Good things start with a <span className="text-accent-text">hello.</span>

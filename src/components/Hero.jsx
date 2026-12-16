@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Icon } from '@iconify/react';
 import SpecularButton from './reactbits/SpecularButton';
 
@@ -7,25 +7,6 @@ import SpecularButton from './reactbits/SpecularButton';
  * The loading overlay starts the intro timeline in src/lib/intro.js.
  */
 export default function Hero({ onOpenSayHello }) {
-  const [isLight, setIsLight] = useState(() =>
-    typeof document !== 'undefined'
-      ? document.documentElement.getAttribute('data-theme') === 'light'
-      : false
-  );
-
-  useEffect(() => {
-    const update = () => {
-      setIsLight(document.documentElement.getAttribute('data-theme') === 'light');
-    };
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="home"
@@ -67,11 +48,11 @@ export default function Hero({ onOpenSayHello }) {
           <SpecularButton
             size="lg"
             radius={18}
-            tint={isLight ? 'rgb(241, 240, 237)' : 'rgb(23, 23, 23)'}
+            tint="rgb(23, 23, 23)"
             tintOpacity={0.85}
-            textColor={isLight ? '#000000' : '#ffffff'}
+            textColor="#ffffff"
             lineColor="rgb(var(--c-accent))"
-            baseColor={isLight ? '#a3a3a3' : '#525252'}
+            baseColor="#525252"
             intensity={1}
             idleIntensity={0.35}
             shineSize={10}

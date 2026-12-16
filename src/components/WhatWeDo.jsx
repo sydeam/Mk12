@@ -74,7 +74,7 @@ export default function WhatWeDo({ onOpenSayHello }) {
 
   return (
     <main ref={page} className="services-page">
-      <section className="services-hero hero-stage" aria-labelledby="services-hero-title">
+      <section className="services-hero" aria-labelledby="services-hero-title">
         <ServiceHeroMotion />
         <div className="services-wrap services-hero-content">
           <p className="services-kicker">WE WEAR A LOT OF HATS.</p>
