@@ -66,13 +66,15 @@ export default function WhatWeDo({ onOpenSayHello }) {
 
   return (
     <main ref={page} className="services-page">
-      <section className="services-hero" aria-labelledby="services-hero-title">
+      <section className="page-hero services-hero" aria-labelledby="services-hero-title">
         <ServiceHeroMotion />
-        <div className="services-wrap services-hero-content">
-          <p className="services-kicker">WE WEAR A LOT OF HATS.</p>
-          <h1 id="services-hero-title" className="font-display">All for your <span className="text-accent-text">business.</span></h1>
-          <p>We shoot, design, write, market and build. Different skills, one purpose — making your business harder to miss.</p>
-          <p>Need us to wear just one or two of those hats? That's cool too.</p>
+        <div className="services-wrap">
+          <p className="hero-kicker">We wear a lot of hats.</p>
+          <h1 id="services-hero-title" className="font-display hero-title">All For Your <span className="text-accent-text">Business.</span></h1>
+          <div className="hero-copy mx-auto max-w-2xl space-y-3 text-muted">
+            <p>We shoot, design, write, market and build. Different skills, one purpose — making your business harder to miss.</p>
+            <p>Need us to wear just one or two of those hats? That's cool too.</p>
+          </div>
           <Action href="#our-services" arrow="↓">Find Your Thing</Action>
         </div>
       </section>
