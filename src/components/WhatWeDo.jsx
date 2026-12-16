@@ -1,14 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Icon } from '@iconify/react';
 import { gsap } from '../lib/gsap';
 import { nextSteps, services } from '../data/whatWeDo';
-import ServiceHeroMotion from './ServiceHeroMotion';
+import { Hero, heroActionClass } from './Hero';
 import WavingHand from './WavingHand';
 import './WhatWeDo.css';
 
 const base = import.meta.env.BASE_URL;
 
-function Action({ children, href, onClick, arrow = '↗', wave = false }) {
-  const label = <>{children}{wave && <WavingHand />}<span aria-hidden="true">{arrow}</span></>;
+function Action({ children, href, onClick, wave = false }) {
+  const label = <>{children}{wave && <WavingHand />}<span aria-hidden="true">↗</span></>;
   return href ? (
     <a href={href} className="services-action">{label}</a>
   ) : (
@@ -66,18 +67,25 @@ export default function WhatWeDo({ onOpenSayHello }) {
 
   return (
     <main ref={page} className="services-page">
-      <section className="page-hero services-hero" aria-labelledby="services-hero-title">
-        <ServiceHeroMotion />
-        <div className="services-wrap">
-          <p className="hero-kicker">We wear a lot of hats.</p>
-          <h1 id="services-hero-title" className="font-display hero-title">All For Your <span className="text-accent-text">Business.</span></h1>
-          <div className="hero-copy mx-auto max-w-2xl space-y-3 text-muted">
-            <p>We shoot, design, write, market and build. Different skills, one purpose — making your business harder to miss.</p>
+      <Hero
+        id="services-hero"
+        kicker="We wear a lot of hats."
+        title={<>All For Your <span className="text-accent-text">Business.</span></>}
+        description={
+          <>
+            <p className="text-balance">
+              We shoot, design, write, market and build. Different skills, one purpose —{' '}
+              <strong className="font-semibold">making your business harder to miss.</strong>
+            </p>
             <p>Need us to wear just one or two of those hats? That's cool too.</p>
-          </div>
-          <Action href="#our-services" arrow="↓">Find Your Thing</Action>
-        </div>
-      </section>
+          </>
+        }
+      >
+        <a href="#our-services" className={heroActionClass}>
+          Find Your Thing
+          <Icon icon="solar:arrow-down-linear" aria-hidden="true" className="w-5 h-5" />
+        </a>
+      </Hero>
 
       <section className="services-wrap services-catalog" id="our-services" aria-labelledby="services-catalog-title">
         <h2 className="services-section-title font-display" id="services-catalog-title">HERE'S WHERE WE COME IN.</h2>

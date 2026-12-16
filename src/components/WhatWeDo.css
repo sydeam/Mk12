@@ -8,21 +8,6 @@
   margin-inline: auto;
 }
 
-.services-hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.services-hero-motion {
-  position: absolute;
-  z-index: -1;
-  inset: 2rem 0 0 43%;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse closest-side, #000 30%, transparent 100%);
-}
-
-.services-hero-motion canvas { display: block; width: 100%; height: 100%; }
 .services-kicker {
   color: rgb(var(--c-accent-text));
   font: 700 .75rem/1.45 'Space Mono', monospace;
@@ -50,7 +35,7 @@
 
 .services-action:hover { background-color: rgb(var(--c-accent) / .88); }
 .services-action:focus-visible { outline: 2px solid rgb(var(--c-accent-text)); outline-offset: 4px; }
-.services-hero .services-action, .services-cta .services-action { margin-top: 1.65rem; padding-inline: 1.5rem; }
+.services-cta .services-action { margin-top: 1.65rem; padding-inline: 1.5rem; }
 .services-catalog { padding-bottom: var(--services-space); scroll-margin-top: 6rem; }
 .services-section-title { font-size: clamp(2rem, 4.45vw, 4rem); line-height: 1.04; text-wrap: balance; }
 
