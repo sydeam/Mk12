@@ -1,6 +1,5 @@
 import React from 'react';
 import Lanyard from './reactbits/Lanyard';
-import ScrollFloat from './reactbits/ScrollFloat';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -38,13 +37,9 @@ export default function LeadershipSection() {
       aria-labelledby="leadership-title"
       className="relative z-10 py-14 md:py-20 px-6 max-w-6xl mx-auto"
     >
-      <ScrollFloat
-        id="leadership-title"
-        containerClassName="!mt-0 !mb-10 md:!mb-14 w-full"
-        textClassName="!font-display !text-3xl sm:!text-4xl md:!text-5xl !font-normal !leading-[1.08] !text-left text-fg"
-      >
+      <h2 id="leadership-title" className="font-display mb-10 text-3xl text-fg sm:text-4xl md:mb-14 md:text-5xl">
         Who let us do this?
-      </ScrollFloat>
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
         {LEADERSHIP_PROFILES.map((person) => (
           <div key={person.id} className="flex flex-col">
@@ -88,6 +83,12 @@ export default function LeadershipSection() {
           </div>
         ))}
       </div>
+      <a
+        href={`${BASE}who-we-are/`}
+        className="mx-auto mt-10 flex min-h-12 w-fit items-center gap-3 rounded-full bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main"
+      >
+        Get to Know Us <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }

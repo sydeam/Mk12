@@ -48,15 +48,6 @@ export default function WhatWeDo({ onOpenSayHello }) {
     const scope = page.current;
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(scope.querySelector('.services-hero-content').children, {
-        opacity: 0,
-        y: 16,
-        duration: .6,
-        stagger: .07,
-        ease: 'power3.out',
-        clearProps: 'opacity,transform',
-      });
-
       scope.querySelectorAll('.services-card').forEach(card => {
         gsap.from(card.querySelector('img'), {
           y: 28,
@@ -98,7 +89,9 @@ export default function WhatWeDo({ onOpenSayHello }) {
         <p>Good. You don't have to come to us with a marketing degree.</p>
         <p>Tell us about your business. We'll figure out the marketing part together.</p>
         <Action onClick={onOpenSayHello}>I Have a Business. You Figure It Out.</Action>
-        <p className="services-cta-note">P.S. That's literally what we get paid for.</p>
+        <p className="services-cta-note">
+          (P.S. That's literally what we get paid for. <span aria-hidden="true">😉</span>)
+        </p>
       </section>
 
       <nav className="services-wrap services-next" aria-label="Explore Mark 12">

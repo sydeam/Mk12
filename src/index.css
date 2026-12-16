@@ -48,6 +48,11 @@
   line-height: 0.88;
 }
 
+.font-display.hero-title {
+  text-transform: none;
+  line-height: 1.04;
+}
+
 .font-mono-meta {
   font-family: 'Space Mono', monospace;
 }
@@ -76,15 +81,13 @@
   }
 }
 
-/* SplitText mask wrapper prevents ascender/descender clipping on tight 0.88 leading */
-.split-mask-wrap,
-.split-mask-wrap > div {
-  padding-block: 0.06em;
-  margin-block: -0.06em;
+.text-reveal-line,
+.text-reveal-line-mask {
+  display: block;
 }
 
-.hero-pending {
-  visibility: hidden;
+.text-reveal-line-mask {
+  overflow-clip-margin: .15em;
 }
 
 #landing-view {

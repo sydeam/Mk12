@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { DUR, EASE } from '../lib/motion';
 import WavingHand from './WavingHand';
 
+const whatsAppChat = 'https://wa.me/919391725839';
+
 /**
  * SayHelloDrawer — Left slide-over contact drawer from the Mark Twelve spec.
  * Fields: Name (Say hello), Email, Contact number, Message, Send.
@@ -15,7 +17,6 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
     phone: '',
     message: '',
   });
-  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -28,11 +29,16 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => {
-      setSent(false);
-      setForm({ name: '', email: '', phone: '', message: '' });
-    }, 3500);
+    const message = [
+      'Hello Mark Twelve!',
+      '',
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      ...(form.phone.trim() ? [`Contact number: ${form.phone.trim()}`] : []),
+      '',
+      form.message.trim(),
+    ].join('\n');
+    window.open(`${whatsAppChat}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -88,78 +94,67 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
                 </button>
               </div>
 
-              {sent ? (
-                <div className="rounded-2xl border border-accent/40 bg-accent/10 p-6 text-center my-8">
-                  <Icon icon="solar:check-circle-bold" className="w-10 h-10 text-accent mx-auto mb-3" />
-                  <h3 className="font-display text-xl text-fg">
-                    Message received.
-                  </h3>
-                  <p className="text-sm text-muted mt-2">
-                    We&apos;ll get back to you shortly — or ping us on WhatsApp below for an immediate response.
-                  </p>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="sr-only" htmlFor="drawer-name">Name</label>
+                  <input
+                    id="drawer-name"
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+                    placeholder="Say hello (Your Name)"
+                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
+                  />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <label className="sr-only" htmlFor="drawer-name">Name</label>
-                    <input
-                      id="drawer-name"
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                      placeholder="Say hello (Your Name)"
-                      className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                    />
-                  </div>
 
-                  <div>
-                    <label className="sr-only" htmlFor="drawer-email">Email</label>
-                    <input
-                      id="drawer-email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                      placeholder="Email"
-                      className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                    />
-                  </div>
+                <div>
+                  <label className="sr-only" htmlFor="drawer-email">Email</label>
+                  <input
+                    id="drawer-email"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                    placeholder="Email"
+                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
+                  />
+                </div>
 
-                  <div>
-                    <label className="sr-only" htmlFor="drawer-phone">Contact number</label>
-                    <input
-                      id="drawer-phone"
-                      type="tel"
-                      value={form.phone}
-                      onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                      placeholder="Contact number"
-                      className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                    />
-                  </div>
+                <div>
+                  <label className="sr-only" htmlFor="drawer-phone">Contact number</label>
+                  <input
+                    id="drawer-phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+                    placeholder="Contact number"
+                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
+                  />
+                </div>
 
-                  <div>
-                    <label className="sr-only" htmlFor="drawer-message">Your message</label>
-                    <textarea
-                      id="drawer-message"
-                      rows="3"
-                      required
-                      value={form.message}
-                      onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                      placeholder="Your message"
-                      className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none resize-none transition-colors"
-                    />
-                  </div>
+                <div>
+                  <label className="sr-only" htmlFor="drawer-message">Your message</label>
+                  <textarea
+                    id="drawer-message"
+                    rows="3"
+                    required
+                    value={form.message}
+                    onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
+                    placeholder="Your message"
+                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none resize-none transition-colors"
+                  />
+                </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 px-6 rounded-xl bg-fg text-main hover:bg-accent hover:text-on-accent font-bold text-xs uppercase tracking-[0.2em] flex items-center justify-between transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <span>Send</span>
-                    <Icon icon="solar:arrow-right-linear" className="w-5 h-5" />
-                  </button>
-                </form>
-              )}
+                <button
+                  type="submit"
+                  aria-label="Send on WhatsApp"
+                  className="w-full py-3.5 px-6 rounded-xl bg-fg text-main hover:bg-accent hover:text-on-accent font-bold text-xs uppercase tracking-[0.2em] flex items-center justify-between transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>Send</span>
+                  <Icon icon="solar:arrow-right-linear" className="w-5 h-5" />
+                </button>
+              </form>
             </div>
 
             {/* Bottom Immediate Response & Direct Contact */}
@@ -169,12 +164,12 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
               </p>
 
               <a
-                href="https://wa.me/910000000000?text=Hai%20Mark%20Twelve!"
+                href={`${whatsAppChat}?text=Hello%20Mark%20Twelve!`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl border border-fg/15 bg-surface-muted hover:border-accent transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <Icon icon="ic:baseline-whatsapp" className="w-6 h-6 text-accent" />
+                <Icon icon="ic:baseline-whatsapp" aria-hidden="true" className="w-6 h-6 text-[#25D366]" />
                 <span className="text-sm font-semibold text-fg">
                   Text us on WhatsApp
                 </span>
@@ -183,14 +178,14 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
               <div className="pt-2 text-xs text-muted space-y-1 font-mono-meta">
                 <div>
                   <span className="text-muted">Phone: </span>
-                  <a href="tel:+910000000000" className="text-fg hover:text-accent-text transition-colors">
-                    +91 00000 00000
+                  <a href="tel:+919391725839" className="text-fg hover:text-accent-text transition-colors">
+                    +91 9391725839
                   </a>
                 </div>
                 <div>
                   <span className="text-muted">Email: </span>
-                  <a href="mailto:hello@marktwelve.in" className="text-fg hover:text-accent-text transition-colors">
-                    hello@marktwelve.in
+                  <a href="mailto:info.marktwelve@gmail.com" className="text-fg hover:text-accent-text transition-colors">
+                    info.marktwelve@gmail.com
                   </a>
                 </div>
               </div>

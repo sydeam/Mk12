@@ -1,72 +1,35 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
-import SpecularButton from './reactbits/SpecularButton';
-
-/**
- * Hero — MARK TWELVE Editorial Hero
- * The loading overlay starts the intro timeline in src/lib/intro.js.
- */
 export default function Hero({ onOpenSayHello }) {
   return (
     <section
       id="home"
       className="relative flex-1 w-full flex flex-col items-center justify-center pt-28 pb-12 px-6 max-w-5xl mx-auto text-center overflow-hidden"
     >
-      <div
-        data-hero-content
-        className="hero-pending relative z-10 flex flex-col items-center w-full"
-      >
-        <p data-hero-accent className="font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-accent-text mb-5">
+      <div className="relative z-10 flex flex-col items-center w-full">
+        <p className="font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-accent-text mb-5">
           So, you have a business. What&apos;s next?
         </p>
 
-        {/* Bold Headline */}
-        <div data-hero-headline-wrap className="w-full">
-          <h1
-            data-hero-headline
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl max-w-4xl mx-auto mb-5 text-fg"
-          >
-            Let&apos;s make some{' '}
-            <span className="text-accent">noise</span> about it.
-          </h1>
-        </div>
+        <h1 className="font-display hero-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl max-w-4xl mx-auto mb-5 text-fg">
+          Let&apos;s Make Some <span className="text-accent">Noise</span> About It.
+        </h1>
 
-        {/* Body Copy */}
-        <p
-          data-hero-subcopy
-          className="text-base md:text-lg text-fg max-w-xl mx-auto font-semibold leading-relaxed mb-9"
-        >
-          From building your brand to creating content and getting people through your doors,
-          we help you make your business harder to miss.
+        <p className="mb-9 mx-auto max-w-4xl text-base font-normal leading-relaxed text-fg md:text-lg">
+          From building your brand to creating content and getting people through your doors,{' '}
+          <strong className="font-semibold lg:block">we help you make your business harder to miss.</strong>
         </p>
 
         {/* CTAs */}
-        <div
-          data-hero-accent
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
-        >
-          <SpecularButton
-            size="lg"
-            radius={18}
-            tint="rgb(23, 23, 23)"
-            tintOpacity={0.85}
-            textColor="#ffffff"
-            lineColor="rgb(var(--c-accent))"
-            baseColor="#525252"
-            intensity={1}
-            idleIntensity={0.35}
-            shineSize={10}
-            shineFade={34}
-            thickness={1.2}
-            glow={1}
-            followMouse
-            proximity={250}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+          <button
+            type="button"
             onClick={onOpenSayHello}
-            className="font-nav text-base font-semibold tracking-wide w-full sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-base font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main sm:w-auto"
           >
             <span>Let&apos;s Talk</span>
-            <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="w-5 h-5 text-accent" />
-          </SpecularButton>
+            <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="w-5 h-5" />
+          </button>
 
           <a
             href="#mark-made"

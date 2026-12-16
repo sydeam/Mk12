@@ -59,7 +59,7 @@ function Hero({ groupPhoto }) {
             <div className="space-y-3">
               <p className="text-lg font-bold sm:text-xl">Well, nobody. We just decided to.</p>
               <p className="about-body">A bunch of people who take creativity personally, your business seriously and themselves a little less seriously.</p>
-              <p className="about-body">We're Mark 12, a creative and digital marketing agency based in Hyderabad.</p>
+              <p className="about-body">We're Mark twelve, a creative and digital marketing agency based in Hyderabad.</p>
             </div>
             <a href="#our-story" className={`${primaryAction} mt-6`}>GET TO KNOW US <span aria-hidden="true">↓</span></a>
           </div>
@@ -81,7 +81,6 @@ function PeopleGrid({ people, featured = false }) {
         const portrait = tile.querySelector('.about-portrait');
         const image = portrait.querySelector('img');
         const shutters = portrait.querySelectorAll('i');
-        const caption = tile.querySelector('.about-person-caption');
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: tile, start: 'top 94%', once: true },
           defaults: { ease: 'power3.out' },
@@ -93,8 +92,7 @@ function PeopleGrid({ people, featured = false }) {
           .fromTo(shutters, { scaleX: 1, scaleY: 1 }, {
             ...(featured ? { scaleX: 0 } : { scaleY: 0 }),
             duration: .72, ease: 'power3.inOut', stagger: .045,
-          }, .03)
-          .from(caption.children, { y: 16, duration: .55, stagger: .055 }, .2);
+          }, .03);
       });
     }, grid);
     return () => media.revert();
@@ -190,7 +188,9 @@ export default function WhoWeAre({ onOpenSayHello, groupPhoto }) {
           <h2 id="about-contact-title" className={titleStyle}>ENOUGH ABOUT US. <span className="text-accent-text">WHAT ABOUT YOU?</span></h2>
           <p className="about-body mt-4">Your business, your big plans, that one idea you've been sitting on. We'd love to hear about it.</p>
           <button type="button" onClick={onOpenSayHello} className={`${primaryAction} mt-6`}>Let's Talk About You <span aria-hidden="true">↗</span></button>
-          <p className="mt-4 font-mono-meta text-xs leading-relaxed text-muted">P.S. You don't need a marketing brief to start a conversation.</p>
+          <p className="mt-4 font-mono-meta text-xs leading-relaxed text-muted">
+            (P.S. You don't need a marketing brief to start a conversation. <span aria-hidden="true">😄</span>)
+          </p>
           <nav aria-label="Explore Mark 12" className="about-next text-left">
             {nextPages.map(({ label, heading, line, cta, slug }) => (
               <div key={label}>

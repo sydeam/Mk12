@@ -27,10 +27,10 @@ export default function Footer({ onOpenSayHello }) {
   return (
     <footer className="relative z-10 border-t border-fg/15 text-fg">
       <div className="mx-auto max-w-6xl px-6 pb-6 pt-14 [container-type:inline-size] sm:pb-10 md:pt-20">
-        <h2 className="font-display whitespace-nowrap text-[min(3.5rem,4.65cqw)] leading-[1.04]">
+        <h2 data-text-reveal className="font-display whitespace-nowrap text-[min(3.5rem,4.65cqw)] leading-[1.04]">
           Good things start with a <span className="text-accent-text">hello. <WavingHand /></span>
         </h2>
-        <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
+        <p data-text-reveal className="mt-5 text-base leading-relaxed text-muted md:text-lg">
           Business enquiries. Creative collaborations. Randomly brilliant ideas. We're listening.
         </p>
         <button
@@ -86,9 +86,12 @@ export default function Footer({ onOpenSayHello }) {
                 <p>Hyderabad, India</p>
                 <p>
                   <span className="block">Email address</span>
-                  <a href="mailto:hello@marktwelve.in" className={`${linkStyle} break-words max-w-full`}>hello@marktwelve.in</a>
+                  <a href="mailto:info.marktwelve@gmail.com" className={`${linkStyle} break-words max-w-full`}>info.marktwelve@gmail.com</a>
                 </p>
-                <p>Contact number</p>
+                <p>
+                  <span className="block">Phone number</span>
+                  <a href="tel:+919391725839" className={`${linkStyle} break-words max-w-full`}>+91 9391725839</a>
+                </p>
               </address>
             </div>
           </div>
@@ -101,11 +104,11 @@ export default function Footer({ onOpenSayHello }) {
               transition={{ duration: 0.45, ease: 'easeOut' }}
               className="font-display text-center text-[clamp(2.5rem,10vw,7rem)] leading-none"
             >
-              MARK 12<span className="text-accent-text">.</span>
+              MARK TWELVE<span className="text-accent-text">.</span>
             </motion.p>
             <div className="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono-meta text-xs leading-relaxed text-muted sm:mt-10">
-              <p>© 2026 Mark 12. All rights reserved.</p>
-              <p>Made by us. Obviously.</p>
+              <p>© 2026 Mark Twelve. All rights reserved.</p>
+              <p className="font-bold text-sm">Made by us. Obviously.😁</p>
             </div>
           </div>
         </div>
