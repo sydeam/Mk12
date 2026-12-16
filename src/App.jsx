@@ -21,10 +21,15 @@ import { playIntro } from './lib/intro';
 import { sitePages } from './data/sitePages';
 import WhoWeAre from './components/WhoWeAre';
 import WhatWeDo from './components/WhatWeDo';
+import { ProjectStudy, WorkIndex } from './components/SelectedWork';
+import { portfolioSlug, projectPath, workProjects } from './data/workProjects';
 
 export default function App() {
   const path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
-  const currentPage = sitePages.find(({ slug }) => path === `${import.meta.env.BASE_URL}${slug}`);
+  const project = workProjects.find(({ slug }) => path === `${import.meta.env.BASE_URL}${projectPath(slug)}`);
+  const currentPage = sitePages.find(({ slug }) =>
+    project ? slug === portfolioSlug : path === `${import.meta.env.BASE_URL}${slug}`
+  );
   const [theme, setTheme] = useState(() => {
     if (typeof document !== 'undefined') {
       return document.documentElement.getAttribute('data-theme') || 'dark';
@@ -35,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     if (currentPage) {
-      document.title = `${currentPage.title} | MARK TWELVE`;
+      document.title = `${project?.client ?? currentPage.title} | MARK TWELVE`;
       return;
     }
     if ('scrollRestoration' in window.history) {
@@ -75,7 +80,7 @@ export default function App() {
       window.removeEventListener('load', refresh);
       destroyLenis();
     };
-  }, [currentPage]);
+  }, [currentPage, project]);
 
   useEffect(() => {
     ScrollTrigger.refresh();
@@ -115,6 +120,8 @@ export default function App() {
           <WhoWeAre onOpenSayHello={openSayHello} />
         ) : currentPage?.slug === 'what-we-do' ? (
           <WhatWeDo onOpenSayHello={openSayHello} />
+        ) : currentPage?.slug === portfolioSlug ? (
+          project ? <ProjectStudy project={project} /> : <WorkIndex />
         ) : currentPage ? (
           <main className="hero-stage grid min-h-[100svh] place-items-center px-6 pb-20 pt-32 text-center">
             <h1 className="font-display max-w-5xl text-4xl sm:text-6xl lg:text-7xl">{currentPage.title}</h1>

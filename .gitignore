@@ -15,3 +15,4 @@ desktop.ini
 .cache/
 .vite/
 *.log
+/AGENTS.md
