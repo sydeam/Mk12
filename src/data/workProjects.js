@@ -16,7 +16,7 @@ export const workProjects = [
     "services": [
       "Creative Production"
     ],
-    "date": "[Month, Year]",
+    "date": "August 2026",
     "detail": {
       "label": "Shoot Timeline",
       "value": "4 Days"
@@ -79,7 +79,7 @@ export const workProjects = [
       "Creative Production",
       "Performance Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "September 2026",
     "detail": {
       "label": "Campaign Timeline",
       "value": "1 Month"
@@ -138,7 +138,7 @@ export const workProjects = [
       "Content Strategy",
       "Digital Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "From July 2026",
     "detail": {
       "label": "Timeline",
       "value": "First 2 Months"
@@ -198,7 +198,7 @@ export const workProjects = [
       "Creative Production",
       "Google Ads"
     ],
-    "date": "[Month, Year]",
+    "date": "July 2026",
     "detail": {
       "label": "Timeline",
       "value": "[Campaign Duration]"
@@ -260,7 +260,7 @@ export const workProjects = [
       "Creative Production",
       "Social Media Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "July 2026",
     "detail": {
       "label": "Target Markets",
       "value": "Warangal, Hanamkonda, Hyderabad & USA"
@@ -303,6 +303,7 @@ export const workProjects = [
     "services": [
       "Creative Production"
     ],
+    "date": "November 2026",
     "chapters": [
       {
         "label": "Creative Production",

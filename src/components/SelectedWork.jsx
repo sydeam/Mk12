@@ -22,7 +22,7 @@ export function WorkIndex() {
       <div className="work-wrap work-grid">
         {workProjects.map(project => {
           const titleId = `work-card-${project.slug}`;
-          const year = project.date?.match(/\b\d{4}\b/)?.[0];
+          const date = project.date && !project.date.startsWith('[') ? project.date : 'Date TBD';
           return (
             <article key={project.slug}>
               <a className="work-card" href={`${base}${projectPath(project.slug)}/`} aria-labelledby={titleId}>
@@ -32,7 +32,7 @@ export function WorkIndex() {
                 </div>
                 <div className="work-card-copy">
                   <h2 id={titleId}>{project.client}</h2>
-                  {year ? <time dateTime={year}>{year}</time> : <span>Year TBD</span>}
+                  <span>{date}</span>
                   <p>{project.industry}</p>
                 </div>
               </a>

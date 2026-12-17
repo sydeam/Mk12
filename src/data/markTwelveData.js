@@ -26,9 +26,21 @@ export const CLIENT_SCROLLER_ITEMS = [
   'CBIT',
 ];
 
-export const FOUNDER_NAMES = {
-  founder: 'Satya Gayathri',
-  coFounder: 'Venkatesh',
+export const FOUNDERS = {
+  founder: {
+    name: 'Satya Gayathri',
+    instagram: {
+      handle: 'itsmostlysocial',
+      href: 'https://www.instagram.com/itsmostlysocial?jplx=NnQ5dGxuOWFxNWZ4&utm_source=qr',
+    },
+  },
+  coFounder: {
+    name: 'Venkatesh',
+    instagram: {
+      handle: 'venkatesh_takkarsu',
+      href: 'https://www.instagram.com/venkatesh_takkarsu?jplx=MXhwZXJsYXM0ZGh2YQ==',
+    },
+  },
 };
 
 export const SERVICES_LIST = [

@@ -94,7 +94,7 @@
   line-height: 1.4;
 }
 
-.work-card-copy :is(time, span) {
+.work-card-copy span {
   color: rgb(var(--c-accent-text));
   font-family: 'Space Mono', monospace;
   font-size: .69rem;

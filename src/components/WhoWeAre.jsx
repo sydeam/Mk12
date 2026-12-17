@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
-import { FOUNDER_NAMES } from '../data/markTwelveData';
+import { FOUNDERS } from '../data/markTwelveData';
+import FounderInstagramLink from './FounderInstagramLink';
 import WavingHand from './WavingHand';
 import './WhoWeAre.css';
 
@@ -13,8 +14,8 @@ const photos = Object.fromEntries(Object.entries(photoFiles).map(([path, url]) =
 ]));
 
 const founders = [
-  { id: 'founder-01', name: FOUNDER_NAMES.founder, role: 'Founder', line: '[Personal introduction]' },
-  { id: 'founder-02', name: FOUNDER_NAMES.coFounder, role: 'Co-founder', line: '[Personal introduction]' },
+  { id: 'founder-01', ...FOUNDERS.founder, role: 'Founder'},
+  { id: 'founder-02', ...FOUNDERS.coFounder, role: 'Co-founder'},
 ];
 
 const team = [
@@ -101,7 +102,7 @@ function PeopleGrid({ people, featured = false }) {
 }
 
 function PersonTile({ person, featured }) {
-  const { id, role, name, line } = person;
+  const { id, role, name, instagram, line } = person;
   const [failedPhoto, setFailedPhoto] = useState(null);
   const portrait = photos[id];
   const hasPortrait = portrait && failedPhoto !== portrait;
@@ -117,6 +118,7 @@ function PersonTile({ person, featured }) {
       <div className="about-person-caption">
         <p className="font-mono-meta text-xs text-accent-text">{featured ? role : name || '[Name]'}</p>
         <h3>{featured ? name : role}</h3>
+        {instagram && <FounderInstagramLink {...instagram} />}
         {line && <p className="mt-2 text-sm leading-relaxed text-muted">{line}</p>}
       </div>
     </li>
