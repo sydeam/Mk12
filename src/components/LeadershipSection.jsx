@@ -2,6 +2,8 @@ import React from 'react';
 import Lanyard from './reactbits/Lanyard';
 import { FOUNDERS } from '../data/markTwelveData';
 import FounderInstagramLink from './FounderInstagramLink';
+import founderPortrait from '../assets/people/founder-01.webp';
+import coFounderPortrait from '../assets/people/founder-02.webp';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -11,7 +13,7 @@ const LEADERSHIP_PROFILES = [
     designation: 'FOUNDER',
     title: 'Founder 1',
     ...FOUNDERS.founder,
-    frontImage: `${BASE}founder/card-front.png`,
+    frontImage: founderPortrait,
     backImage: `${BASE}founder/card-back.png`,
     strapImage: `${BASE}founder/band.png`,
     strapColor: '#111111',
@@ -21,7 +23,7 @@ const LEADERSHIP_PROFILES = [
     designation: 'CO-FOUNDER',
     title: 'Founder 2',
     ...FOUNDERS.coFounder,
-    frontImage: `${BASE}co-founder/card-front.png`,
+    frontImage: coFounderPortrait,
     backImage: `${BASE}co-founder/card-back.png`,
     strapImage: `${BASE}co-founder/band.png`,
     strapColor: '#1a1a1d',

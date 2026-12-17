@@ -173,7 +173,7 @@
   .about-next-link { justify-self: end; }
 }
 @media (min-width: 62rem) {
-  .about-team { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .about-team { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .about-shutters { display: flex; }

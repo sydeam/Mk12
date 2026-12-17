@@ -19,16 +19,16 @@ const founders = [
 ];
 
 const team = [
-  { id: 'team-lead', name: 'Vamsi', role: 'Team Lead', line: 'Makes sure our chaos has a deadline.' },
+  { id: 'team-lead', name: 'Vamshi', role: 'Team Lead', line: 'Makes sure our chaos has a deadline.' },
   { id: 'photography-01', name: 'Rajesh', role: 'Director of Photography', line: 'Sees a frame in absolutely everything.' },
   { id: 'photography-02', name: 'Hari', role: 'Director of Photography', line: 'Because good lighting is non-negotiable.' },
   { id: 'editor-01', name: 'Shiva', role: 'Video Editor', line: 'Makes hours of footage worth 30 seconds.' },
   { id: 'editor-02', name: 'Lokesh', role: 'Video Editor', line: 'Knows that “one last change” is never the last.' },
   { id: 'content-writer', name: 'Srujan', role: 'Content Writer', line: 'Gets paid to overthink every word.' },
-  { id: 'performance-marketer', name: 'Rajesh', role: 'Performance Marketer', line: 'Likes numbers. Especially when they go up.' },
+  // { id: 'performance-marketer', name: 'Rajesh', role: 'Performance Marketer', line: 'Likes numbers. Especially when they go up.' },
   { id: 'social-media-manager', name: 'Manikanta', role: 'Social Media Manager', line: 'Keeps the feed moving when the algorithm changes its mind.' },
   { id: 'website-developer', name: 'Ayman', role: 'Website Developer', line: 'Makes it work on the phone you forgot to test.' },
-  { id: 'venkatesh', name: 'Venkatesh', role: 'Creative Explorer (Intern)', line: 'Trying a bit of everything. Finding his thing.' },
+  // { id: 'venkatesh', name: 'Venkatesh', role: 'Creative Explorer (Intern)', line: 'Trying a bit of everything. Finding his thing.' },
 ];
 
 const principles = [
@@ -79,7 +79,7 @@ function PeopleGrid({ people, featured = false }) {
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: tile, start: 'top 94%', once: true },
           defaults: { ease: 'power3.out' },
-          delay: (index % (featured ? 2 : 5)) * 0.065,
+          delay: (index % (featured ? 2 : 4)) * 0.065,
         });
         timeline
           .from(portrait, { y: 22, rotation: (index % 2 ? 1 : -1) * (featured ? 2 : 1), duration: .85 }, 0)
