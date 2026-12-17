@@ -1,13 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Icon } from '@iconify/react';
 import { gsap } from '../lib/gsap';
 import { nextSteps, services } from '../data/whatWeDo';
-import ServiceHeroMotion from './ServiceHeroMotion';
+import { Hero, heroActionClass } from './Hero';
+import WavingHand from './WavingHand';
 import './WhatWeDo.css';
 
 const base = import.meta.env.BASE_URL;
 
-function Action({ children, href, onClick, arrow = '↗' }) {
-  const label = <>{children}<span aria-hidden="true">{arrow}</span></>;
+function Action({ children, href, onClick, wave = false }) {
+  const label = <>{children}{wave && <WavingHand />}<span aria-hidden="true">↗</span></>;
   return href ? (
     <a href={href} className="services-action">{label}</a>
   ) : (
@@ -47,15 +49,6 @@ export default function WhatWeDo({ onOpenSayHello }) {
     const scope = page.current;
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(scope.querySelector('.services-hero-content').children, {
-        opacity: 0,
-        y: 16,
-        duration: .6,
-        stagger: .07,
-        ease: 'power3.out',
-        clearProps: 'opacity,transform',
-      });
-
       scope.querySelectorAll('.services-card').forEach(card => {
         gsap.from(card.querySelector('img'), {
           y: 28,
@@ -74,16 +67,25 @@ export default function WhatWeDo({ onOpenSayHello }) {
 
   return (
     <main ref={page} className="services-page">
-      <section className="services-hero hero-stage" aria-labelledby="services-hero-title">
-        <ServiceHeroMotion />
-        <div className="services-wrap services-hero-content">
-          <p className="services-kicker">WE WEAR A LOT OF HATS.</p>
-          <h1 id="services-hero-title" className="font-display">All for your <span className="text-accent-text">business.</span></h1>
-          <p>We shoot, design, write, market and build. Different skills, one purpose — making your business harder to miss.</p>
-          <p>Need us to wear just one or two of those hats? That's cool too.</p>
-          <Action href="#our-services" arrow="↓">Find Your Thing</Action>
-        </div>
-      </section>
+      <Hero
+        id="services-hero"
+        kicker="We wear a lot of hats."
+        title={<>All For Your <span className="text-accent-text">Business.</span></>}
+        description={
+          <>
+            <p className="text-balance">
+              We shoot, design, write, market and build. Different skills, one purpose —{' '}
+              <strong className="font-semibold">making your business harder to miss.</strong>
+            </p>
+            <p>Need us to wear just one or two of those hats? That's cool too.</p>
+          </>
+        }
+      >
+        <a href="#our-services" className={heroActionClass}>
+          Find Your Thing
+          <Icon icon="solar:arrow-down-linear" aria-hidden="true" className="w-5 h-5" />
+        </a>
+      </Hero>
 
       <section className="services-wrap services-catalog" id="our-services" aria-labelledby="services-catalog-title">
         <h2 className="services-section-title font-display" id="services-catalog-title">HERE'S WHERE WE COME IN.</h2>
@@ -97,7 +99,9 @@ export default function WhatWeDo({ onOpenSayHello }) {
         <p>Good. You don't have to come to us with a marketing degree.</p>
         <p>Tell us about your business. We'll figure out the marketing part together.</p>
         <Action onClick={onOpenSayHello}>I Have a Business. You Figure It Out.</Action>
-        <p className="services-cta-note">P.S. That's literally what we get paid for.</p>
+        <p className="services-cta-note">
+          (P.S. That's literally what we get paid for. <span aria-hidden="true">😉</span>)
+        </p>
       </section>
 
       <nav className="services-wrap services-next" aria-label="Explore Mark 12">
@@ -107,7 +111,7 @@ export default function WhatWeDo({ onOpenSayHello }) {
             <h2 className="font-display">{step.title}</h2>
             <p>{step.description}</p>
             <div className="services-card-action">
-              <Action href={step.slug ? `${base}${step.slug}/` : undefined} onClick={onOpenSayHello}>{step.action}</Action>
+              <Action href={step.slug ? `${base}${step.slug}/` : undefined} onClick={onOpenSayHello} wave={step.action === 'Say Hello'}>{step.action}</Action>
             </div>
           </div>
         ))}

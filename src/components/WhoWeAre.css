@@ -8,21 +8,12 @@
   margin-inline: auto;
 }
 
-.about-hero {
-  padding-block: clamp(7rem, 11vw, 9rem) var(--about-space);
-}
-
 .about-kicker {
   margin-bottom: .85rem;
   color: rgb(var(--c-accent-text));
   font: 700 .72rem/1.4 'Space Mono', monospace;
   text-transform: uppercase;
   letter-spacing: .14em;
-}
-
-.about-headline {
-  font-size: clamp(2rem, 10vw, 2.5rem);
-  line-height: 1.02;
 }
 
 .about-title {
@@ -55,45 +46,17 @@
   outline-offset: 4px;
 }
 
-.about-hero-row {
-  display: grid;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.25rem);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.about-photo {
-  overflow: hidden;
-  border-radius: .65rem;
-  background: rgb(var(--c-surface-muted));
-}
-
-.about-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.about-photo--studio img {
-  aspect-ratio: 1.6;
-  object-fit: cover;
-  object-position: 50% 58%;
-}
-
 .about-block {
   padding: var(--about-space) max(1.5rem, calc((100% - 69rem) / 2));
   scroll-margin-top: 5rem;
 }
-.about-story {
-  border-block: 1px solid var(--about-rule);
-}
-.about-story h2 { margin-bottom: 1.5rem; }
-.about-team-section { background: rgb(var(--c-surface-muted)); }
+.about-founders-section { border-top: 1px solid var(--about-rule); }
+.about-team-section { background: rgb(var(--c-surface-muted) / .48); }
 .about-closing {
-  background: linear-gradient(to bottom, rgb(var(--c-accent) / .08), transparent 65%), rgb(var(--c-surface-muted));
+  background: linear-gradient(to bottom, rgb(var(--c-accent) / .08), transparent 65%), rgb(var(--c-surface-muted) / .48);
 }
 
-.about-people, .about-next {
+.about-people {
   display: grid;
   gap: clamp(.75rem, 1.5vw, 1.25rem);
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
@@ -166,34 +129,51 @@
   grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: .45rem .9rem;
-  padding-block: 1.4rem;
-  border-bottom: 1px solid var(--about-rule);
+  padding-block: 1rem;
 }
 .about-principles li p { grid-column: 2; }
 .about-principles li > span { font-size: clamp(1rem, 2vw, 1.6rem); }
 
-.about-next > div {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  border: 1px solid var(--about-rule);
-  border-radius: 1rem;
-  padding: 1.5rem;
+.about-next {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  background: rgb(var(--c-main));
 }
-.about-next-link { margin-block-start: auto; padding: .6rem 1rem; text-align: center; }
+
+.about-next li {
+  display: grid;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding: 1.15rem clamp(1rem, 3vw, 2rem);
+}
+
+.about-next li + li { border-top: 1px solid var(--about-rule); }
+
+.about-next-link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.about-next-link:is(:hover, :focus-visible) {
+  color: rgb(var(--c-accent-text));
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 
 @media (min-width: 36rem) {
-  .about-headline { font-size: clamp(2.5rem, 6.4vw, 5.55rem); }
   .about-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 42rem) {
-  .about-next { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (min-width: 48rem) {
-  .about-hero-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .about-next li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(9.75rem, auto); }
+  .about-next-link { justify-self: end; }
 }
 @media (min-width: 62rem) {
-  .about-team { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-team { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .about-shutters { display: flex; }

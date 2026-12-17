@@ -2,14 +2,13 @@
 #loading-overlay {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   z-index: 999999;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
-  background: transparent;
+  touch-action: none;
+  background: #000;
 }
 
 #loading-content {
@@ -19,7 +18,6 @@
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  transition: opacity 0.35s ease;
 }
 
 @keyframes shineSweep {
@@ -49,32 +47,12 @@
   animation: shineSweep 2.8s linear infinite;
 }
 
-[data-theme="light"] #loading-brand {
-  background: linear-gradient(
-    90deg,
-    rgba(9,9,11,0.5) 0%,
-    rgba(9,9,11,1) 40%,
-    rgba(9,9,11,0.5) 60%,
-    rgba(9,9,11,0.3) 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shineSweep 2.8s linear infinite;
-}
-
 #loading-bar-container {
   width: 240px;
   height: 3px;
   background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   overflow: hidden;
-  transition: opacity 0.4s ease;
-}
-
-[data-theme="light"] #loading-bar-container {
-  background: rgba(9, 9, 11, 0.12);
 }
 
 #loading-bar {
@@ -90,21 +68,21 @@
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.78);
   text-transform: uppercase;
-  transition: opacity 0.4s ease;
   animation: pulse 2s infinite ease-in-out;
 }
 
-[data-theme="light"] #loading-text {
-  color: rgba(9, 9, 11, 0.78);
-}
+@media (prefers-reduced-motion: reduce) {
+  #loading-brand,
+  #loading-text {
+    animation: none;
+  }
 
-#loading-bar-container.hidden,
-#loading-text.hidden {
-  opacity: 0;
-  pointer-events: none;
-  animation: none;
+  #loading-bar {
+    transition: none;
+  }
 }
 
 @keyframes pulse {

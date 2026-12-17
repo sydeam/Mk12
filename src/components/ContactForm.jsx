@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { motion } from 'motion/react';
 import { DUR, EASE } from '../lib/motion';
+import WavingHand from './WavingHand';
 
 export default function ContactForm() {
   const [form, setForm] = useState({
@@ -53,7 +54,7 @@ export default function ContactForm() {
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="text-base sm:text-xl leading-[2] text-fg/85 font-light">
               <p>
-                <span className="font-semibold text-accent-text">Hello / Hai.</span>{' '}
+                <span className="font-semibold text-accent-text">Hello / Hai. <WavingHand /></span>{' '}
                 Your name is{' '}
                 <input
                   type="text"

@@ -3,7 +3,6 @@
   padding: clamp(3rem, 7vw, 7rem) 0 clamp(1.5rem, 4vw, 4rem);
   scroll-margin-top: 4rem;
   color: rgb(var(--c-fg));
-  background: rgb(var(--c-main));
 }
 
 .reel-heading {

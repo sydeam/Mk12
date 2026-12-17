@@ -1,101 +1,52 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Icon } from '@iconify/react';
-import SpecularButton from './reactbits/SpecularButton';
 
-/**
- * Hero — MARK TWELVE Editorial Hero
- * The loading overlay starts the intro timeline in src/lib/intro.js.
- */
-export default function Hero({ onOpenSayHello }) {
-  const [isLight, setIsLight] = useState(() =>
-    typeof document !== 'undefined'
-      ? document.documentElement.getAttribute('data-theme') === 'light'
-      : false
-  );
+export const heroActionClass = 'inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-base font-bold text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-main sm:w-auto';
 
-  useEffect(() => {
-    const update = () => {
-      setIsLight(document.documentElement.getAttribute('data-theme') === 'light');
-    };
-    update();
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-    return () => observer.disconnect();
-  }, []);
+export function Hero({ id, kicker, title, description, children }) {
+  const titleId = `${id}-title`;
 
   return (
     <section
-      id="home"
-      className="relative flex-1 w-full flex flex-col items-center justify-center pt-28 pb-12 px-6 max-w-5xl mx-auto text-center overflow-hidden"
+      id={id}
+      aria-labelledby={titleId}
+      className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-12 pt-28 text-center md:min-h-[calc(100svh-4rem)]"
     >
-      <div
-        data-hero-content
-        className="hero-pending relative z-10 flex flex-col items-center w-full"
-      >
-        <p data-hero-accent className="font-mono-meta text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-accent-text mb-5">
-          So, you have a business. What&apos;s next?
-        </p>
-
-        {/* Bold Headline */}
-        <div data-hero-headline-wrap className="w-full">
-          <h1
-            data-hero-headline
-            className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl max-w-4xl mx-auto mb-5 text-fg"
-          >
-            Let&apos;s make some{' '}
-            <span className="text-accent">noise</span> about it.
-          </h1>
-        </div>
-
-        {/* Body Copy */}
-        <p
-          data-hero-subcopy
-          className="text-base md:text-lg text-fg max-w-xl mx-auto font-semibold leading-relaxed mb-9"
-        >
-          From building your brand to creating content and getting people through your doors,
-          we help you make your business harder to miss.
-        </p>
-
-        {/* CTAs */}
-        <div
-          data-hero-accent
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
-        >
-          <SpecularButton
-            size="lg"
-            radius={18}
-            tint={isLight ? 'rgb(241, 240, 237)' : 'rgb(23, 23, 23)'}
-            tintOpacity={0.85}
-            textColor={isLight ? '#000000' : '#ffffff'}
-            lineColor="rgb(var(--c-accent))"
-            baseColor={isLight ? '#a3a3a3' : '#525252'}
-            intensity={1}
-            idleIntensity={0.35}
-            shineSize={10}
-            shineFade={34}
-            thickness={1.2}
-            glow={1}
-            followMouse
-            proximity={250}
-            onClick={onOpenSayHello}
-            className="font-nav text-base font-semibold tracking-wide w-full sm:w-auto"
-          >
-            <span>Let&apos;s Talk</span>
-            <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="w-5 h-5 text-accent" />
-          </SpecularButton>
-
-          <a
-            href="#mark-made"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border border-fg/15 bg-surface text-fg hover:border-accent text-sm font-semibold tracking-wide transition-colors duration-300 w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span>Literally, Skip to Work</span>
-            <Icon icon="solar:arrow-down-linear" aria-hidden="true" className="w-4 h-4 text-accent" />
-          </a>
-        </div>
+      <p className="hero-kicker">{kicker}</p>
+      <h1 id={titleId} className="font-display hero-title max-w-4xl text-fg">{title}</h1>
+      <div className="hero-copy mb-9 w-full max-w-4xl space-y-3 font-normal text-fg">{description}</div>
+      <div className="flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+        {children}
       </div>
     </section>
+  );
+}
+
+export default function HomeHero({ onOpenSayHello }) {
+  return (
+    <Hero
+      id="home"
+      kicker="So, you have a business. What's next?"
+      title={<>Let&apos;s Make Some <span className="text-accent-text">Noise</span> About It.</>}
+      description={
+        <p>
+          From building your brand to creating content and getting people through your doors,{' '}
+          <strong className="font-semibold lg:block">we help you make your business harder to miss.</strong>
+        </p>
+      }
+    >
+      <button type="button" onClick={onOpenSayHello} className={heroActionClass}>
+        <span>Let&apos;s Talk</span>
+        <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="w-5 h-5" />
+      </button>
+
+      <a
+        href="#mark-made"
+        className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl border border-fg/15 bg-surface text-fg hover:border-accent text-sm font-semibold tracking-wide transition-colors duration-300 w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <span>Literally, Skip to Work</span>
+        <Icon icon="solar:arrow-down-linear" aria-hidden="true" className="w-4 h-4 text-accent" />
+      </a>
+    </Hero>
   );
 }

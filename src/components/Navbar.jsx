@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { sitePages } from '../data/sitePages';
-import { drawThemeScribble } from '../lib/drawThemeScribble';
 import { getLenis } from '../lib/lenis';
+import WavingHand from './WavingHand';
 // import { useState } from 'react';
 // import PillNav from './reactbits/PillNav';
 
@@ -22,7 +22,7 @@ function PageLinks({ currentPage, onNavigate, className = desktopLinkStyle }) {
   ));
 }
 
-function BrandLink({ href, isLight, onClick }) {
+function BrandLink({ href, onClick }) {
   return (
     <a
       href={href}
@@ -31,21 +31,34 @@ function BrandLink({ href, isLight, onClick }) {
       aria-label="MARK TWELVE Home"
     >
       <img
-        src={`${import.meta.env.BASE_URL}${isLight ? 'logo-white.png' : 'logo-dark.png'}`}
-        alt="MARK TWELVE"
-        className="h-8 w-auto sm:h-12 object-contain transition-transform duration-300 group-hover:scale-105"
+        src={`${import.meta.env.BASE_URL}mark-twelve-scribble.png`}
+        alt=""
+        width="631"
+        height="363"
+        className="h-6 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-8"
       />
+      <span className="font-display whitespace-nowrap text-[15px] text-fg sm:text-xl">Mark Twelve</span>
     </a>
   );
 }
 
-export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello }) {
+export default function Navbar({ currentPage, onOpenSayHello }) {
   /* Restore with the bottom navigation.
   const [activeHref, setActiveHref] = useState('#home');
   */
 
-  const wipe = useRef(null);
-  useEffect(() => () => wipe.current?.(), []);
+  const header = useRef(null);
+  useEffect(() => {
+    const nav = header.current;
+    const update = () => nav.toggleAttribute('data-scrolled', window.scrollY > 0);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pageshow', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('pageshow', update);
+    };
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef(null);
   const closeButton = useRef(null);
@@ -83,29 +96,6 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
   const closeMenu = () => {
     menu.current.close();
     restoreScroll();
-  };
-
-  const toggleTheme = () => {
-    if (wipe.current) return;
-
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    const applyTheme = () => {
-      root.dataset.theme = next;
-      setTheme(next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        // The selection still applies when storage is unavailable.
-      }
-    };
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      applyTheme();
-      return;
-    }
-
-    wipe.current = drawThemeScribble(applyTheme, () => { wipe.current = null; });
   };
 
   /* Restore with the bottom navigation.
@@ -146,54 +136,25 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
   }, []);
   */
 
-  const isLight = theme === 'light';
   const homeHref = currentPage ? import.meta.env.BASE_URL : '#home';
 
   return (
     <>
-      <header className="site-header font-nav fixed top-0 left-0 right-0 z-40 w-full px-3 sm:px-5 md:px-10 py-3 bg-main/80 backdrop-blur-xl border-b border-fg/[0.12] transition-colors duration-300">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <BrandLink href={homeHref} isLight={isLight} />
+      <header ref={header} className="site-header font-nav fixed top-0 left-0 right-0 z-40 w-full px-3 py-3 sm:px-5 md:px-10">
+        <div className="mx-auto flex min-h-10 max-w-7xl items-center justify-between gap-2 sm:min-h-12 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+          <div className="justify-self-start"><BrandLink href={homeHref} /></div>
 
           <nav aria-label="Primary" className="hidden items-center gap-3 xl:flex">
             <PageLinks currentPage={currentPage} />
           </nav>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="hidden sm:block">
-              <div
-                className="segmented-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                onClick={toggleTheme}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleTheme();
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label="Toggle Light or Dark Theme"
-              >
-                <div className="segmented-indicator" />
-                <span className="segment-label segment-dark">Dark</span>
-                <span className="segment-label segment-light">Light</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle Light or Dark Theme"
-              className="sm:hidden font-nav px-3 py-1.5 rounded-full border border-fg/15 text-[11px] font-medium text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {isLight ? 'Dark' : 'Light'}
-            </button>
-
+          <div className="flex shrink-0 items-center justify-self-end">
             <button
               type="button"
               onClick={onOpenSayHello}
-              className={`hidden xl:inline-flex ${sayHelloStyle}`}
+              className={`hidden items-center gap-2 xl:inline-flex ${sayHelloStyle}`}
             >
-              Say Hello
+              Say Hello <WavingHand />
             </button>
 
             <button
@@ -223,7 +184,7 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
         onClose={() => setMenuOpen(false)}
       >
         <div className="mobile-menu-header flex items-center justify-between border-b border-fg/[0.12]">
-          <BrandLink href={homeHref} isLight={isLight} onClick={closeMenu} />
+          <BrandLink href={homeHref} onClick={closeMenu} />
           <button
             ref={closeButton}
             type="button"
@@ -249,7 +210,7 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
               onOpenSayHello();
             }}
           >
-            Say Hello <span aria-hidden="true">↗</span>
+            Say Hello <WavingHand /> <span aria-hidden="true">↗</span>
           </button>
         </div>
       </dialog>
@@ -262,7 +223,7 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
           logoHref="#home"
           items={bottomNavItems}
           activeHref={activeHref}
-          theme={theme}
+          theme="dark"
           itemStyle="pill"
           hoverEffect="fill"
           indicator="dot"
@@ -274,8 +235,8 @@ export default function Navbar({ currentPage, theme, setTheme, onOpenSayHello })
           collapse="auto"
           intro
           menuDirection="up"
-          barColor={isLight ? 'rgba(241, 240, 237, 0.85)' : 'rgba(23, 23, 23, 0.78)'}
-          textColor={isLight ? '#000000' : '#ffffff'}
+          barColor="rgba(23, 23, 23, 0.78)"
+          textColor="#ffffff"
           highlightColor="rgb(var(--c-accent))"
           highlightTextColor="#000000"
           ariaLabel="Primary Bottom Navigation"

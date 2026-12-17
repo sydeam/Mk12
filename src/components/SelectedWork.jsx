@@ -12,10 +12,10 @@ function coverUrl({ slug }) {
 export function WorkIndex() {
   return (
     <main className="work-page">
-      <header className="work-index-hero hero-stage">
+      <header className="page-hero">
         <div className="work-wrap">
-          <p className="work-kicker">Selected work</p>
-          <h1 className="work-index-title font-display">MARK <span className="text-accent-text">MADE.</span></h1>
+          <p className="hero-kicker">Selected work</p>
+          <h1 className="font-display hero-title">Mark <span className="text-accent-text">Made.</span></h1>
           {/* <p className="work-cover-note">Project covers are illustrative.</p> */}
         </div>
       </header>
@@ -53,12 +53,12 @@ export function ProjectStudy({ project }) {
   return (
     <main className="work-page project-page">
       <article>
-        <header className="project-hero hero-stage">
+        <header className="page-hero project-hero">
           <div className="work-wrap">
             <a className="project-back" href={workUrl}><span aria-hidden="true">←</span> All work</a>
-            <p className="work-kicker">{project.client}</p>
-            <h1 className="project-title font-display">{project.title}</h1>
-            <div className="project-intro">
+            <p className="hero-kicker">{project.client}</p>
+            <h1 className="font-display hero-title">{project.title}</h1>
+            <div className="hero-copy project-intro">
               {project.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </div>

@@ -1,101 +1,47 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function LoadingOverlay({ onReveal }) {
+const progressDuration = 1400;
+const completionHold = 180;
+const maxFrameTime = 100;
+
+export default function LoadingOverlay({ onComplete }) {
   const [progress, setProgress] = useState(0);
-  const [contentHidden, setContentHidden] = useState(false);
-  const [overlayHidden, setOverlayHidden] = useState(false);
-
-  const hasTriggeredRef = useRef(false);
-  const autoTimerRef = useRef(null);
-
-  const triggerBlobReveal = useCallback(() => {
-    if (hasTriggeredRef.current) return;
-    hasTriggeredRef.current = true;
-
-    if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
-
-    // Fade loading text and bar
-    setContentHidden(true);
-
-    onReveal();
-
-    setTimeout(() => {
-      setOverlayHidden(true);
-    }, 450);
-  }, [onReveal]);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      setProgress(100);
-      triggerBlobReveal();
-      return undefined;
+    let previousFrame;
+    let elapsed = 0;
+    let frame;
+    let timer;
+
+    function update(now) {
+      elapsed += Math.min(now - (previousFrame ?? now), maxFrameTime);
+      previousFrame = now;
+      const next = Math.min(100, Math.floor(elapsed / progressDuration * 100));
+      setProgress(next);
+      if (next < 100) {
+        frame = requestAnimationFrame(update);
+      } else {
+        timer = window.setTimeout(onComplete, completionHold);
+      }
     }
 
-    // Smooth progress loading bar animation over 1.4s
-    const startTime = performance.now();
-    const duration = 1400;
-
-    let frameId;
-    const updateProgress = (now) => {
-      const elapsed = now - startTime;
-      const pct = Math.min(Math.floor((elapsed / duration) * 100), 100);
-      setProgress(pct);
-
-      if (pct < 100) {
-        frameId = requestAnimationFrame(updateProgress);
-      } else {
-        autoTimerRef.current = setTimeout(() => {
-          triggerBlobReveal();
-        }, 180);
-      }
-    };
-
-    frameId = requestAnimationFrame(updateProgress);
-
+    frame = requestAnimationFrame(update);
     return () => {
-      if (frameId) cancelAnimationFrame(frameId);
-      if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
     };
-  }, [triggerBlobReveal]);
-
-  const handleOverlayClick = () => {
-    triggerBlobReveal();
-  };
-
-  if (overlayHidden) return null;
+  }, [onComplete]);
 
   return (
-    <div
-      id="loading-overlay"
-      onClick={handleOverlayClick}
-      style={{
-        opacity: contentHidden ? 0 : 1,
-        transition: 'opacity 0.45s ease',
-        pointerEvents: contentHidden ? 'none' : 'auto',
-      }}
-    >
-      {/* Loading Content Overlay */}
-      <div
-        id="loading-content"
-        className={contentHidden ? 'hidden' : ''}
-        style={{
-          opacity: contentHidden ? 0 : 1,
-          transition: 'opacity 0.4s ease',
-        }}
-      >
-        <div id="loading-brand">MARK TWELVE</div>
-
-        <div id="loading-bar-container" className={contentHidden ? 'hidden' : ''}>
-          <div
-            id="loading-bar"
-            style={{ width: `${progress}%`, transition: 'width 0.1s linear' }}
-          />
+    <div id="loading-overlay">
+      <div id="loading-content">
+        <p id="loading-brand">Mark Twelve</p>
+        <div id="loading-bar-container" role="progressbar" aria-label="Loading" aria-valuenow={progress}>
+          <div id="loading-bar" style={{ width: `${progress}%` }} />
         </div>
-
-        <div id="loading-text" className={contentHidden ? 'hidden' : ''}>
-          {`LOADING ${progress}%`}
-        </div>
+        <p id="loading-text" aria-hidden="true">
+          LOADING {progress}%
+        </p>
       </div>
     </div>
   );

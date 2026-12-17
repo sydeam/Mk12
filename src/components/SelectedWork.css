@@ -8,10 +8,6 @@
   margin-inline: auto;
 }
 
-.work-index-hero {
-  padding-block: clamp(7.25rem, 12vw, 10.5rem) clamp(2rem, 5vw, 4rem);
-}
-
 .work-kicker, .work-cover-note {
   font-family: 'Space Mono', monospace;
   font-size: .75rem;
@@ -23,12 +19,6 @@
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
-}
-
-.work-index-title {
-  margin-block: .9rem 1.25rem;
-  font-size: clamp(2.75rem, 9.5vw, 8rem);
-  line-height: .98;
 }
 
 .work-cover-note { color: rgb(var(--c-muted)); }
@@ -111,7 +101,6 @@
   white-space: nowrap;
 }
 
-.project-hero { padding-block: clamp(7rem, 11vw, 9.5rem) clamp(2rem, 5vw, 4rem); }
 .project-back {
   display: inline-flex;
   align-items: center;
@@ -122,14 +111,15 @@
   font-weight: 600;
 }
 .project-back:is(:hover, :focus-visible) { color: rgb(var(--c-accent-text)); }
-.project-title {
-  margin-top: .85rem;
-  font-size: clamp(2rem, 5.1vw, 4.75rem);
-  line-height: 1.06;
-  text-wrap: balance;
+.project-hero .font-display.hero-title { text-transform: capitalize; }
+
+.project-intro {
+  max-width: 50rem;
+  margin-inline: auto;
+  color: rgb(var(--c-muted));
 }
 
-.project-intro, .project-prose {
+.project-prose {
   max-width: 55rem;
   margin-top: 1.3rem;
   color: rgb(var(--c-muted));

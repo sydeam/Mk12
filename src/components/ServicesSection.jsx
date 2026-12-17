@@ -41,7 +41,7 @@ export default function ServicesSection() {
           We do more than make things look good.
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-          Good-looking content is great. Content that actually does something for your business? Even better.
+          Good-looking content is great. Content that actually does something for your business?  <span className=" text-base  text-muted md:text-lg font-bold">Even better.</span>
         </p>
         <ul ref={gridRef} className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {services.map(({ name, icon }) => (

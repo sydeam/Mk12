@@ -6,6 +6,7 @@ import SpecularButton from './reactbits/SpecularButton';
 import { PROCESS_STEPS } from '../data/markTwelveData';
 import { DUR, EASE } from '../lib/motion';
 import { gsap } from '../lib/gsap';
+import WavingHand from './WavingHand';
 
 export default function ProcessSection({ onOpenSayHello }) {
   const sectionRef = useRef(null);
@@ -121,6 +122,7 @@ export default function ProcessSection({ onOpenSayHello }) {
               className="font-nav text-sm font-bold tracking-wide"
             >
               <span>Say Hello!</span>
+              <WavingHand />
               <Icon icon="solar:arrow-right-linear" className="w-4 h-4 text-accent" />
             </SpecularButton>
             <p className="text-[11px] text-muted mt-1.5 text-center font-mono-meta">
