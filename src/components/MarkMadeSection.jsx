@@ -43,6 +43,7 @@ export default function MarkMadeSection() {
         card.style.setProperty('--shade', Math.min(0.5, distance ** 2 * 0.32));
         const visible = center > -cardWidth / 2 && center < width + cardWidth / 2;
         const video = videos[index];
+        if (!video) return;
         if (visible && onscreen && !paused && !document.hidden) {
           if (!playing.has(video)) {
             playing.add(video);
@@ -136,13 +137,20 @@ export default function MarkMadeSection() {
       </header>
       <div className="reel-viewport" ref={viewportRef} data-lenis-prevent-horizontal>
         <div className="reel-track">
-          {copies.map(copy => MARK_MADE_REELS.map(reel => (
+          {copies.map(copy => MARK_MADE_REELS.map((reel, index) => (
             <a key={copy + reel.id} className="reel-card"
               href={`https://www.instagram.com/reel/${reel.id}/`} target="_blank" rel="noreferrer"
-              aria-label={`Watch ${reel.title} on Instagram`} aria-hidden={copy > 0 || undefined}
+              aria-label={`Watch Mark Made reel ${index + 1} on Instagram`} aria-hidden={copy > 0 || undefined}
               tabIndex={copy > 0 ? -1 : 0}>
-              <video src={mediaBase + reel.id + '.mp4'} poster={mediaBase + reel.id + '.webp'}
-                muted playsInline loop preload="none" aria-hidden="true" />
+              {reel.posterOnly ? (
+                <>
+                  <img src={mediaBase + reel.id + '.webp'} loading="lazy" decoding="async" alt="" />
+                  <span className="reel-card-label" aria-hidden="true">Watch on Instagram ↗</span>
+                </>
+              ) : (
+                <video src={mediaBase + reel.id + '.mp4'} poster={mediaBase + reel.id + '.webp'}
+                  muted playsInline loop preload="none" aria-hidden="true" />
+              )}
             </a>
           )))}
         </div>

@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
+import { FOUNDER_NAMES } from '../data/markTwelveData';
 import WavingHand from './WavingHand';
 import './WhoWeAre.css';
 
@@ -12,8 +13,8 @@ const photos = Object.fromEntries(Object.entries(photoFiles).map(([path, url]) =
 ]));
 
 const founders = [
-  { id: 'founder-01', name: '[Founder 01 — Name]', role: 'Founder', line: '[Personal introduction]' },
-  { id: 'founder-02', name: '[Founder 02 — Name]', role: 'Co-founder', line: '[Personal introduction]' },
+  { id: 'founder-01', name: FOUNDER_NAMES.founder, role: 'Founder', line: '[Personal introduction]' },
+  { id: 'founder-02', name: FOUNDER_NAMES.coFounder, role: 'Co-founder', line: '[Personal introduction]' },
 ];
 
 const team = [

@@ -29,7 +29,7 @@ export default {
         },
       },
       animation: {
-        marquee: 'marquee 28s linear infinite',
+        marquee: 'marquee 34s linear infinite',
       },
     },
   },

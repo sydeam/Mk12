@@ -1,5 +1,6 @@
 import React from 'react';
 import Lanyard from './reactbits/Lanyard';
+import { FOUNDER_NAMES } from '../data/markTwelveData';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -8,7 +9,7 @@ const LEADERSHIP_PROFILES = [
     id: 'founder',
     designation: 'FOUNDER',
     title: 'Founder 1',
-    name: 'Satya Gayathri',
+    name: FOUNDER_NAMES.founder,
     frontImage: `${BASE}founder/card-front.png`,
     backImage: `${BASE}founder/card-back.png`,
     strapImage: `${BASE}founder/band.png`,
@@ -18,7 +19,7 @@ const LEADERSHIP_PROFILES = [
     id: 'co-founder',
     designation: 'CO-FOUNDER',
     title: 'Founder 2',
-    name: 'Co-Founder',
+    name: FOUNDER_NAMES.coFounder,
     frontImage: `${BASE}co-founder/card-front.png`,
     backImage: `${BASE}co-founder/card-back.png`,
     strapImage: `${BASE}co-founder/band.png`,

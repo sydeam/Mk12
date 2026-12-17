@@ -41,7 +41,20 @@
   background: #211918;
   transform-origin: center;
 }
-.reel-card video { width: 100%; height: 100%; object-fit: cover; }
+.reel-card :is(video, img) { width: 100%; height: 100%; object-fit: cover; }
+.reel-card-label {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: .75rem;
+  bottom: .75rem;
+  display: inline-block;
+  padding: .5rem .75rem;
+  border-radius: 999px;
+  background: rgb(var(--c-main) / .85);
+  color: rgb(var(--c-fg));
+  font-size: .75rem;
+  font-weight: 700;
+}
 .reel-card::after {
   content: '';
   position: absolute;

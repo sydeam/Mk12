@@ -1,19 +1,35 @@
-// Public reels from @letsmarktwelve_. Local previews keep the static site independent of expiring CDN URLs.
+// Local previews keep the carousel independent of Instagram's expiring media URLs.
 export const MARK_MADE_REELS = [
-  { id: 'DfmlvK4Jvx9', title: 'More content is not better marketing' },
-  { id: 'DfR9ranzpkn', title: 'Planning your next shoot' },
-  { id: 'Dfj6iF_p2B0', title: 'Getting your website noticed' },
-  { id: 'Del7ZOUTZ9q', title: 'Digital marketing questions' },
+  { id: 'DdG15SGFW_Y' },
+  { id: 'DgJ8HhTP1vo' },
+  { id: 'DciKnPWzfm7' },
+  { id: 'DcaQ5amTGrr' },
+  { id: 'Dfj63xbzCb5' },
+  { id: 'Db-BNcjT6w_' },
+  { id: 'DcD8p2wSytg' },
+  { id: 'DfO-Es8qH3X', posterOnly: true },
+  { id: 'DXO9-uij71W' },
+  { id: 'Dg7ZU-goiDN' },
 ];
 
 export const CLIENT_SCROLLER_ITEMS = [
-  'Mansion House',
   'Naked Fruits',
-  'Hyderabad School of Hair & Beauty',
-  'Mark Twelve Originals',
-  'Brand Documentaries',
-  'Performance Marketing',
+  'Maangalya Shopping Mall',
+  'Mansion House',
+  'Imperial Blue',
+  'Pattus By Sindhu',
+  'VOC',
+  'Kasam Shopping Mall',
+  'Hyderabad School Of Hair and Beauty',
+  'Benolive',
+  'Sky Gym',
+  'CBIT',
 ];
+
+export const FOUNDER_NAMES = {
+  founder: 'Satya Gayathri',
+  coFounder: 'Venkatesh',
+};
 
 export const SERVICES_LIST = [
   {
