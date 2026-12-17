@@ -6,17 +6,50 @@ import WavingHand from './WavingHand';
 
 const whatsAppChat = 'https://wa.me/919391725839';
 
-/**
- * SayHelloDrawer — Left slide-over contact drawer from the Mark Twelve spec.
- * Fields: Name (Say hello), Email, Contact number, Message, Send.
- */
+const requiredFields = [
+  { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name', placeholder: 'What do we call you?', pattern: String.raw`.*\S.*` },
+  { name: 'business', label: 'Brand / Business name', type: 'text', autoComplete: 'organization', placeholder: 'The name behind the idea', pattern: String.raw`.*\S.*` },
+  { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email', placeholder: 'Your email address' },
+  {
+    name: 'phone',
+    label: 'Phone number',
+    type: 'tel',
+    autoComplete: 'tel',
+    placeholder: '+91',
+    pattern: String.raw`\s*\+?(?:[\s.\(\)\-]*\d){7,15}[\s.\(\)\-]*`,
+    title: 'Enter 7 to 15 digits, including your country code if applicable.',
+  },
+];
+
+const choiceFields = [
+  {
+    name: 'service',
+    label: 'What are you looking for?',
+    messageLabel: 'Service',
+    options: [
+      'Video Production',
+      'Digital Marketing',
+      'Branding',
+      'Photography',
+      'Website Design & Development',
+      "Not sure yet. Let's figure it out.",
+    ],
+  },
+  {
+    name: 'budget',
+    label: "What's your estimated budget?",
+    messageLabel: 'Estimated budget',
+    options: ['Below ₹40,000', '₹40,000 – ₹75,000', '₹75,000 – ₹1,50,000', '₹1,50,000+', "Let's discuss."],
+  },
+];
+
+const messageField = { name: 'message', label: 'Tell us what you have in mind' };
+const fields = [...requiredFields, ...choiceFields, messageField];
+const labelClass = 'block text-sm font-semibold text-fg';
+const inputClass = 'mt-2 block w-full border border-fg/20 bg-transparent px-4 py-2.5 text-sm text-fg placeholder:text-muted focus-visible:border-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent';
+
 export default function SayHelloDrawer({ isOpen, onClose }) {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
+  const [form, setForm] = useState(() => Object.fromEntries(fields.map(({ name }) => [name, ''])));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -27,17 +60,18 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const message = [
-      'Hello Mark Twelve!',
-      '',
-      `Name: ${form.name.trim()}`,
-      `Email: ${form.email.trim()}`,
-      ...(form.phone.trim() ? [`Contact number: ${form.phone.trim()}`] : []),
-      '',
-      form.message.trim(),
-    ].join('\n');
+  const handleChange = (event) => {
+    const { name, value } = event.currentTarget;
+    setForm(previous => ({ ...previous, [name]: value }));
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const details = fields.flatMap(({ name, label, messageLabel = label }) => {
+      const value = form[name].trim();
+      return value ? [`${messageLabel}: ${value}`] : [];
+    });
+    const message = ['Hello Mark Twelve!', '', ...details].join('\n');
     window.open(`${whatsAppChat}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -94,66 +128,68 @@ export default function SayHelloDrawer({ isOpen, onClose }) {
                 </button>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="sr-only" htmlFor="drawer-name">Name</label>
-                  <input
-                    id="drawer-name"
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                    placeholder="Say hello (Your Name)"
-                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                  />
-                </div>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {requiredFields.map(({ label, name, ...inputProps }) => (
+                  <div key={name}>
+                    <label className={labelClass} htmlFor={`drawer-${name}`}>
+                      {label} <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      {...inputProps}
+                      id={`drawer-${name}`}
+                      name={name}
+                      required
+                      value={form[name]}
+                      onChange={handleChange}
+                      className={`${inputClass} rounded-full`}
+                    />
+                  </div>
+                ))}
+
+                {choiceFields.map(({ name, label, options }) => (
+                  <fieldset key={name} className="min-w-0">
+                    <legend className={`${labelClass} mb-2`}>
+                      {label} 
+                    </legend>
+                    {options.map(option => (
+                      <label key={option} className="flex min-h-9 cursor-pointer items-center gap-3 text-sm text-fg">
+                        <input
+                          type="radio"
+                          name={name}
+                          value={option}
+                          checked={form[name] === option}
+                          onChange={handleChange}
+                          className="h-4 w-4 shrink-0 accent-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        />
+                        {option}
+                      </label>
+                    ))}
+                  </fieldset>
+                ))}
 
                 <div>
-                  <label className="sr-only" htmlFor="drawer-email">Email</label>
-                  <input
-                    id="drawer-email"
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                    placeholder="Email"
-                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="sr-only" htmlFor="drawer-phone">Contact number</label>
-                  <input
-                    id="drawer-phone"
-                    type="tel"
-                    value={form.phone}
-                    onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                    placeholder="Contact number"
-                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="sr-only" htmlFor="drawer-message">Your message</label>
+                  <label className={labelClass} htmlFor="drawer-message">
+                    {messageField.label}
+                  </label>
                   <textarea
                     id="drawer-message"
+                    name={messageField.name}
                     rows="3"
-                    required
                     value={form.message}
-                    onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                    placeholder="Your message"
-                    className="w-full bg-transparent border-b border-fg/20 focus:border-accent py-3 text-sm text-fg placeholder:text-muted outline-none resize-none transition-colors"
+                    onChange={handleChange}
+                    placeholder="The idea, the problem, the big plan. We're listening."
+                    className={`${inputClass} resize-y rounded-xl`}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  aria-label="Send on WhatsApp"
-                  className="w-full py-3.5 px-6 rounded-xl bg-fg text-main hover:bg-accent hover:text-on-accent font-bold text-xs uppercase tracking-[0.2em] flex items-center justify-between transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  aria-label="Let's Make Something. Open WhatsApp"
+                  className="flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
-                  <span>Send</span>
-                  <Icon icon="solar:arrow-right-linear" className="w-5 h-5" />
+                  Let&apos;s make something.
                 </button>
+                <p className="text-xs text-muted">Real humans will get back to you. Promise.</p>
               </form>
             </div>
 
