@@ -1,5 +1,9 @@
 import React from 'react';
 import Lanyard from './reactbits/Lanyard';
+import { FOUNDERS } from '../data/markTwelveData';
+import FounderInstagramLink from './FounderInstagramLink';
+import founderPortrait from '../assets/people/founder-01.webp';
+import coFounderPortrait from '../assets/people/founder-02.webp';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -8,8 +12,8 @@ const LEADERSHIP_PROFILES = [
     id: 'founder',
     designation: 'FOUNDER',
     title: 'Founder 1',
-    name: 'Satya Gayathri',
-    frontImage: `${BASE}founder/card-front.png`,
+    ...FOUNDERS.founder,
+    frontImage: founderPortrait,
     backImage: `${BASE}founder/card-back.png`,
     strapImage: `${BASE}founder/band.png`,
     strapColor: '#111111',
@@ -18,8 +22,8 @@ const LEADERSHIP_PROFILES = [
     id: 'co-founder',
     designation: 'CO-FOUNDER',
     title: 'Founder 2',
-    name: 'Co-Founder',
-    frontImage: `${BASE}co-founder/card-front.png`,
+    ...FOUNDERS.coFounder,
+    frontImage: coFounderPortrait,
     backImage: `${BASE}co-founder/card-back.png`,
     strapImage: `${BASE}co-founder/band.png`,
     strapColor: '#1a1a1d',
@@ -73,9 +77,12 @@ export default function LeadershipSection() {
             </div>
 
             <div className="mt-4 pt-4 border-t border-fg/[0.12] flex items-baseline justify-between gap-4">
-              <p className="font-display text-xl sm:text-2xl text-fg tracking-tight">
-                {person.name}
-              </p>
+              <div className="min-w-0">
+                <p className="font-display text-xl sm:text-2xl text-fg tracking-tight">
+                  {person.name}
+                </p>
+                <FounderInstagramLink {...person.instagram} />
+              </div>
               <span className="font-mono-meta text-xs font-bold uppercase tracking-[0.22em] text-[#FF4D00] shrink-0">
                 {person.designation}
               </span>

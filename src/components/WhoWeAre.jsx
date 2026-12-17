@@ -1,5 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from '../lib/gsap';
+import { FOUNDERS } from '../data/markTwelveData';
+import FounderInstagramLink from './FounderInstagramLink';
 import WavingHand from './WavingHand';
 import './WhoWeAre.css';
 
@@ -12,21 +14,21 @@ const photos = Object.fromEntries(Object.entries(photoFiles).map(([path, url]) =
 ]));
 
 const founders = [
-  { id: 'founder-01', name: '[Founder 01 — Name]', role: 'Founder', line: '[Personal introduction]' },
-  { id: 'founder-02', name: '[Founder 02 — Name]', role: 'Co-founder', line: '[Personal introduction]' },
+  { id: 'founder-01', ...FOUNDERS.founder, role: 'Founder'},
+  { id: 'founder-02', ...FOUNDERS.coFounder, role: 'Co-founder'},
 ];
 
 const team = [
-  { id: 'photography-01', role: 'Director of Photography', line: 'Sees a frame in absolutely everything.' },
-  { id: 'photography-02', role: 'Director of Photography', line: 'Because good lighting is non-negotiable.' },
-  { id: 'editor-01', role: 'Video Editor', line: 'Makes hours of footage worth 30 seconds.' },
-  { id: 'editor-02', role: 'Video Editor', line: 'Knows that “one last change” is never the last.' },
-  { id: 'team-lead', role: 'Team Lead', line: 'Makes sure our chaos has a deadline.' },
-  { id: 'content-writer', role: 'Content Writer', line: 'Gets paid to overthink every word.' },
-  { id: 'performance-marketer', role: 'Performance Marketer', line: 'Likes numbers. Especially when they go up.' },
-  { id: 'social-media-manager', role: 'Social Media Manager' },
-  { id: 'website-developer', role: 'Website Developer' },
-  { id: 'venkatesh', name: 'Venkatesh', role: 'Creative Explorer (Intern)', line: 'Trying a bit of everything. Finding his thing.' },
+  { id: 'team-lead', name: 'Vamshi', role: 'Team Lead', line: 'Makes sure our chaos has a deadline.' },
+  { id: 'photography-01', name: 'Rajesh', role: 'Director of Photography', line: 'Sees a frame in absolutely everything.' },
+  { id: 'photography-02', name: 'Hari', role: 'Director of Photography', line: 'Because good lighting is non-negotiable.' },
+  { id: 'editor-01', name: 'Shiva', role: 'Video Editor', line: 'Makes hours of footage worth 30 seconds.' },
+  { id: 'editor-02', name: 'Lokesh', role: 'Video Editor', line: 'Knows that “one last change” is never the last.' },
+  { id: 'content-writer', name: 'Srujan', role: 'Content Writer', line: 'Gets paid to overthink every word.' },
+  // { id: 'performance-marketer', name: 'Rajesh', role: 'Performance Marketer', line: 'Likes numbers. Especially when they go up.' },
+  { id: 'social-media-manager', name: 'Manikanta', role: 'Social Media Manager', line: 'Keeps the feed moving when the algorithm changes its mind.' },
+  { id: 'website-developer', name: 'Ayman', role: 'Website Developer', line: 'Makes it work on the phone you forgot to test.' },
+  // { id: 'venkatesh', name: 'Venkatesh', role: 'Creative Explorer (Intern)', line: 'Trying a bit of everything. Finding his thing.' },
 ];
 
 const principles = [
@@ -77,7 +79,7 @@ function PeopleGrid({ people, featured = false }) {
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: tile, start: 'top 94%', once: true },
           defaults: { ease: 'power3.out' },
-          delay: (index % (featured ? 2 : 5)) * 0.065,
+          delay: (index % (featured ? 2 : 4)) * 0.065,
         });
         timeline
           .from(portrait, { y: 22, rotation: (index % 2 ? 1 : -1) * (featured ? 2 : 1), duration: .85 }, 0)
@@ -100,7 +102,7 @@ function PeopleGrid({ people, featured = false }) {
 }
 
 function PersonTile({ person, featured }) {
-  const { id, role, name, line } = person;
+  const { id, role, name, instagram, line } = person;
   const [failedPhoto, setFailedPhoto] = useState(null);
   const portrait = photos[id];
   const hasPortrait = portrait && failedPhoto !== portrait;
@@ -116,6 +118,7 @@ function PersonTile({ person, featured }) {
       <div className="about-person-caption">
         <p className="font-mono-meta text-xs text-accent-text">{featured ? role : name || '[Name]'}</p>
         <h3>{featured ? name : role}</h3>
+        {instagram && <FounderInstagramLink {...instagram} />}
         {line && <p className="mt-2 text-sm leading-relaxed text-muted">{line}</p>}
       </div>
     </li>

@@ -57,6 +57,11 @@
   object-fit: cover;
 }
 
+.work-card-cover[data-cover-position="top"] img {
+  object-position: center top;
+  transform-origin: center top;
+}
+
 .work-card-arrow {
   position: absolute;
   right: 1rem;
@@ -94,7 +99,7 @@
   line-height: 1.4;
 }
 
-.work-card-copy :is(time, span) {
+.work-card-copy span {
   color: rgb(var(--c-accent-text));
   font-family: 'Space Mono', monospace;
   font-size: .69rem;
@@ -145,13 +150,12 @@
   gap: 1.2rem;
   margin-top: clamp(1.65rem, 4vw, 3rem);
   padding-block: 1.65rem;
-  border-block: 1px solid var(--work-rule);
 }
 .project-facts dt { margin-bottom: .45rem; color: rgb(var(--c-muted)); font: .72rem/1.45 'Space Mono', monospace; }
 .project-facts dd { font-size: .95rem; font-weight: 600; }
 .project-facts li + li { margin-top: .2rem; }
 
-.project-chapter, .project-outcome { padding-block: clamp(2.4rem, 5vw, 4.25rem); border-bottom: 1px solid var(--work-rule); }
+.project-chapter, .project-outcome { padding-block: clamp(2.4rem, 5vw, 4.25rem); }
 .project-section-title { font-size: clamp(1.65rem, 3.75vw, 3rem); line-height: 1.08; }
 .project-chapter .work-kicker { margin-bottom: .65rem; }
 .project-metrics {

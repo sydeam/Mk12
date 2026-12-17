@@ -16,7 +16,7 @@ export const workProjects = [
     "services": [
       "Creative Production"
     ],
-    "date": "[Month, Year]",
+    "date": "August 2026",
     "detail": {
       "label": "Shoot Timeline",
       "value": "4 Days"
@@ -79,7 +79,7 @@ export const workProjects = [
       "Creative Production",
       "Performance Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "September 2026",
     "detail": {
       "label": "Campaign Timeline",
       "value": "1 Month"
@@ -128,6 +128,7 @@ export const workProjects = [
   {
     "slug": "voc",
     "client": "VOC",
+    "coverPosition": "top",
     "industry": "Automotive / Multi-brand Bike Servicing",
     "title": "making a local business locally famous.",
     "intro": [
@@ -138,7 +139,7 @@ export const workProjects = [
       "Content Strategy",
       "Digital Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "From July 2026",
     "detail": {
       "label": "Timeline",
       "value": "First 2 Months"
@@ -187,6 +188,7 @@ export const workProjects = [
   {
     "slug": "hyderabad-school-of-hair-and-beauty",
     "client": "Hyderabad School of Hair & Beauty",
+    "coverPosition": "top",
     "industry": "Beauty & Education",
     "title": "building trust on social. capturing intent on search.",
     "intro": [
@@ -198,7 +200,7 @@ export const workProjects = [
       "Creative Production",
       "Google Ads"
     ],
-    "date": "[Month, Year]",
+    "date": "July 2026",
     "detail": {
       "label": "Timeline",
       "value": "[Campaign Duration]"
@@ -260,7 +262,7 @@ export const workProjects = [
       "Creative Production",
       "Social Media Marketing"
     ],
-    "date": "[Month, Year]",
+    "date": "July 2026",
     "detail": {
       "label": "Target Markets",
       "value": "Warangal, Hanamkonda, Hyderabad & USA"
@@ -303,6 +305,7 @@ export const workProjects = [
     "services": [
       "Creative Production"
     ],
+    "date": "November 2026",
     "chapters": [
       {
         "label": "Creative Production",
