@@ -26,8 +26,8 @@ export function WorkIndex() {
           return (
             <article key={project.slug}>
               <a className="work-card" href={`${base}${projectPath(project.slug)}/`} aria-labelledby={titleId}>
-                <div className="work-card-cover">
-                  <img src={coverUrl(project)} alt="" width="896" height="1120" loading="lazy" decoding="async" />
+                <div className="work-card-cover" data-cover-position={project.coverPosition}>
+                  <img src={coverUrl(project)} alt="" width="1086" height="1448" loading="lazy" decoding="async" />
                   <span className="work-card-arrow" aria-hidden="true">↗</span>
                 </div>
                 <div className="work-card-copy">
@@ -65,7 +65,7 @@ export function ProjectStudy({ project }) {
         </header>
         <div className="work-wrap">
           <figure className="project-cover">
-            <img src={coverUrl(project)} alt="" width="896" height="1120" fetchPriority="high" decoding="async" />
+            <img src={coverUrl(project)} alt="" width="1086" height="1448" fetchPriority="high" decoding="async" />
             <figcaption className="work-cover-note">Illustrative cover</figcaption>
           </figure>
 

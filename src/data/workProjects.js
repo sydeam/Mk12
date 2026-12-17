@@ -128,6 +128,7 @@ export const workProjects = [
   {
     "slug": "voc",
     "client": "VOC",
+    "coverPosition": "top",
     "industry": "Automotive / Multi-brand Bike Servicing",
     "title": "making a local business locally famous.",
     "intro": [
@@ -187,6 +188,7 @@ export const workProjects = [
   {
     "slug": "hyderabad-school-of-hair-and-beauty",
     "client": "Hyderabad School of Hair & Beauty",
+    "coverPosition": "top",
     "industry": "Beauty & Education",
     "title": "building trust on social. capturing intent on search.",
     "intro": [
